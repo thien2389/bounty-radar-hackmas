@@ -429,6 +429,27 @@ html[data-theme="light"] .toast{background:#0f172a;color:#fff}
 @media(prefers-reduced-motion:reduce){.palette-box{animation:none}.toast{transition:none}}
 
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
+/* Full-bleed one-row header: no short floating frame, no wrapped auth row. */
+nav.topbar{margin:0 -20px;padding:10px 20px;flex-wrap:nowrap}
+.menu-panel{left:20px}
+.logo{white-space:nowrap}
+.head-actions{flex-wrap:nowrap;flex:none}
+@media(max-width:640px){
+.wrap{padding:0 12px 56px}
+nav.topbar{margin:0 -12px;padding:8px 12px;gap:6px;align-items:center}
+.head-left{gap:6px;flex:none}
+.burger{width:30px;height:32px;font-size:15px;border-radius:9px}
+.logo{gap:6px;font-size:13.5px;letter-spacing:-.03em}
+.dot{width:27px;height:27px;border-radius:8px;font-size:14px}
+.head-actions{gap:4px;margin-left:auto}
+.iconbtn{height:32px;min-width:29px;padding:0 6px;font-size:12px;border-radius:9px}
+.authbtn{padding:7px 8px;font-size:12px;white-space:nowrap}
+#lang{padding:7px 7px}
+.menu-panel{left:12px;width:min(340px,calc(100vw - 24px))}
+section[id],div[id]{scroll-margin-top:72px}
+.toolbar{top:60px}
+}
+@media(max-width:360px){.logo{font-size:12.5px}.authbtn{padding:6px 6px;font-size:11.5px}.iconbtn{min-width:27px;padding:0 4px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
 <nav class="topbar"><div class="head-left"><button class="burger" id="menuBtn" type="button" aria-label="Mở mục lục" aria-expanded="false" aria-controls="menuPanel">☰</button><div class="logo"><span class="dot">🎯</span>Bounty Radar</div></div><div class="head-actions"><span class="pill">● <b>Live</b> · Fly.io Sprite</span><span class="head-user" id="userHello"></span><button class="iconbtn" id="paletteBtn" type="button" aria-label="Tìm nhanh">⌕ <kbd>⌘K</kbd></button><button class="iconbtn" id="themeBtn" type="button" aria-label="Sáng / tối">☀️</button><button class="authbtn" id="lang" type="button">EN</button><button class="authbtn" id="signInBtn" type="button">Sign in</button><button class="authbtn primary" id="registerBtn" type="button">Đăng ký</button><button class="authbtn" id="logoutBtn" type="button" style="display:none"></button></div><div class="menu-panel" id="menuPanel" role="menu" aria-labelledby="tocTitle"><h2 id="tocTitle"></h2><p class="status-sub" id="tocSub"></p><div class="menu-list" id="tocGrid"></div></div></nav>
 <div class="ticker" id="ticker" aria-label="Bảng giá chạy chữ"><span class="ticker-label" id="tickerLabel">📈 Giá</span><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div><span class="ticker-note" id="tickerNote"></span></div>

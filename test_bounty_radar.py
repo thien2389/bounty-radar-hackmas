@@ -240,6 +240,12 @@ class EndpointTests(unittest.TestCase):
         # No big standalone TOC card section left in the page body
         self.assertNotIn('class="toc"', body)
         self.assertNotIn('id="toc"', body)
+        # Full-bleed one-row mobile header: no short floating frame,
+        # logo on one line, auth buttons never wrap to a second row.
+        self.assertIn("nav.topbar{margin:0 -20px;padding:10px 20px;flex-wrap:nowrap}", body)
+        self.assertIn("nav.topbar{margin:0 -12px;padding:8px 12px;gap:6px;align-items:center}", body)
+        self.assertIn(".logo{white-space:nowrap}", body)
+        self.assertIn(".head-actions{flex-wrap:nowrap;flex:none}", body)
 
     def test_pro_layer_cmdk_favorites_share_alert_theme(self):
         status, _, body = self.get("/")
