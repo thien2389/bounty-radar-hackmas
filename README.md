@@ -33,9 +33,14 @@ browser (localStorage), never sent to a server.
   straight there and the menu closes itself (Esc / tap outside also closes).
   **Sign in / Đăng ký** stay compact in the same header (demo auth opens as
   a modal; logged-in name + logout stay in the header).
-  The main page highlights only **projects → checkers → blog**; stats/demo
-  scenarios, revoke and evidence follow as secondary sections, and the
-  **security game sits at the very end**. Welcome dialog (optional display
+  **Single-section views:** the home page shows only **projects + blog**
+  (plus the price ticker and footer); picking any item in the ☰ menu —
+  projects, blog, airdrop checker, X checker, other tasks, revoke,
+  evidence or the security game — shows **only that one section** and
+  hides everything else, with a **← Trang chính (Dự án + Blog)** back
+  button (the logo and the menu's Trang chính item also return home).
+  Views are hash-routed (`#home`, `#airdrop`, `#xchecker`, …) so links
+  and the browser back button work; Cmd+K picks switch views the same way. Welcome dialog (optional display
   name stored only in the browser) and live status chips for the Fly.io
   Machines connector, API and public-data-only rule are kept.
 - Bilingual VI/EN dashboard: sample public contest/airdrop cards — old or new, featured only while unexpired; expired items are labelled and hidden from the default view (incl.
@@ -93,7 +98,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (25 tests): endpoints
+- `test_bounty_radar.py` — automated tests (26 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -114,7 +119,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 25 tests ... OK
+# Ran 26 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).

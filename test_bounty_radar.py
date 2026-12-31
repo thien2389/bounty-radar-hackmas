@@ -199,7 +199,7 @@ class EndpointTests(unittest.TestCase):
             self.assertIn("'" + href + "'", body)
         order = ['id="list"', 'id="airdrop"', 'id="xchecker"',
                  'id="tasks"', 'id="blog"', 'id="revoke"',
-                 'id="evidence"', 'id="game"', "<footer>"]
+                 'id="evidence"', 'id="game"', '<footer id="siteFooter">']
         positions = [body.index(x) for x in order]
         self.assertEqual(positions, sorted(positions))
         # Header auth is compact at the top; the form itself is a modal,
@@ -264,7 +264,7 @@ class EndpointTests(unittest.TestCase):
                        "applyTheme", "jumpToProject", "filter==='fav'"]:
             self.assertIn(marker, body)
         self.assertIn("★ Yêu thích", body)
-        self.assertIn("25/25", body)
+        self.assertIn("26/26", body)
 
     def test_metamask_blog_public_vs_private_key(self):
         status, _, body = self.get("/")
@@ -279,6 +279,38 @@ class EndpointTests(unittest.TestCase):
                        "Private key (not a “private address”)",
                        "word-1 word-2 … word-12", "not a real seed"]:
             self.assertIn(marker, body)
+
+    def test_single_section_views_home_projects_blog_only(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        # Home = ticker chrome + projects + blog + footer; no checker,
+        # revoke, evidence, game, hero or stats sections on the main page.
+        self.assertIn("home:['ticker','list','blog','siteFooter']", body)
+        # Every menu pick shows only that one section.
+        for view in ["list:['list']", "blog:['blog']",
+                     "airdrop:['airdrop']", "xchecker:['xchecker']",
+                     "tasks:['tasks']", "revoke:['revoke']",
+                     "game:['game']"]:
+            self.assertIn(view, body)
+        self.assertIn("evidence:['stats','scenarios','evidence']", body)
+        for marker in ['id="homeBar"', 'id="homeBtn"', 'id="viewName"',
+                       'id="logoHome"', "showView", "applyView",
+                       "VIEW_SECTIONS", "view-hidden",
+                       "Trang chính (Dự án + Blog)", "'#home'",
+                       "chỉ hiện đúng mục đó"]:
+            self.assertIn(marker, body)
+        # Checkers are sibling sections now, not nested inside one wrapper,
+        # so each can be shown alone; tasks keeps its own login lock.
+        self.assertNotIn('id="xcheck"', body)
+        self.assertIn('<section class="xcheck" id="airdrop">', body)
+        self.assertIn('<section class="xcheck" id="xchecker">', body)
+        self.assertIn('<section class="xcheck" id="tasks">', body)
+        self.assertIn('id="tasksLocked"', body)
+        self.assertIn('id="taskLockNote"', body)
+        # Menu groups: home/projects/blog under Trang chính, rest under Thêm
+        self.assertIn("'#airdrop',0]", body)
+        self.assertIn("'#blog',1]", body)
+
 
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
