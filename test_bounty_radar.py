@@ -225,10 +225,18 @@ class EndpointTests(unittest.TestCase):
         for href in ["#list", "#airdrop", "#xchecker", "#tasks",
                      "#blog", "#revoke", "#evidence", "#game"]:
             self.assertIn("'" + href + "'", body)
-        # Compact one-topic-per-row menu: small text, little padding
-        self.assertIn(".menu-list{display:flex;flex-direction:column;gap:0", body)
-        self.assertIn(".menu-item{display:flex;gap:8px;align-items:center;padding:6px 7px", body)
-        self.assertIn(".menu-item b{flex:none;font-size:13px", body)
+        # Premium floating dropdown (Linear/Vercel/Raycast style):
+        # absolute panel, grouped topics, icon tiles, quiet hover arrow,
+        # no noisy badges/dividers pushing the header around.
+        self.assertIn(".menu-panel{position:absolute", body)
+        self.assertIn("backdrop-filter:blur(20px)", body)
+        self.assertIn(".menu-group{", body)
+        self.assertIn("menu-group", body)
+        self.assertIn("Trang chính", body)
+        self.assertIn(".menu-item .mi{flex:none;width:34px;height:34px", body)
+        self.assertIn(".menu-item:hover .marrow", body)
+        self.assertIn('class="marrow"', body)
+        self.assertNotIn("tocbadge", body.split("const menuItem")[1].split("tocGrid.innerHTML")[0])
         # No big standalone TOC card section left in the page body
         self.assertNotIn('class="toc"', body)
         self.assertNotIn('id="toc"', body)

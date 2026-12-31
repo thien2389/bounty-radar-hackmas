@@ -25,7 +25,9 @@ browser (localStorage), never sent to a server.
 
 ## What it does
 - Guided presentation layer: compact sticky header with a **☰ hamburger
-  menu** at the top gathering every topic (unexpired projects, airdrop
+  menu** — a floating, blurred dropdown in the Linear/Vercel/Raycast
+  style (grouped topics, icon tiles, quiet hover, no noisy badges) —
+  gathering every topic (unexpired projects, airdrop
   checker, X checker, other tasks, blog, wallet-approval revoke, evidence,
   security game) — tap ☰ to open the topic list, tap a topic to jump
   straight there and the menu closes itself (Esc / tap outside also closes).
@@ -83,7 +85,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (22 tests): endpoints
+- `test_bounty_radar.py` — automated tests (23 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -104,7 +106,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 22 tests ... OK
+# Ran 23 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).

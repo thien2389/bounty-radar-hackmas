@@ -223,29 +223,33 @@ footer a{color:#93c5fd;text-decoration:none}
 .socials .sg{background:#24292f}
 .socials .copyhint{color:#93c5fd;font-size:11.5px;font-weight:600}
 
-/* Hamburger menu: all topics gathered into the ☰ button at the top */
+/* Hamburger menu: floating dropdown in the Linear/Vercel/Raycast style.
+   Clean surface, even rhythm, quiet hover — no noisy badges or dividers. */
 .head-left{display:flex;align-items:center;gap:10px;min-width:0}
-.burger{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.burger:hover,.burger[aria-expanded="true"]{border-color:var(--acc);background:rgba(94,234,212,.12)}
-nav.topbar{flex-wrap:wrap}
-.menu-panel{display:none;flex-basis:min(460px,100%);margin-top:8px;border:1px solid rgba(94,234,212,.35);border-radius:12px;background:linear-gradient(180deg,rgba(13,20,36,.97),rgba(7,11,20,.97));padding:8px 10px;box-shadow:0 18px 44px rgba(0,0,0,.5);max-height:78vh;overflow:auto}
-.menu-panel.open{display:block}
-.menu-panel h2{margin:0;font-size:14px;letter-spacing:-.01em}
-.menu-panel h2 .grad{background:linear-gradient(92deg,var(--acc),#38bdf8,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.menu-panel .status-sub{margin:2px 0 4px;font-size:11px;line-height:1.35}
-.menu-list{display:flex;flex-direction:column;gap:0;margin-top:4px}
-.menu-item{display:flex;gap:8px;align-items:center;padding:6px 7px;border-bottom:1px solid rgba(148,163,184,.14);border-radius:7px;color:var(--txt);text-decoration:none;transition:background .15s}
-.menu-item:last-child{border-bottom:0}
-.menu-item:hover{background:rgba(94,234,212,.09)}
-.menu-item .mi{font-size:15px;line-height:1;flex:none;width:19px;text-align:center}
-.menu-item>span:last-child{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
-.menu-item b{flex:none;font-size:13px;letter-spacing:-.01em;white-space:nowrap}
-.menu-item span{color:var(--mut);font-size:11px;line-height:1.3}
-.menu-item>span:last-child>span:not(.tocbadge){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.menu-item br{display:none}
-.menu-item .tocbadge{display:inline-block;flex:none;margin-left:auto;padding:1px 6px;border-radius:999px;background:rgba(94,234,212,.13);color:var(--acc);font-size:9px;font-weight:900;letter-spacing:.03em}
-.menu-item.secondary .tocbadge{background:rgba(129,140,248,.16);color:#a5b4fc}
-@media(max-width:640px){.menu-panel{flex-basis:100%}.menu-item{padding:6px 5px}.menu-item>span:last-child>span:not(.tocbadge){display:none}.logo{font-size:15px}}
+.burger{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e8eefc;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s,color .15s}
+.burger:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);color:#fff}
+.burger[aria-expanded="true"]{background:#fff;border-color:#fff;color:#05070d}
+.burger:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav.topbar{position:sticky}
+.menu-panel{position:absolute;top:calc(100% + 10px);left:0;width:min(340px,calc(100vw - 40px));max-height:min(78vh,620px);overflow:auto;padding:8px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(13,17,28,.92);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 64px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.985);transform-origin:top left;transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:50;scrollbar-width:thin}
+.menu-panel.open{opacity:1;visibility:visible;transform:none}
+.menu-panel h2{margin:8px 10px 2px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7d8cab}
+.menu-panel h2 .grad{color:#aebbd6}
+.menu-panel .status-sub{display:none}
+.menu-list{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.menu-group{margin:10px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748f}
+.menu-group:first-child{margin-top:2px}
+.menu-item{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:11px;color:var(--txt);text-decoration:none;transition:background .13s}
+.menu-item:hover,.menu-item:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.menu-item .mi{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.045);font-size:16px;line-height:1;transition:border-color .13s,background .13s}
+.menu-item:hover .mi{border-color:rgba(94,234,212,.4);background:rgba(94,234,212,.08)}
+.menu-item .mtext{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.menu-item b{font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item .mdesc{color:#8b9bb8;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item .marrow{flex:none;color:#5b6b8c;font-size:14px;opacity:0;transform:translateX(-3px);transition:opacity .13s,transform .13s,color .13s}
+.menu-item:hover .marrow,.menu-item:focus-visible .marrow{opacity:1;transform:none;color:var(--acc)}
+@media(max-width:640px){.menu-panel{width:min(340px,calc(100vw - 24px));left:-4px}.logo{font-size:15px}.menu-item{padding:10px}.menu-item .marrow{opacity:.45;transform:none}}
+@media(prefers-reduced-motion:reduce){.menu-panel,.menu-item .marrow{transition:none}}
 /* Topic table of contents: one card per topic, click to jump */
 .toc{margin:30px 0 8px}
 .toc-head{text-align:center;max-width:760px;margin:0 auto}
@@ -923,26 +927,27 @@ function cd(d){let s=Math.floor((new Date(d)-Date.now())/1000);if(s<0)return T[l
 function pct(d){let total=30*864e5,left=new Date(d)-Date.now();return Math.max(3,Math.min(100,100-left/total*100))}
 
 function renderLab(){const vi=lang==='vi';
-tocTitle.innerHTML=vi?'📚 Mục lục <span class="grad">từng chủ đề</span>':'📚 Contents <span class="grad">by topic</span>';
+tocTitle.innerHTML=vi?'Điều hướng':'Navigation';
 tocSub.textContent=vi?'Bấm một chủ đề để nhảy thẳng tới đó, menu tự đóng. Trang chính nổi bật dự án, kiểm tra và blog; game ở cuối trang.':'Tap a topic to jump straight there; the menu closes itself. The main page highlights projects, checkers and the blog; the game is at the end.';menuBtn.setAttribute('aria-label',vi?'Mở mục lục chủ đề':'Open topic menu');
 const topics=vi?[
-['🎯','Dự án còn hạn','Contest & airdrop miễn phí chưa hết hạn, đếm ngược từng giây.','#list',1],
-['🪙','Kiểm tra airdrop','Dán ví công khai, không cần đăng nhập, xem có tiền/claim được chưa.','#airdrop',1],
-['𝕏','Kiểm tra X','Handle công khai: bài đăng, tag, follow, repost, quote, reply.','#xchecker',1],
-['🏆','Nhiệm vụ khác','Discord, Telegram, Galxe/Zealy/TaskOn, testnet, check-in, waitlist.','#tasks',1],
-['📰','Blog','Tiền ảo, tài chính, AI và an toàn — đọc ngay trong trang.','#blog',1],
-['🛡️','Thu hồi quyền ví','Quét approve/delegate, báo giá gas + $1 trước khi bạn tự ký.','#revoke',0],
-['🧪','Bằng chứng','Scoreboard an toàn, connector, API và test tự động.','#evidence',0],
-['🎮','Game bảo mật','10 tình huống lừa đảo, chơi trong trang ở cuối.','#game',0]]
-:[['🎯','Unexpired projects','Free contests & airdrops still open, with per-second countdowns.','#list',1],
-['🪙','Airdrop checker','Paste a public wallet, no login, see funds/claimable status.','#airdrop',1],
-['𝕏','X checker','Public handle: posts, tags, follow, repost, quote, reply.','#xchecker',1],
-['🏆','Other tasks','Discord, Telegram, Galxe/Zealy/TaskOn, testnet, check-in, waitlist.','#tasks',1],
-['📰','Blog','Crypto, finance, AI and safety — read right on this page.','#blog',1],
-['🛡️','Revoke approvals','Scan approvals/delegates, quote gas + $1 before you sign.','#revoke',0],
-['🧪','Evidence','Safety scoreboard, connector, API and automated tests.','#evidence',0],
-['🎮','Security game','10 scam scenarios, played in-page at the end.','#game',0]];
-tocGrid.innerHTML=topics.map(x=>`<a class="menu-item ${x[4]?'main':'secondary'}" role="menuitem" href="${x[3]}"><span class="mi">${x[0]}</span><span><b>${x[1]}</b><span>${x[2]}</span><br><span class="tocbadge">${x[4]?(vi?'TRANG CHÍNH':'MAIN'):(vi?'PHẦN PHỤ':'MORE')}</span></span></a>`).join('');
+['🎯','Dự án còn hạn','Contest & airdrop chưa hết hạn','#list',1],
+['🪙','Kiểm tra airdrop','Ví công khai · không cần đăng nhập','#airdrop',1],
+['𝕏','Kiểm tra X','Bài đăng, tag, follow, repost','#xchecker',1],
+['🏆','Nhiệm vụ khác','Discord, Telegram, quest, testnet','#tasks',1],
+['📰','Blog','Tiền ảo, tài chính, AI, an toàn','#blog',1],
+['🛡️','Thu hồi quyền ví','Quét approve · báo giá trước khi ký','#revoke',0],
+['🧪','Bằng chứng','Scoreboard an toàn & test tự động','#evidence',0],
+['🎮','Game bảo mật','10 tình huống lừa đảo','#game',0]]
+:[['🎯','Unexpired projects','Contests & airdrops still open','#list',1],
+['🪙','Airdrop checker','Public wallet · no login needed','#airdrop',1],
+['𝕏','X checker','Posts, tags, follow, repost','#xchecker',1],
+['🏆','Other tasks','Discord, Telegram, quests, testnet','#tasks',1],
+['📰','Blog','Crypto, finance, AI, safety','#blog',1],
+['🛡️','Revoke approvals','Scan approvals · quote before signing','#revoke',0],
+['🧪','Evidence','Safety scoreboard & automated tests','#evidence',0],
+['🎮','Security game','10 scam scenarios','#game',0]];
+const menuItem=x=>`<a class="menu-item ${x[4]?'main':'secondary'}" role="menuitem" href="${x[3]}"><span class="mi">${x[0]}</span><span class="mtext"><b>${x[1]}</b><span class="mdesc">${x[2]}</span></span><span class="marrow" aria-hidden="true">→</span></a>`;
+tocGrid.innerHTML=`<div class="menu-group">${vi?'Trang chính':'Main'}</div>`+topics.filter(x=>x[4]).map(menuItem).join('')+`<div class="menu-group">${vi?'Thêm':'More'}</div>`+topics.filter(x=>!x[4]).map(menuItem).join('');
 document.querySelectorAll('.menu-item').forEach(a=>a.onclick=()=>closeMenu());
 const chips=vi?[['Connector','Fly.io Machines đã gắn'],['API','/api · /scoreboard sẵn sàng'],['Dữ liệu','chỉ thông tin công khai'],['An toàn','0 seed/API/cookie']]
 :[['Connector','Fly.io Machines attached'],['API','/api · /scoreboard ready'],['Data','public information only'],['Safety','0 seed/API/cookie']];
