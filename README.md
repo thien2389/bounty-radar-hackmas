@@ -1,13 +1,13 @@
 # Bounty Radar — Fly.io Hack-mas entry
 
-A public free-contest checker running on a Fly.io Sprite. Visitors first sign in — **Google / X / Discord / Telegram buttons (demo
+A public free-contest checker running on a Fly.io Sprite. The **airdrop/public-wallet checker works with no login at all**. For the other checkers, visitors first sign in — **Google / X / Discord / Telegram buttons (demo
 OAuth UI, real OAuth not connected yet; clicking creates a demo session
 in the browser, no password/API key/cookie taken)** or a **demo account**
 (stored only in their own browser, password hashed; never use a real/X
 password) — then enter
 a **public X handle** and pick a project/requirement (post with tag, follow,
 repost, quote, reply) to get a verification checklist built from public
-X search links. After login they can also paste a **public wallet address**
+X search links. With or without login they can paste a **public wallet address**
 (EVM/Solana), pick a network (Ethereum/Base/BSC/Arbitrum/Polygon/Solana)
 and a sample airdrop project to get a reward-check checklist with public
 explorer links (Etherscan/BaseScan/BscScan/Arbiscan/Polygonscan/Solscan)
@@ -41,7 +41,7 @@ browser (localStorage), never sent to a server.
   time shown to the second);
   SJC/world gold, fuel, WTI/Brent oil and VN-Index shown as clearly
   labelled demo/manual values. Reference only, not investment advice.
-- Airdrop/reward wallet checker: public address + network + sample project,
+- Airdrop/reward wallet checker (**no login required**): public address + network + sample project,
   explorer + official checker links, seed/private-key warning, plus a
   result classification recorded after checking the official page —
   has funds/claimable, no funds yet/waiting snapshot, or not eligible
