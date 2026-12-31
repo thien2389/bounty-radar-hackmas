@@ -97,8 +97,11 @@ browser (localStorage), never sent to a server.
   public handle/wallet validators, secret-shaped-input guard, X/wallet
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
-  (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (26 tests): endpoints
+  (`/`, `/api`, `/brief`, `/scoreboard`, `/demo.mp4`, `/demo-poster.jpg`).
+- `demo.mp4` — 41-second English demo video (1280×720), plays in-page in
+  the Evidence section; ends with the test source pages (this repo,
+  `/scoreboard`, `/api`, `/brief`, `test_bounty_radar.py`).
+- `test_bounty_radar.py` — automated tests (27 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -119,7 +122,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 26 tests ... OK
+# Ran 27 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).

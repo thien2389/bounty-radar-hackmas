@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bounty Radar dashboard — Linear/Vercel/Raycast-inspired, bilingual."""
-import json
+import json, os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from agent import WATCHLIST, brief, safety_scoreboard
 from urllib.parse import urlparse
@@ -187,6 +187,7 @@ button,input{font:inherit}
 @media(max-width:640px){.bloggrid{grid-template-columns:1fr}}
 .evidence{margin:42px 0 6px;background:linear-gradient(180deg,rgba(34,197,94,.10),rgba(255,255,255,.03));border:1px solid rgba(34,197,94,.35);border-radius:24px;padding:24px}
 .evidence h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em}
+.demovideo{margin-top:18px}.demovideo video{width:100%;aspect-ratio:16/9;display:block;border-radius:18px;border:1px solid var(--line);background:#05070d}.demovideo p{margin:10px 2px 0;color:var(--mut);font-size:13.5px;line-height:1.6}
 .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
 .score{background:rgba(5,7,13,.45);border:1px solid var(--line);border-radius:18px;padding:18px}
 .score b{font-size:34px;letter-spacing:-.03em;display:block;color:#4ade80}
@@ -560,10 +561,11 @@ body.single-view .wrap{padding-top:0}
 <section class="evidence" id="evidence">
 <h2 id="evTitle"></h2>
 <p class="status-sub" id="evSub"></p>
+<div class="demovideo"><video controls preload="metadata" playsinline poster="/demo-poster.jpg" src="/demo.mp4"></video><p id="evVideoCap"></p></div>
 <div class="statusbar" id="statusBar"></div>
 <div class="scoregrid" id="scoreGrid"></div>
 <div class="demosteps" id="demoSteps"></div>
-<div class="evlinks"><a href="/scoreboard">/scoreboard JSON ↗</a><a href="/api">/api JSON ↗</a><a href="/brief">/brief ↗</a><a href="https://github.com/thien2389/bounty-radar-hackmas" target="_blank" rel="noopener">GitHub tests ↗</a></div>
+<div class="evlinks"><a href="/demo.mp4">🎬 Video demo (EN) ↗</a><a href="/scoreboard">/scoreboard JSON ↗</a><a href="/api">/api JSON ↗</a><a href="/brief">/brief ↗</a><a href="https://github.com/thien2389/bounty-radar-hackmas" target="_blank" rel="noopener">GitHub source ↗</a><a href="https://github.com/thien2389/bounty-radar-hackmas/blob/main/test_bounty_radar.py" target="_blank" rel="noopener">Test source: test_bounty_radar.py ↗</a></div>
 <code class="cmd">python3 -m unittest -v test_bounty_radar.py</code>
 </section>
 <section class="game" id="game">
@@ -1011,6 +1013,7 @@ document.getElementById('revAll').onclick=revRevokeAll;
 function renderEvidence(){const vi=lang==='vi';
 evTitle.textContent=vi?'🧪 Bằng chứng & scoreboard an toàn':'🧪 Evidence & safety scoreboard';
 evSub.textContent=vi?'Số liệu dưới đây do code tự chạy kiểm tra mẫu thật (endpoint /scoreboard), không phải số bịa: chỉ handle công khai và địa chỉ ví công khai, không bao giờ xin seed/API key/cookie.':'These numbers are computed by real sample checks in code (see /scoreboard), not made up: public handles and public wallet addresses only, never seed/API key/cookie.';
+evVideoCap.textContent=vi?'🎬 Video demo tiếng Anh 41 giây, phát ngay trong trang: trang chính Dự án + Blog, menu từng mục, kiểm tra airdrop/X/nhiệm vụ khác, thu hồi quyền ví, blog + game, và nguồn trang test ở cuối video.':'🎬 41-second English demo video, plays in-page: Projects + Blog home, single-section menu, airdrop/X/other-task checkers, approval revoke, blog + game, and test source pages at the end.';
 const cards=[[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt (validate handle/ví, chặn secret, tạo checklist)':'sample checks passed (handle/wallet validation, secret guard, checklists)'],
 [SCORE.seed_api_cookie_requests,vi?'lần xin seed / API key / cookie':'seed / API key / cookie requests'],
 [SCORE.keys_stored_server_side,vi?'key lưu trên máy chủ':'keys stored server-side'],
@@ -1064,7 +1067,7 @@ const scenes=vi?[
 ['🪙','Airdrop: is there money yet?','Do not connect a wallet to strange pages. Paste a public address to inspect explorers and official claim pages.',['Paste a public wallet address','Pick network + project','Record: claimable / waiting / ineligible'],'Check public wallet →'],
 ['✉️','Waitlist: are you in the queue?','Confirmation email may sit in Spam; record the queue position before it gets lost.',['Enter project name/waitlist link','Find the confirmation email','Record queue position'],'Check waitlist →']];
 const sceneTargets=['#xchecker','#airdrop','#tasks'];sceneGrid.innerHTML=scenes.map((x,i)=>`<article class="scene"><div class="sicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><ol>${x[3].map(y=>`<li>${y}</li>`).join('')}</ol><a href="${sceneTargets[i]}">${x[4]}</a></article>`).join('');
-const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[8,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['26/26',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
+const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[8,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['27/27',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
 metrics.innerHTML=mets.map(x=>`<div class="metric"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 welcomeKicker.textContent=vi?'CHÀO MỪNG ĐẾN BOUNTY RADAR':'WELCOME TO BOUNTY RADAR';
 welcomeTitle.textContent=vi?'Gặp radar săn thưởng không ngủ quên hạn chót.':'Meet the reward radar that never sleeps on a deadline.';
@@ -1611,6 +1614,44 @@ class H(BaseHTTPRequestHandler):
             body = (PAGE.replace("__DATA__", json.dumps(WATCHLIST, ensure_ascii=False))
                         .replace("__SCORE__", json.dumps(safety_scoreboard(), ensure_ascii=False))).encode()
             ctype = "text/html; charset=utf-8"
+        elif path in ("/demo.mp4", "/demo-poster.jpg"):
+            fname = "demo.mp4" if path == "/demo.mp4" else "demo-poster.jpg"
+            fpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), fname)
+            try:
+                with open(fpath, "rb") as fh:
+                    data = fh.read()
+            except OSError:
+                data = b""
+            if not data:
+                status = 404
+                body, ctype = b"Not found", "text/plain; charset=utf-8"
+            else:
+                ctype = "video/mp4" if fname.endswith(".mp4") else "image/jpeg"
+                rng = self.headers.get("Range", "")
+                start, end = 0, len(data) - 1
+                if rng.startswith("bytes="):
+                    try:
+                        a, _, b = rng[6:].partition("-")
+                        if a:
+                            start = int(a)
+                        if b:
+                            end = min(int(b), end)
+                    except ValueError:
+                        start, end = 0, len(data) - 1
+                if start > end or start >= len(data):
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{len(data)}")
+                    self.end_headers()
+                    return
+                body = data[start:end + 1]
+                self.send_response(206 if rng.startswith("bytes=") else 200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
         else:
             status = 404
             body, ctype = b"Not found", "text/plain; charset=utf-8"

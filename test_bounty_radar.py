@@ -264,7 +264,7 @@ class EndpointTests(unittest.TestCase):
                        "applyTheme", "jumpToProject", "filter==='fav'"]:
             self.assertIn(marker, body)
         self.assertIn("★ Yêu thích", body)
-        self.assertIn("26/26", body)
+        self.assertIn("27/27", body)
 
     def test_metamask_blog_public_vs_private_key(self):
         status, _, body = self.get("/")
@@ -311,6 +311,26 @@ class EndpointTests(unittest.TestCase):
         self.assertIn("'#airdrop',0]", body)
         self.assertIn("'#blog',1]", body)
 
+
+    def test_demo_video_in_evidence_and_test_sources(self):
+        _, _, body = self.get("/")
+        # English demo video plays in-page inside Evidence, no external host
+        self.assertIn('src="/demo.mp4"', body)
+        self.assertIn('poster="/demo-poster.jpg"', body)
+        self.assertIn("41-second English demo video", body)
+        self.assertIn("test source pages at the end", body)
+        # Test source pages linked from Evidence
+        self.assertIn("/scoreboard", body)
+        self.assertIn("blob/main/test_bounty_radar.py", body)
+        # Video file served with range support for seeking
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/demo.mp4",
+            headers={"Range": "bytes=0-99"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            self.assertEqual(r.status, 206)
+            self.assertEqual(r.headers.get_content_type(), "video/mp4")
+            self.assertEqual(len(r.read()), 100)
+            self.assertIn("bytes 0-99/", r.headers["Content-Range"])
 
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
