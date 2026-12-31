@@ -11,7 +11,7 @@ X search links. With or without login they can paste a **public wallet address**
 (EVM/Solana), pick a network (Ethereum/Base/BSC/Arbitrum/Polygon/Solana)
 and a sample airdrop project to get a reward-check checklist with public
 explorer links (Etherscan/BaseScan/BscScan/Arbiscan/Polygonscan/Solscan)
-and official checker/claim pages. It also checks other task types after login — **Discord** (join server/role), **Telegram** (join group/channel), **Galxe/Zealy/TaskOn quests**, **testnet/faucet**, **daily check-in** and **email waitlist** — from a public handle/link with tickable checklists and public verification links. A **blog post** introduces Bounty Radar itself — every checker, demo sign-in (Google/X/Discord/Telegram) and the never-ask-for-keys safety rule, with try-it-now calls to action. A **notable blog** section also covers crypto, personal finance and AI: creating a MetaMask wallet safely, safe airdrop hunting, seed/API-key/cookie scams, quest checking, deadlines/snapshots, emergency funds and verifying AI output — general education only, no investment advice, no promised returns. **Never enter a seed phrase or private
+and official checker/claim pages. It also checks other task types after login — **Discord** (join server/role), **Telegram** (join group/channel), **Galxe/Zealy/TaskOn quests**, **testnet/faucet**, **daily check-in** and **email waitlist** — from a public handle/link with tickable checklists and public verification links. A **blog post** introduces Bounty Radar itself — every checker, demo sign-in (Google/X/Discord/Telegram) and the never-ask-for-keys safety rule, with try-it-now calls to action. A **notable blog** section also covers crypto, personal finance and AI: creating a MetaMask wallet safely (public address vs private key/seed, with masked illustrations only), safe airdrop hunting, seed/API-key/cookie scams, quest checking, deadlines/snapshots, emergency funds and verifying AI output — general education only, no investment advice, no promised returns. **Never enter a seed phrase or private
 key** — public address only, never sign strange transactions.
 
 **Privacy:** public information only. The app never asks for a password,
@@ -93,7 +93,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (24 tests): endpoints
+- `test_bounty_radar.py` — automated tests (25 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -114,7 +114,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 24 tests ... OK
+# Ran 25 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).

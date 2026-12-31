@@ -264,7 +264,21 @@ class EndpointTests(unittest.TestCase):
                        "applyTheme", "jumpToProject", "filter==='fav'"]:
             self.assertIn(marker, body)
         self.assertIn("★ Yêu thích", body)
-        self.assertIn("24/24", body)
+        self.assertIn("25/25", body)
+
+    def test_metamask_blog_public_vs_private_key(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        for marker in ["Địa chỉ ví công khai (public address)",
+                       "0x1234…abcd", "không phải ví thật",
+                       "Private key (khóa riêng tư",
+                       "không phải “địa chỉ riêng tư”",
+                       "64 ký tự hex", "0x••••••••••••",
+                       "từ-1 từ-2 … từ-12", "không phải seed thật",
+                       "Public wallet address", "not a real wallet",
+                       "Private key (not a “private address”)",
+                       "word-1 word-2 … word-12", "not a real seed"]:
+            self.assertIn(marker, body)
 
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
