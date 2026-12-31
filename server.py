@@ -94,8 +94,17 @@ button,input{font:inherit}
 .xtask input{width:20px;height:20px;accent-color:#2dd4bf;flex:none;margin-top:2px}
 .xtask b{display:block;line-height:1.45}.xtask span{color:var(--mut);font-size:13px;line-height:1.55}
 .xtask a{color:#7dd3fc;font-weight:800;text-decoration:none;font-size:13px}
-@media(max-width:900px){.xform{grid-template-columns:1fr 1fr}.xgo{grid-column:1/-1}}
-@media(max-width:560px){.xform{grid-template-columns:1fr}}
+.wform{display:grid;grid-template-columns:2fr 1fr 1.2fr auto;gap:10px;margin-top:16px}
+.wform label{font-size:12px;font-weight:800;color:var(--mut);display:grid;gap:6px}
+.wform input,.wform select{background:rgba(5,7,13,.55);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none;min-width:0}
+.wform input:focus,.wform select:focus{border-color:var(--acc)}
+.wform select option{background:#0b101d}
+.airhead{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.airhead h3{margin:0;font-size:clamp(21px,3.4vw,28px);letter-spacing:-.02em}
+.warnbox{margin:14px 0;padding:13px 15px;border:1px solid rgba(248,113,113,.45);background:rgba(248,113,113,.09);border-radius:14px;line-height:1.6;font-size:14px}
+.warnbox b{color:#fca5a5}
+@media(max-width:900px){.xform,.wform{grid-template-columns:1fr 1fr}.xgo{grid-column:1/-1}}
+@media(max-width:560px){.xform,.wform{grid-template-columns:1fr}}
 
 .authbox{max-width:460px;margin:18px auto 4px;background:rgba(5,7,13,.5);border:1px solid var(--line);border-radius:20px;padding:22px}
 .authtabs{display:flex;gap:8px;margin-bottom:16px}
@@ -105,6 +114,13 @@ button,input{font:inherit}
 .authbox input{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none}
 .authbox input:focus{border-color:var(--acc)}
 .authgo{width:100%;margin-top:18px;background:var(--acc);color:#04201a;border:0;border-radius:12px;padding:13px;font-weight:850;cursor:pointer}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:6px}
+.social button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
+.social button:hover{border-color:var(--acc)}
+.social .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+.ic.g{background:#fff;color:#4285f4}.ic.x{background:#000;color:#fff;border:1px solid #333}.ic.d{background:#5865f2;color:#fff}.ic.tg{background:#229ed9;color:#fff}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:16px 0 4px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .authnote{color:var(--mut);font-size:13px;line-height:1.6;margin:14px 0 0}
 .userbar{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 15px;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.07);border-radius:14px}
 .userbar b{color:var(--acc)}
@@ -128,6 +144,14 @@ footer a{color:#93c5fd;text-decoration:none}
 <div class="privacy" id="xPrivacy"></div>
 
 <div class="authbox" id="authBox">
+<div class="social">
+<button data-provider="Google"><span class="ic g">G</span>Google</button>
+<button data-provider="X"><span class="ic x">𝕏</span>X</button>
+<button data-provider="Discord"><span class="ic d">D</span>Discord</button>
+<button data-provider="Telegram"><span class="ic tg">✈</span>Telegram</button>
+</div>
+<p class="authnote" id="socialNote"></p>
+<div class="or"><span id="orText"></span></div>
 <div class="authtabs"><button id="tabLogin" class="on"></button><button id="tabRegister"></button></div>
 <label><span id="authUserLabel"></span><input id="authUser" autocomplete="username" spellcheck="false" placeholder="vd: minh_anh"></label>
 <label><span id="authPassLabel"></span><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
@@ -146,6 +170,19 @@ footer a{color:#93c5fd;text-decoration:none}
 </div>
 <p class="xerr" id="xErr"></p>
 <div class="xresult" id="xResult"></div>
+<div class="airhead">
+<h3 id="airTitle"></h3>
+<p class="status-sub" id="airSub"></p>
+<div class="warnbox" id="airWarn"></div>
+<div class="wform">
+<label><span id="wAddrLabel"></span><input id="wAddr" placeholder="0x… / địa chỉ Solana" autocomplete="off" spellcheck="false"></label>
+<label><span id="wNetLabel"></span><select id="wNet"></select></label>
+<label><span id="wProjectLabel"></span><select id="wProject"></select></label>
+<button class="xgo" id="wGo"></button>
+</div>
+<p class="xerr" id="wErr"></p>
+<div class="xresult" id="wResult"></div>
+</div>
 </div>
 </section>
 <div class="toolbar" id="list"><span id="filters"></span><input class="search" id="q" placeholder="Tìm contest / Search…"></div>
@@ -155,8 +192,8 @@ footer a{color:#93c5fd;text-decoration:none}
 </div>
 <script>
 const DATA=__DATA__;let lang='vi',filter='all';
-const T={vi:{k:'✦ Agent săn thưởng · quét mỗi 10 phút',h:'Contest miễn phí.<br><span class="grad">Không sót hạn chót.</span>',sub:'Bounty Radar theo dõi contest & bounty $0 phí vào — không nạp tiền, không gas, không KYC — và kiểm tra nhiệm vụ X bằng handle công khai.',cta:'Xem danh sách ↓',all:'Tất cả',submitted:'✓ Đã nộp',waiting:'◐ Chờ kết quả',open:'● Đang mở',blocked:'✕ Bị chặn',left:'⏳ Còn',closed:'Đã đóng',src:'Link nguồn ↗',total:'contest đang theo dõi',money:'chỉ thông tin công khai',fee:'phí vào mỗi contest',scan:'quét lại mỗi',free:'MIỄN PHÍ',openLink:'Mở ↗',login:'Đăng nhập',register:'Tạo tài khoản',authUser:'Tên đăng nhập demo',authPass:'Mật khẩu demo',authNote:'⚠️ Đây là <b>đăng nhập demo</b>: tài khoản chỉ lưu trên trình duyệt của bạn (localStorage), mật khẩu được băm trước khi lưu. <b>Đừng dùng mật khẩu thật</b>, nhất là mật khẩu X. Trang không lấy credential X, API key hay cookie của bạn. Đăng nhập xong mới kiểm tra và xem báo cáo.',authHello:'Xin chào',logout:'Đăng xuất',authErrEmpty:'Nhập tên đăng nhập và mật khẩu demo (tối thiểu 4 ký tự).',authErrExists:'Tên đăng nhập đã tồn tại trên trình duyệt này, hãy đăng nhập.',authErrWrong:'Sai tên đăng nhập hoặc mật khẩu demo.',authErrNoUser:'Chưa có tài khoản demo này, hãy tạo tài khoản trước.',xTitle:'Kiểm tra nhiệm vụ X bằng handle công khai',xSub:'Dự án yêu cầu đăng bài, follow hay repost trên X? Nhập handle công khai, Bounty Radar tạo checklist và link tìm kiếm X công khai để đối chiếu tình hình cho bạn.',xPrivacy:'🔒 <b>Chỉ dùng thông tin công khai.</b> Trang này <b>không bao giờ</b> xin mật khẩu, API key, cookie hay token của bạn. Handle chỉ lưu trên trình duyệt của bạn (localStorage), không gửi lên máy chủ.',xHandle:'Handle X công khai',xProject:'Dự án / cuộc thi',xReq:'Yêu cầu cần kiểm tra',xKeyword:'Tag / từ khóa (nếu có)',xGo:'Kiểm tra tình hình',xErr:'Handle chưa đúng: chỉ gồm chữ, số, dấu gạch dưới, tối đa 15 ký tự (vd @ten_cua_ban).',xCustom:'Dự án khác',reqPost:'Đăng bài có tag dự án',reqFollow:'Follow tài khoản dự án',reqRepost:'Repost bài dự án',reqQuote:'Quote bài dự án',reqReply:'Reply bài dự án',xFor:'Kết quả kiểm tra cho',xDone:'mục đã tick',xOpen:'Mở link kiểm tra ↗',xNote:'Tick khi bạn đã tự đối chiếu trên X. Link tìm kiếm chỉ mở trang công khai của X, không cần đăng nhập vào trang này.',tProfile:'Mở hồ sơ công khai',dProfile:'Kiểm tra đúng tài khoản và bài đăng mới nhất trên hồ sơ.',tSearch:'Tìm bài đăng khớp yêu cầu',dSearch:'Tìm kiếm công khai trên X theo handle + tag/từ khóa của dự án.',tFollowing:'Mở danh sách đang follow',dFollowing:'Đối chiếu tài khoản dự án có trong danh sách follow công khai không.',tReposts:'Xem bài đăng & repost trên hồ sơ',dReposts:'Repost/quote hiển thị trên hồ sơ công khai, đối chiếu bài của dự án.',tReplies:'Xem replies công khai',dReplies:'Mở tab replies để đối chiếu bình luận dưới bài dự án.'},
-en:{k:'✦ Bounty agent · scans every 10 minutes',h:'Free contests.<br><span class="grad">Never miss a deadline.</span>',sub:'Bounty Radar tracks $0-entry contests & bounties — no deposits, gas or KYC — with a live countdown to every deadline.',cta:'View the list ↓',all:'All',submitted:'✓ Submitted',waiting:'◐ Waiting',open:'● Open',blocked:'✕ Blocked',left:'⏳',closed:'Closed',src:'Source ↗',total:'contests tracked',money:'public info only',fee:'entry fee per contest',scan:'rescans every',free:'FREE',openLink:'Open ↗',login:'Log in',register:'Create account',authUser:'Demo username',authPass:'Demo password',authNote:'⚠️ This is a <b>demo login</b>: the account is stored only in your browser (localStorage) and the password is hashed before storing. <b>Do not use a real password</b>, especially your X password. This page never takes your X credentials, API key or cookie. Log in to run checks and view reports.',authHello:'Hello',logout:'Log out',authErrEmpty:'Enter a demo username and password (at least 4 characters).',authErrExists:'That username already exists in this browser; log in instead.',authErrWrong:'Wrong demo username or password.',authErrNoUser:'No such demo account yet; create one first.',xTitle:'Check X tasks with a public handle',xSub:'Does a project ask you to post, follow or repost on X? Enter a public handle and Bounty Radar builds a checklist with public X search links to verify the situation.',xPrivacy:'🔒 <b>Public information only.</b> This page <b>never</b> asks for your password, API key, cookie or token. Your handle is stored only in your browser (localStorage), never sent to a server.',xHandle:'Public X handle',xProject:'Project / contest',xReq:'Requirement to check',xKeyword:'Tag / keyword (optional)',xGo:'Check status',xErr:'Invalid handle: letters, numbers and underscores only, max 15 characters (e.g. @your_name).',xCustom:'Other project',reqPost:'Post tagging the project',reqFollow:'Follow the project account',reqRepost:'Repost the project post',reqQuote:'Quote the project post',reqReply:'Reply to the project post',xFor:'Check results for',xDone:'items ticked',xOpen:'Open verification link ↗',xNote:'Tick each item after verifying it yourself on X. Search links open public X pages only; no sign-in to this page is needed.',tProfile:'Open public profile',dProfile:'Confirm the account and its latest posts.',tSearch:'Find posts matching the requirement',dSearch:'Public X search by handle + project tag/keyword.',tFollowing:'Open following list',dFollowing:'Check whether the project account appears in the public following list.',tReposts:'View posts & reposts on profile',dReposts:'Reposts/quotes appear on the public profile; match the project post.',tReplies:'View public replies',dReplies:'Open the replies tab to match comments under the project post.'}};
+const T={vi:{k:'✦ Agent săn thưởng · quét mỗi 10 phút',h:'Contest miễn phí.<br><span class="grad">Không sót hạn chót.</span>',sub:'Bounty Radar theo dõi contest & bounty $0 phí vào — không nạp tiền, không gas, không KYC — kiểm tra nhiệm vụ X bằng handle công khai và kiểm tra airdrop bằng địa chỉ ví công khai.',cta:'Xem danh sách ↓',all:'Tất cả',submitted:'✓ Đã nộp',waiting:'◐ Chờ kết quả',open:'● Đang mở',blocked:'✕ Bị chặn',left:'⏳ Còn',closed:'Đã đóng',src:'Link nguồn ↗',total:'contest đang theo dõi',money:'chỉ thông tin công khai',fee:'phí vào mỗi contest',scan:'quét lại mỗi',free:'MIỄN PHÍ',openLink:'Mở ↗',login:'Đăng nhập',register:'Tạo tài khoản',authUser:'Tên đăng nhập demo',authPass:'Mật khẩu demo',authNote:'⚠️ Đây là <b>đăng nhập demo</b>: tài khoản chỉ lưu trên trình duyệt của bạn (localStorage), mật khẩu được băm trước khi lưu. <b>Đừng dùng mật khẩu thật</b>, nhất là mật khẩu X. Trang không lấy credential X, API key hay cookie của bạn. Đăng nhập xong mới kiểm tra và xem báo cáo.',authHello:'Xin chào',logout:'Đăng xuất',authErrEmpty:'Nhập tên đăng nhập và mật khẩu demo (tối thiểu 4 ký tự).',authErrExists:'Tên đăng nhập đã tồn tại trên trình duyệt này, hãy đăng nhập.',authErrWrong:'Sai tên đăng nhập hoặc mật khẩu demo.',authErrNoUser:'Chưa có tài khoản demo này, hãy tạo tài khoản trước.',xTitle:'Kiểm tra nhiệm vụ X bằng handle công khai',xSub:'Dự án yêu cầu đăng bài, follow hay repost trên X? Nhập handle công khai, Bounty Radar tạo checklist và link tìm kiếm X công khai để đối chiếu tình hình cho bạn.',xPrivacy:'🔒 <b>Chỉ dùng thông tin công khai.</b> Trang này <b>không bao giờ</b> xin mật khẩu, API key, cookie hay token của bạn. Handle chỉ lưu trên trình duyệt của bạn (localStorage), không gửi lên máy chủ.',xHandle:'Handle X công khai',xProject:'Dự án / cuộc thi',xReq:'Yêu cầu cần kiểm tra',xKeyword:'Tag / từ khóa (nếu có)',xGo:'Kiểm tra tình hình',xErr:'Handle chưa đúng: chỉ gồm chữ, số, dấu gạch dưới, tối đa 15 ký tự (vd @ten_cua_ban).',xCustom:'Dự án khác',reqPost:'Đăng bài có tag dự án',reqFollow:'Follow tài khoản dự án',reqRepost:'Repost bài dự án',reqQuote:'Quote bài dự án',reqReply:'Reply bài dự án',xFor:'Kết quả kiểm tra cho',xDone:'mục đã tick',xOpen:'Mở link kiểm tra ↗',xNote:'Tick khi bạn đã tự đối chiếu trên X. Link tìm kiếm chỉ mở trang công khai của X, không cần đăng nhập vào trang này.',tProfile:'Mở hồ sơ công khai',dProfile:'Kiểm tra đúng tài khoản và bài đăng mới nhất trên hồ sơ.',tSearch:'Tìm bài đăng khớp yêu cầu',dSearch:'Tìm kiếm công khai trên X theo handle + tag/từ khóa của dự án.',tFollowing:'Mở danh sách đang follow',dFollowing:'Đối chiếu tài khoản dự án có trong danh sách follow công khai không.',tReposts:'Xem bài đăng & repost trên hồ sơ',dReposts:'Repost/quote hiển thị trên hồ sơ công khai, đối chiếu bài của dự án.',tReplies:'Xem replies công khai',dReplies:'Mở tab replies để đối chiếu bình luận dưới bài dự án.',airTitle:'Kiểm tra airdrop & trả thưởng bằng ví công khai',airSub:'Dán địa chỉ ví công khai, chọn mạng và dự án mẫu — Bounty Radar tạo checklist kèm link explorer công khai và trang checker/claim chính thức để bạn tự đối chiếu ví có đủ điều kiện nhận thưởng không.',airWarn:'🚫 <b>Tuyệt đối không nhập seed phrase / private key.</b> Chỉ dán <b>địa chỉ ví công khai</b> (0x… hoặc địa chỉ Solana). Không ký giao dịch lạ, không approve token trên trang lạ — trang chính thức không bao giờ xin seed/private key.',wAddr:'Địa chỉ ví công khai',wNet:'Mạng',wProject:'Dự án airdrop (mẫu)',wGo:'Kiểm tra ví',wErrEvm:'Địa chỉ EVM chưa đúng: phải bắt đầu 0x và đủ 42 ký tự hex.',wErrSol:'Địa chỉ Solana chưa đúng: 32–44 ký tự base58, không chứa 0 O I l.',wFor:'Kết quả kiểm tra ví',wShort:'Ví',wNote:'Tick khi bạn đã tự đối chiếu. Link explorer/checker chỉ mở trang công khai; nếu trang claim đòi seed/private key hoặc ký giao dịch lạ thì dừng ngay — đó là lừa đảo.',tExplorer:'Mở ví trên explorer công khai',dExplorer:'Xem số dư và lịch sử giao dịch công khai của ví trên mạng đã chọn.',tTokens:'Xem token ví đang giữ',dTokens:'Đối chiếu token thưởng đã về ví chưa (lọc token rác/airdrop giả mạo).',tOfficial:'Mở trang checker/claim chính thức (mẫu)',dOfficial:'Dán địa chỉ ví công khai vào trang chính thức của dự án để xem đủ điều kiện không; kiểm tra kỹ tên miền trước khi kết nối ví.',tDeadline:'Kiểm tra hạn claim & snapshot',dDeadline:'Đọc thông báo chính thức: thời điểm snapshot, hạn claim, mạng nhận thưởng và điều kiện (task/điểm/giữ token).',tSafety:'Rà an toàn trước khi claim',dSafety:'Chỉ claim trên tên miền chính thức, không ký approve/transfer lạ, không trả phí để nhận airdrop miễn phí.',airCustom:'Dự án khác / kiểm tra ví chung',socialNote:'Đăng nhập bằng Google / X / Discord / Telegram: <b>bản demo</b> — chưa nối OAuth thật, bấm vào chỉ tạo phiên demo theo nhà cung cấp trên trình duyệt này. Trang <b>không lấy mật khẩu, API key hay cookie</b> của bạn.',orText:'hoặc tài khoản demo',viaProvider:'qua'},
+en:{k:'✦ Bounty agent · scans every 10 minutes',h:'Free contests.<br><span class="grad">Never miss a deadline.</span>',sub:'Bounty Radar tracks $0-entry contests & bounties — no deposits, gas or KYC — with a live countdown to every deadline.',cta:'View the list ↓',all:'All',submitted:'✓ Submitted',waiting:'◐ Waiting',open:'● Open',blocked:'✕ Blocked',left:'⏳',closed:'Closed',src:'Source ↗',total:'contests tracked',money:'public info only',fee:'entry fee per contest',scan:'rescans every',free:'FREE',openLink:'Open ↗',login:'Log in',register:'Create account',authUser:'Demo username',authPass:'Demo password',authNote:'⚠️ This is a <b>demo login</b>: the account is stored only in your browser (localStorage) and the password is hashed before storing. <b>Do not use a real password</b>, especially your X password. This page never takes your X credentials, API key or cookie. Log in to run checks and view reports.',authHello:'Hello',logout:'Log out',authErrEmpty:'Enter a demo username and password (at least 4 characters).',authErrExists:'That username already exists in this browser; log in instead.',authErrWrong:'Wrong demo username or password.',authErrNoUser:'No such demo account yet; create one first.',xTitle:'Check X tasks with a public handle',xSub:'Does a project ask you to post, follow or repost on X? Enter a public handle and Bounty Radar builds a checklist with public X search links to verify the situation.',xPrivacy:'🔒 <b>Public information only.</b> This page <b>never</b> asks for your password, API key, cookie or token. Your handle is stored only in your browser (localStorage), never sent to a server.',xHandle:'Public X handle',xProject:'Project / contest',xReq:'Requirement to check',xKeyword:'Tag / keyword (optional)',xGo:'Check status',xErr:'Invalid handle: letters, numbers and underscores only, max 15 characters (e.g. @your_name).',xCustom:'Other project',reqPost:'Post tagging the project',reqFollow:'Follow the project account',reqRepost:'Repost the project post',reqQuote:'Quote the project post',reqReply:'Reply to the project post',xFor:'Check results for',xDone:'items ticked',xOpen:'Open verification link ↗',xNote:'Tick each item after verifying it yourself on X. Search links open public X pages only; no sign-in to this page is needed.',tProfile:'Open public profile',dProfile:'Confirm the account and its latest posts.',tSearch:'Find posts matching the requirement',dSearch:'Public X search by handle + project tag/keyword.',tFollowing:'Open following list',dFollowing:'Check whether the project account appears in the public following list.',tReposts:'View posts & reposts on profile',dReposts:'Reposts/quotes appear on the public profile; match the project post.',tReplies:'View public replies',dReplies:'Open the replies tab to match comments under the project post.',airTitle:'Check airdrops & rewards with a public wallet',airSub:'Paste a public wallet address, pick a network and a sample project — Bounty Radar builds a checklist with public explorer links and the official checker/claim page so you can verify eligibility yourself.',airWarn:'🚫 <b>Never enter a seed phrase / private key.</b> Paste only a <b>public wallet address</b> (0x… or a Solana address). Never sign strange transactions or approve tokens on unknown sites — official pages never ask for a seed/private key.',wAddr:'Public wallet address',wNet:'Network',wProject:'Airdrop project (sample)',wGo:'Check wallet',wErrEvm:'Invalid EVM address: must start with 0x and be 42 hex characters.',wErrSol:'Invalid Solana address: 32–44 base58 characters, no 0 O I l.',wFor:'Wallet check results',wShort:'Wallet',wNote:'Tick each item after verifying it yourself. Explorer/checker links open public pages only; if a claim page asks for a seed/private key or a strange signature, stop — it is a scam.',tExplorer:'Open wallet on public explorer',dExplorer:'View public balance and transaction history on the selected network.',tTokens:'View tokens held by the wallet',dTokens:'Check whether reward tokens arrived (filter out spam/fake airdrop tokens).',tOfficial:'Open official checker/claim page (sample)',dOfficial:'Paste the public address on the project official page to check eligibility; verify the domain carefully before connecting a wallet.',tDeadline:'Check claim deadline & snapshot',dDeadline:'Read the official announcement: snapshot time, claim deadline, reward network and conditions.',tSafety:'Safety check before claiming',dSafety:'Claim only on the official domain, never sign strange approvals/transfers, never pay a fee for a free airdrop.',airCustom:'Other project / general wallet check',socialNote:'Sign in with Google / X / Discord / Telegram: <b>demo build</b> — real OAuth is not connected yet; clicking only creates a demo session for that provider in this browser. This page <b>never takes your password, API key or cookie</b>.',orText:'or demo account',viaProvider:'via'}};
 function cd(d){let s=Math.floor((new Date(d)-Date.now())/1000);if(s<0)return T[lang].closed;let dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;return T[lang].left+' '+(dd?dd+'d ':'')+h+'h '+m+'m '+ss+'s'}
 function pct(d){let total=30*864e5,left=new Date(d)-Date.now();return Math.max(3,Math.min(100,100-left/total*100))}
 function render(){const t=T[lang];document.documentElement.lang=lang;renderX();
@@ -185,7 +222,7 @@ function renderAuth(){const t=T[lang];
 tabLogin.textContent=t.login;tabRegister.textContent=t.register;
 tabLogin.classList.toggle('on',authMode==='login');tabRegister.classList.toggle('on',authMode==='register');
 authUserLabel.textContent=t.authUser;authPassLabel.textContent=t.authPass;
-authGo.textContent=authMode==='login'?t.login:t.register;authNote.innerHTML=t.authNote;
+authGo.textContent=authMode==='login'?t.login:t.register;authNote.innerHTML=t.authNote;socialNote.innerHTML=t.socialNote;orText.textContent=t.orText;
 authBox.style.display=currentUser?'none':'block';
 userBar.style.display=currentUser?'flex':'none';
 xLocked.style.display=currentUser?'block':'none';
@@ -202,13 +239,18 @@ if(users[key].hash!==hash){authError(t.authErrWrong);return}}
 currentUser=users[key].name;authPass.value='';authError('');
 try{localStorage.setItem('bountyRadarSession',currentUser)}catch(e){}
 renderAuth()}
+function socialLogin(provider){const t=T[lang];
+currentUser=t.viaProvider+' '+provider+' (demo)';authError('');
+try{localStorage.setItem('bountyRadarSession',currentUser);
+localStorage.setItem('bountyRadarProvider',provider)}catch(e){}
+renderAuth()}
 function restoreAuth(){try{const u=localStorage.getItem('bountyRadarSession');
-if(u&&loadUsers()[u.toLowerCase()])currentUser=u}catch(e){}renderAuth()}
+if(u&&(loadUsers()[u.toLowerCase()]||localStorage.getItem('bountyRadarProvider')))currentUser=u}catch(e){}renderAuth()}
 
 const REQS=['post','follow','repost','quote','reply'];
 let xState=null;
 function esc(x){return x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderX(){const t=T[lang];renderAuth();xTitle.textContent=t.xTitle;xSub.textContent=t.xSub;xPrivacy.innerHTML=t.xPrivacy;
+function renderX(){const t=T[lang];renderAuth();renderAir();xTitle.textContent=t.xTitle;xSub.textContent=t.xSub;xPrivacy.innerHTML=t.xPrivacy;
 xHandleLabel.textContent=t.xHandle;xProjectLabel.textContent=t.xProject;xReqLabel.textContent=t.xReq;xKeywordLabel.textContent=t.xKeyword;xGo.textContent=t.xGo;
 const curP=xProject.value,curR=xReq.value;
 xProject.innerHTML=DATA.map(w=>`<option value="${esc(w.name)}">${esc(w.name)}</option>`).join('')+`<option value="__custom">${t.xCustom}</option>`;
@@ -252,16 +294,83 @@ if(saved.state&&saved.state.handle){xState=saved.state;
 xState.tasks=xTasks(xState.handle,xState.project,xState.req,xState.keyword||'');
 xState.checked=xState.tasks.map((_,i)=>!!(saved.state.checked||[])[i]);drawXResult()}}catch(e){}}
 
+
+const NETS=[
+{id:'ethereum',name:'Ethereum',type:'evm',explorer:'https://etherscan.io/address/',tokens:'https://etherscan.io/tokenholdings?a='},
+{id:'base',name:'Base',type:'evm',explorer:'https://basescan.org/address/',tokens:'https://basescan.org/tokenholdings?a='},
+{id:'bsc',name:'BNB Chain (BSC)',type:'evm',explorer:'https://bscscan.com/address/',tokens:'https://bscscan.com/tokenholdings?a='},
+{id:'arbitrum',name:'Arbitrum',type:'evm',explorer:'https://arbiscan.io/address/',tokens:'https://arbiscan.io/tokenholdings?a='},
+{id:'polygon',name:'Polygon',type:'evm',explorer:'https://polygonscan.com/address/',tokens:'https://polygonscan.com/tokenholdings?a='},
+{id:'solana',name:'Solana',type:'sol',explorer:'https://solscan.io/account/',tokens:'https://solscan.io/account/'}];
+const AIRDROPS=[
+{id:'custom',name:null,url:''},
+{id:'layerzero',name:'LayerZero (mẫu)',url:'https://www.layerzero.foundation/eligibility'},
+{id:'zksync',name:'zkSync Nation (mẫu)',url:'https://claim.zknation.io/'},
+{id:'eigen',name:'EigenLayer (mẫu)',url:'https://claims.eigenfoundation.org/'},
+{id:'jito',name:'Jito — Solana (mẫu)',url:'https://www.jito.network/airdrop/'},
+{id:'galxe',name:'Galxe quest rewards (mẫu)',url:'https://galxe.com/'},
+{id:'zealy',name:'Zealy quest rewards (mẫu)',url:'https://zealy.io/'},
+{id:'taskon',name:'TaskOn quest rewards (mẫu)',url:'https://taskon.xyz/'},
+{id:'superteam',name:'Superteam Earn (mẫu)',url:'https://superteam.fun/earn'}];
+let wState=null;
+function renderAir(){const t=T[lang];
+airTitle.textContent=t.airTitle;airSub.textContent=t.airSub;airWarn.innerHTML=t.airWarn;
+wAddrLabel.textContent=t.wAddr;wNetLabel.textContent=t.wNet;wProjectLabel.textContent=t.wProject;wGo.textContent=t.wGo;
+const curN=wNet.value,curP=wProject.value;
+wNet.innerHTML=NETS.map(n=>`<option value="${n.id}">${n.name}</option>`).join('');
+if(curN)wNet.value=curN;
+wProject.innerHTML=AIRDROPS.map(a=>`<option value="${a.id}">${a.name?esc(a.name):t.airCustom}</option>`).join('');
+if(curP)wProject.value=curP;
+if(wState)drawWResult()}
+function wTasks(addr,net,proj){const t=T[lang];
+const tokenUrl=net.type==='sol'?net.tokens+addr+'#tokenAccounts':net.tokens+addr;
+const tasks=[{title:t.tExplorer+' — '+net.name,detail:t.dExplorer,url:net.explorer+addr},
+{title:t.tTokens,detail:t.dTokens,url:tokenUrl}];
+if(proj.url)tasks.push({title:t.tOfficial+' — '+proj.name,detail:t.dOfficial,url:proj.url});
+tasks.push({title:t.tDeadline,detail:t.dDeadline,url:proj.url||net.explorer+addr});
+tasks.push({title:t.tSafety,detail:t.dSafety,url:net.explorer+addr});
+return tasks}
+function drawWResult(){const t=T[lang],r=wResult;if(!wState){r.style.display='none';return}
+const done=wState.checked.filter(Boolean).length,total=wState.tasks.length;
+const short=wState.addr.slice(0,6)+'…'+wState.addr.slice(-4);
+r.style.display='block';
+r.innerHTML=`<b>${t.wFor}: ${t.wShort} ${esc(short)} · ${esc(wState.netName)} · ${esc(wState.projectName)}</b> <span style="color:var(--mut)">— ${done}/${total} ${t.xDone}</span>
+<div class="xprogress"><i style="width:${total?done/total*100:0}%"></i></div>
+<p class="status-sub">${t.wNote}</p>`+
+wState.tasks.map((task,i)=>`<div class="xtask"><input type="checkbox" data-i="${i}" ${wState.checked[i]?'checked':''}><div><b>${esc(task.title)}</b><span>${esc(task.detail)}</span><br><a href="${task.url}" target="_blank" rel="noopener">${t.xOpen}</a></div></div>`).join('');
+r.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{wState.checked[+c.dataset.i]=c.checked;saveW();drawWResult()})}
+function saveW(){try{localStorage.setItem('bountyRadarWallet',JSON.stringify({addr:wAddr.value,net:wNet.value,project:wProject.value,state:wState}))}catch(e){}}
+function runWCheck(){if(!currentUser){authBox.scrollIntoView({behavior:'smooth'});return}
+const t=T[lang],addr=wAddr.value.trim();
+const net=NETS.find(n=>n.id===wNet.value)||NETS[0];
+const proj=AIRDROPS.find(a=>a.id===wProject.value)||AIRDROPS[0];
+const ok=net.type==='evm'?/^0x[0-9a-fA-F]{40}$/.test(addr):/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr);
+if(!ok){wErr.textContent=net.type==='evm'?t.wErrEvm:t.wErrSol;wErr.style.display='block';return}
+wErr.style.display='none';
+wState={addr,net:net.id,netName:net.name,project:proj.id,projectName:proj.name||t.airCustom,checked:[],tasks:wTasks(addr,net,proj)};
+wState.checked=wState.tasks.map(()=>false);saveW();drawWResult();
+wResult.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function restoreW(){try{const saved=JSON.parse(localStorage.getItem('bountyRadarWallet')||'null');if(!saved)return;
+if(saved.addr)wAddr.value=saved.addr;renderAir();
+if(saved.net)wNet.value=saved.net;if(saved.project)wProject.value=saved.project;
+if(saved.state&&saved.state.addr){const net=NETS.find(n=>n.id===saved.state.net)||NETS[0];
+const proj=AIRDROPS.find(a=>a.id===saved.state.project)||AIRDROPS[0];
+wState=saved.state;wState.tasks=wTasks(wState.addr,net,proj);
+wState.checked=wState.tasks.map((_,i)=>!!(saved.state.checked||[])[i]);drawWResult()}}catch(e){}}
+
 document.getElementById('q').oninput=render;
 document.getElementById('lang').onclick=()=>{lang=lang==='vi'?'en':'vi';render()};
 document.getElementById('xGo').onclick=runXCheck;
+document.getElementById('wGo').onclick=runWCheck;
+wAddr.addEventListener('keydown',e=>{if(e.key==='Enter')runWCheck()});
 ['xHandle','xKeyword'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')runXCheck()}));
 tabLogin.onclick=()=>{authMode='login';authError('');renderAuth()};
 tabRegister.onclick=()=>{authMode='register';authError('');renderAuth()};
 authGo.onclick=doAuth;
 authPass.addEventListener('keydown',e=>{if(e.key==='Enter')doAuth()});
-logoutBtn.onclick=()=>{currentUser=null;try{localStorage.removeItem('bountyRadarSession')}catch(e){}renderAuth()};
-render();restoreAuth();restoreX();setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
+logoutBtn.onclick=()=>{currentUser=null;try{localStorage.removeItem('bountyRadarSession');localStorage.removeItem('bountyRadarProvider')}catch(e){}renderAuth()};
+document.querySelectorAll('.social button').forEach(b=>b.onclick=()=>socialLogin(b.dataset.provider));
+render();restoreAuth();restoreX();restoreW();setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
 </script></body></html>"""
 
 class H(BaseHTTPRequestHandler):

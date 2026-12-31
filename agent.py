@@ -2,8 +2,11 @@
 """Bounty Radar — public free-contest checker on a Fly.io Sprite.
 
 Anyone can enter a public X handle and a project to get a verification
-checklist built from public X search links. The app never asks for a
-password, API key, cookie or token, and stores nothing server-side.
+checklist built from public X search links, or paste a public wallet
+address (EVM/Solana) to check airdrop/reward eligibility via public
+explorers and official checker pages. The app never asks for a password,
+API key, cookie, token, seed phrase or private key, and stores nothing
+server-side.
 Sample contests below are public listings shown as examples.
 """
 import json, sys
@@ -27,7 +30,7 @@ def hours_left(deadline_utc, now):
 def brief(now=None):
     now = now or datetime.now(timezone.utc)
     lines = [f"Bounty Radar brief — {now:%Y-%m-%d %H:%M} UTC",
-             "Sample public contests, free entry only. Check any public X handle on the dashboard — no password/API key/cookie needed."]
+             "Sample public contests, free entry only. Check any public X handle or public wallet address on the dashboard — no password/API key/cookie/seed/private key needed."]
     for w in sorted(WATCHLIST, key=lambda x: x["deadline_utc"]):
         h = hours_left(w["deadline_utc"], now)
         status = f"{h:.1f}h left" if h >= 0 else "CLOSED"

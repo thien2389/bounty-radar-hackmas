@@ -1,10 +1,18 @@
 # Bounty Radar — Fly.io Hack-mas entry
 
-A public free-contest checker running on a Fly.io Sprite. Visitors first create a **demo account** (stored only in their own browser,
-password hashed; never use a real/X password), then enter
+A public free-contest checker running on a Fly.io Sprite. Visitors first sign in — **Google / X / Discord / Telegram buttons (demo
+OAuth UI, real OAuth not connected yet; clicking creates a demo session
+in the browser, no password/API key/cookie taken)** or a **demo account**
+(stored only in their own browser, password hashed; never use a real/X
+password) — then enter
 a **public X handle** and pick a project/requirement (post with tag, follow,
 repost, quote, reply) to get a verification checklist built from public
-X search links.
+X search links. After login they can also paste a **public wallet address**
+(EVM/Solana), pick a network (Ethereum/Base/BSC/Arbitrum/Polygon/Solana)
+and a sample airdrop project to get a reward-check checklist with public
+explorer links (Etherscan/BaseScan/BscScan/Arbiscan/Polygonscan/Solscan)
+and official checker/claim pages. **Never enter a seed phrase or private
+key** — public address only, never sign strange transactions.
 
 **Privacy:** public information only. The app never asks for a password,
 API key, cookie or token. The handle is stored only in the visitor's own
@@ -18,6 +26,8 @@ browser (localStorage), never sent to a server.
 ## What it does
 - Bilingual VI/EN dashboard: sample public contest cards, live countdowns
   (Asia/Saigon), search, source links.
+- Airdrop/reward wallet checker: public address + network + sample project,
+  explorer + official checker links, seed/private-key warning.
 - X task checker: public handle + project + requirement + optional tag,
   generating a tickable checklist with public `x.com/search` verification
   links and progress bar.
