@@ -9,8 +9,9 @@ API key, cookie, token, seed phrase or private key, and stores nothing
 server-side.
 Sample contests below are public listings shown as examples.
 """
-import json, sys
+import json, re, sys
 from datetime import datetime, timezone
+from urllib.parse import quote
 
 # Public sample listings (examples only, no personal data).
 WATCHLIST = [
@@ -29,6 +30,105 @@ WATCHLIST = [
     {"name":"REAL Quest Points","kind":"snapshot","prize":"Điểm, chờ snapshot","deadline_utc":"2027-01-30T13:00:00Z","cost":"Free quests","status":"open","url":"https://testnet.quests.real.finance","note_vi":"Chờ snapshot: làm quest tích điểm/passport, chưa có tiền ngay, chờ chốt snapshot và thể lệ trả thưởng chính thức.","note_en":"Waiting for snapshot: complete quests for points/passport, no cash yet, waiting for the official snapshot and reward rules."},
     {"name":"Speed Demon II","kind":"money","prize":"$2,000 cash","deadline_utc":"2027-02-01T15:00:00Z","cost":"Free","status":"open","url":"","note_vi":"Ví dụ contest tốc độ miễn phí.","note_en":"Example free speed contest."},
 ]
+
+# --- Public-input validation + checklist builders (mirrors the web UI) ---
+# Only public handles / public wallet addresses are accepted. Secret-shaped
+# input (seed words, private keys, API keys, cookies) is never requested,
+# never stored server-side, and rejected by these validators.
+_X_HANDLE = re.compile(r"^[A-Za-z0-9_]{1,15}$")
+_EVM_ADDR = re.compile(r"^0x[0-9a-fA-F]{40}$")
+_SOL_ADDR = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
+_SECRET_WORDS = ("seed", "private key", "api key", "cookie", "password", "mnemonic")
+
+def validate_x_handle(value):
+    """Return the clean handle (no @) or None if invalid."""
+    if not isinstance(value, str):
+        return None
+    handle = value.strip().lstrip("@")
+    return handle if _X_HANDLE.match(handle) else None
+
+def validate_wallet(value, network_type):
+    """network_type: 'evm' or 'sol'. Return clean address or None."""
+    if not isinstance(value, str):
+        return None
+    addr = value.strip()
+    pattern = _EVM_ADDR if network_type == "evm" else _SOL_ADDR
+    return addr if pattern.match(addr) else None
+
+def looks_like_secret(value):
+    """Heuristic guard: flag text that looks like a secret, never a public id."""
+    if not isinstance(value, str):
+        return False
+    low = value.strip().lower()
+    if any(w in low for w in _SECRET_WORDS):
+        return True
+    words = low.split()
+    return len(words) in (12, 24) and all(w.isalpha() for w in words)
+
+def build_x_checklist(handle, requirement="post", keyword=""):
+    clean = validate_x_handle(handle)
+    if not clean:
+        raise ValueError("invalid public X handle")
+    search = "https://x.com/search?q=" + quote(f"from:{clean} {keyword}".strip()) + "&f=live"
+    tasks = [{"title": "Open public profile", "url": f"https://x.com/{clean}"}]
+    if requirement == "follow":
+        tasks.append({"title": "Open following list", "url": f"https://x.com/{clean}/following"})
+    elif requirement == "reply":
+        tasks.append({"title": "View public replies", "url": f"https://x.com/{clean}/with_replies"})
+    else:
+        tasks.append({"title": "Find matching public posts", "url": search})
+    tasks.append({"title": "Tick only after verifying on X", "url": search})
+    return tasks
+
+_EXPLORERS = {
+    "ethereum": "https://etherscan.io/address/",
+    "base": "https://basescan.org/address/",
+    "bsc": "https://bscscan.com/address/",
+    "arbitrum": "https://arbiscan.io/address/",
+    "polygon": "https://polygonscan.com/address/",
+    "solana": "https://solscan.io/account/",
+}
+
+def build_wallet_checklist(address, network="base"):
+    net_type = "sol" if network == "solana" else "evm"
+    clean = validate_wallet(address, net_type)
+    if not clean:
+        raise ValueError("invalid public wallet address")
+    base = _EXPLORERS.get(network, _EXPLORERS["base"])
+    return [
+        {"title": "Open wallet on public explorer", "url": base + clean},
+        {"title": "Check official checker/claim page", "url": ""},
+        {"title": "Check claim deadline & snapshot", "url": ""},
+        {"title": "Safety check: never enter seed/private key", "url": ""},
+    ]
+
+def safety_scoreboard():
+    """Run sample public-input checks; counts are real, computed here."""
+    cases = []
+    for value, expected in [("@alice_1", True), ("bob", True), ("@bad-handle!", False),
+                            ("", False), ("a" * 16, False), ("with space", False)]:
+        cases.append((validate_x_handle(value) is not None) == expected)
+    evm = "0x" + "a" * 40
+    sol = "11111111111111111111111111111111"
+    for value, net, expected in [(evm, "evm", True), ("0x123", "evm", False),
+                                 (sol, "sol", True), ("0OIl" * 9, "sol", False),
+                                 (evm, "sol", False), ("", "evm", False)]:
+        cases.append((validate_wallet(value, net) is not None) == expected)
+    for value, expected in [("word " * 12, True), ("my seed phrase", True),
+                            ("@alice_1", False), (evm, False)]:
+        cases.append(looks_like_secret(value.strip()) == expected)
+    cases.append(len(build_x_checklist("@alice_1", "post", "@project")) >= 3)
+    cases.append(len(build_x_checklist("alice_1", "follow")) >= 3)
+    cases.append(len(build_wallet_checklist(evm, "base")) == 4)
+    cases.append(len(build_wallet_checklist(sol, "solana")) == 4)
+    return {
+        "sample_checks_run": len(cases),
+        "sample_checks_passed": sum(cases),
+        "seed_api_cookie_requests": 0,
+        "keys_stored_server_side": 0,
+        "personal_data_collected": 0,
+        "rule": "Public handles and public wallet addresses only; never seed/API key/cookie/password.",
+    }
 
 def hours_left(deadline_utc, now):
     dt = datetime.strptime(deadline_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)

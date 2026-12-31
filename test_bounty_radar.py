@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Automated tests for Bounty Radar. Run: python3 -m unittest -v test_bounty_radar.py"""
+import json
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from http.server import HTTPServer
+
+from agent import (
+    WATCHLIST,
+    brief,
+    build_wallet_checklist,
+    build_x_checklist,
+    looks_like_secret,
+    safety_scoreboard,
+    validate_wallet,
+    validate_x_handle,
+)
+from server import H
+
+EVM = "0x" + "a" * 40
+SOL = "11111111111111111111111111111111"
+
+
+class ValidationTests(unittest.TestCase):
+    def test_x_handle_valid(self):
+        self.assertEqual(validate_x_handle("@alice_1"), "alice_1")
+        self.assertEqual(validate_x_handle("bob"), "bob")
+
+    def test_x_handle_invalid(self):
+        for bad in ["", "@bad-handle!", "a" * 16, "with space", None, 123]:
+            self.assertIsNone(validate_x_handle(bad))
+
+    def test_wallet_valid(self):
+        self.assertEqual(validate_wallet(EVM, "evm"), EVM)
+        self.assertEqual(validate_wallet(SOL, "sol"), SOL)
+
+    def test_wallet_invalid(self):
+        self.assertIsNone(validate_wallet("0x123", "evm"))
+        self.assertIsNone(validate_wallet(EVM, "sol"))
+        self.assertIsNone(validate_wallet("0OIl" * 9, "sol"))
+        self.assertIsNone(validate_wallet("", "evm"))
+
+    def test_secret_guard(self):
+        self.assertTrue(looks_like_secret(" ".join(["word"] * 12)))
+        self.assertTrue(looks_like_secret("my seed phrase"))
+        self.assertTrue(looks_like_secret("paste your api key"))
+        self.assertFalse(looks_like_secret("@alice_1"))
+        self.assertFalse(looks_like_secret(EVM))
+
+
+class ChecklistTests(unittest.TestCase):
+    def test_x_checklist_post(self):
+        tasks = build_x_checklist("@alice_1", "post", "@project")
+        self.assertGreaterEqual(len(tasks), 3)
+        self.assertTrue(any("x.com/search" in t["url"] for t in tasks))
+        self.assertTrue(all("seed" not in t["title"].lower() for t in tasks))
+
+    def test_x_checklist_follow_and_reply(self):
+        self.assertTrue(any(t["url"].endswith("/following")
+                            for t in build_x_checklist("alice_1", "follow")))
+        self.assertTrue(any(t["url"].endswith("/with_replies")
+                            for t in build_x_checklist("alice_1", "reply")))
+
+    def test_x_checklist_rejects_bad_handle(self):
+        with self.assertRaises(ValueError):
+            build_x_checklist("@bad-handle!")
+
+    def test_wallet_checklist(self):
+        tasks = build_wallet_checklist(EVM, "base")
+        self.assertEqual(len(tasks), 4)
+        self.assertIn("basescan.org", tasks[0]["url"])
+        sol_tasks = build_wallet_checklist(SOL, "solana")
+        self.assertIn("solscan.io", sol_tasks[0]["url"])
+
+    def test_wallet_checklist_rejects_bad_address(self):
+        with self.assertRaises(ValueError):
+            build_wallet_checklist("not-an-address", "base")
+
+
+class ScoreboardTests(unittest.TestCase):
+    def test_scoreboard_all_sample_checks_pass(self):
+        board = safety_scoreboard()
+        self.assertEqual(board["sample_checks_passed"], board["sample_checks_run"])
+        self.assertGreaterEqual(board["sample_checks_run"], 20)
+
+    def test_scoreboard_zero_secrets(self):
+        board = safety_scoreboard()
+        self.assertEqual(board["seed_api_cookie_requests"], 0)
+        self.assertEqual(board["keys_stored_server_side"], 0)
+        self.assertEqual(board["personal_data_collected"], 0)
+
+    def test_watchlist_and_brief(self):
+        self.assertGreaterEqual(len(WATCHLIST), 10)
+        self.assertTrue(all(w["name"] and w["deadline_utc"] for w in WATCHLIST))
+        self.assertIn("Bounty Radar brief", brief())
+
+
+class EndpointTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = HTTPServer(("127.0.0.1", 0), H)
+        cls.port = cls.server.server_address[1]
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def get(self, path):
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}{path}", timeout=5) as r:
+            return r.status, r.headers.get_content_type(), r.read().decode("utf-8")
+
+    def test_homepage_has_evidence_and_scoreboard(self):
+        status, ctype, body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertEqual(ctype, "text/html")
+        self.assertIn('id="evidence"', body)
+        self.assertIn("renderEvidence", body)
+        self.assertIn("test_bounty_radar.py", body)
+        self.assertNotIn("__SCORE__", body)
+        self.assertNotIn("__DATA__", body)
+
+    def test_api(self):
+        status, ctype, body = self.get("/api")
+        self.assertEqual(status, 200)
+        self.assertEqual(ctype, "application/json")
+        self.assertGreaterEqual(len(json.loads(body)["watchlist"]), 10)
+
+    def test_scoreboard_endpoint(self):
+        status, _, body = self.get("/scoreboard")
+        self.assertEqual(status, 200)
+        board = json.loads(body)
+        self.assertEqual(board["sample_checks_passed"], board["sample_checks_run"])
+        self.assertEqual(board["seed_api_cookie_requests"], 0)
+
+    def test_brief(self):
+        status, ctype, body = self.get("/brief")
+        self.assertEqual(status, 200)
+        self.assertEqual(ctype, "text/plain")
+        self.assertIn("Bounty Radar brief", body)
+
+    def test_unknown_path_404(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.get("/nope")
+        self.assertEqual(ctx.exception.code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

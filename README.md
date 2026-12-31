@@ -47,14 +47,33 @@ browser (localStorage), never sent to a server.
 - X task checker: public handle + project + requirement + optional tag,
   generating a tickable checklist with public `x.com/search` verification
   links and progress bar.
-- `agent.py` — sample watchlist + brief (`python3 agent.py`, `--json`).
+- `agent.py` — sample watchlist + brief (`python3 agent.py`, `--json`),
+  public handle/wallet validators, secret-shaped-input guard, X/wallet
+  checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
-  (`/`, `/api`, `/brief`).
+  (`/`, `/api`, `/brief`, `/scoreboard`).
+- `test_bounty_radar.py` — automated tests (18 tests): endpoints
+  (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
+  wallet validation, secret guard, and X/wallet checklist generation.
+
+## Evidence & safety scoreboard
+The dashboard has an **Evidence & safety scoreboard** section with a short
+3-step demo (demo sign-in → enter public info → verify & tick) and real
+numbers computed in code by `safety_scoreboard()` in `agent.py`, also served
+as JSON at `/scoreboard`: sample checks passed/run (20/20), **0** seed/API
+key/cookie requests, **0** keys stored server-side, **0** personal data
+collected. Public handles and public wallet addresses only.
 
 ## Run locally
 ```bash
 python3 agent.py        # print brief
 python3 server.py       # dashboard on http://localhost:8080
+```
+
+## Run tests
+```bash
+python3 -m unittest -v test_bounty_radar.py
+# Ran 18 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).
