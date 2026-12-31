@@ -103,6 +103,17 @@ button,input{font:inherit}
 .taskgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-top:16px}
 .taskchip{border:1px solid var(--line);background:rgba(5,7,13,.42);color:#c3d0e8;border-radius:14px;padding:12px;font-weight:800;cursor:pointer;text-align:left}
 .taskchip.on{border-color:var(--acc);color:#fff;background:rgba(94,234,212,.1)}
+.verdict{margin:14px 0;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.verdict h4{margin:0 0 6px;font-size:16px}.verdict p{color:var(--mut);font-size:13px;line-height:1.55;margin:0 0 12px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}.vchip{border:1px solid var(--line);background:rgba(5,7,13,.5);color:#c3d0e8;border-radius:999px;padding:9px 14px;font-weight:850;cursor:pointer;font-size:13px}
+.vchip.on-claimable,.vchip.on-joined{border-color:#34d399;color:#a7f3d0;background:rgba(52,211,153,.14)}
+.vchip.on-pending{border-color:#fbbf24;color:#fde68a;background:rgba(251,191,36,.12)}
+.vchip.on-ineligible,.vchip.on-notjoined{border-color:#f87171;color:#fecaca;background:rgba(248,113,113,.12)}
+.vbadge{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:999px;font-weight:900;font-size:14px}
+.vbadge.claimable,.vbadge.joined{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid #34d399}
+.vbadge.pending{background:rgba(251,191,36,.14);color:#fcd34d;border:1px solid #fbbf24}
+.vbadge.ineligible,.vbadge.notjoined{background:rgba(248,113,113,.14);color:#fca5a5;border:1px solid #f87171}
+.vpos{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vpos input{width:160px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(5,7,13,.55);color:#fff;font-weight:800}
 .wform label{font-size:12px;font-weight:800;color:var(--mut);display:grid;gap:6px}
 .wform input,.wform select{background:rgba(5,7,13,.55);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none;min-width:0}
 .wform input:focus,.wform select:focus{border-color:var(--acc)}
@@ -401,14 +412,32 @@ if(proj.url)tasks.push({title:t.tOfficial+' — '+proj.name,detail:t.dOfficial,u
 tasks.push({title:t.tDeadline,detail:t.dDeadline,url:proj.url||net.explorer+addr});
 tasks.push({title:t.tSafety,detail:t.dSafety,url:net.explorer+addr});
 return tasks}
+const AIR_VERDICTS=[
+{id:'claimable',icon:'💰',vi:'Có tiền / claim được',en:'Has funds / claimable',dVi:'Trang chính thức báo đủ điều kiện hoặc token đã về ví — claim ngay trên tên miền chính thức, kiểm tra hạn chót.',dEn:'The official page says eligible or tokens already arrived — claim on the official domain before the deadline.'},
+{id:'pending',icon:'⏳',vi:'Chưa có tiền / chờ snapshot',en:'No funds yet / waiting snapshot',dVi:'Chưa tới snapshot/đợt trả thưởng hoặc đang chờ quay — ghi lại hạn và quay lại kiểm tra sau.',dEn:'Snapshot/payout has not happened or draw is pending — note the date and recheck later.'},
+{id:'ineligible',icon:'🚫',vi:'Không đủ điều kiện',en:'Not eligible',dVi:'Trang chính thức báo không đủ điều kiện — đọc lý do (thiếu task/điểm/sai mạng) xem có bổ sung được không.',dEn:'The official page says not eligible — read the reason (missing tasks/points/wrong network) to see if it can be fixed.'}];
+const WAIT_VERDICTS=[
+{id:'joined',icon:'✅',vi:'Waitlist đã vào',en:'On the waitlist',dVi:'Đã có email xác nhận / vị trí hàng chờ — ghi vị trí bên dưới để theo dõi.',dEn:'Confirmation email / queue position received — record the position below to track it.'},
+{id:'notjoined',icon:'❌',vi:'Waitlist chưa vào',en:'Not on the waitlist',dVi:'Chưa thấy email xác nhận — kiểm tra Spam/Promotions, đăng ký lại trên trang chính thức nếu cần.',dEn:'No confirmation email yet — check Spam/Promotions, register again on the official page if needed.'},
+{id:'pending',icon:'⏳',vi:'Đang chờ xác nhận',en:'Waiting for confirmation',dVi:'Đã đăng ký nhưng chưa có xác nhận/vị trí — chờ email rồi quay lại cập nhật.',dEn:'Registered but no confirmation/position yet — wait for the email and update later.'}];
+function verdictHtml(kind,current,pos){const vi=lang==='vi';
+const list=kind==='air'?AIR_VERDICTS:WAIT_VERDICTS;
+const sel=list.find(v=>v.id===current);
+return `<div class="verdict"><h4>${kind==='air'?(vi?'🪙 Kết quả airdrop: có tiền hay không?':'🪙 Airdrop result: funds or not?'):(vi?'✉️ Kết quả waitlist: đã vào hay chưa?':'✉️ Waitlist result: in or not?')}</h4>
+<p>${vi?'Sau khi đối chiếu trên trang chính thức của dự án, chọn kết quả bạn thấy để ghi lại tại đây. Đây là bản demo phân loại theo thông tin bạn tự đối chiếu — kết quả cuối cùng luôn theo trang chính thức.':'After checking on the project official page, pick the result you saw to record it here. This demo classifies what you verified yourself — the official page is always the final source.'}</p>
+<div class="vchips">${list.map(v=>`<button class="vchip ${current===v.id?'on-'+v.id:''}" data-verdict="${kind}:${v.id}">${v.icon} ${vi?v.vi:v.en}</button>`).join('')}</div>
+${sel?`<span class="vbadge ${sel.id}">${sel.icon} ${vi?sel.vi:sel.en}${kind==='wait'&&sel.id==='joined'&&pos?' · '+(vi?'Vị trí #':'Position #')+esc(pos):''}</span><p style="margin-top:10px">${vi?sel.dVi:sel.dEn}</p>`:''}
+${kind==='wait'?`<div class="vpos"><label>${vi?'Vị trí hàng chờ (nếu có):':'Queue position (if any):'}</label><input id="waitPos" inputmode="numeric" placeholder="vd 12.345" value="${esc(pos||'')}"></div>`:''}
+</div>`}
 function drawWResult(){const t=T[lang],r=wResult;if(!wState){r.style.display='none';return}
 const done=wState.checked.filter(Boolean).length,total=wState.tasks.length;
 const short=wState.addr.slice(0,6)+'…'+wState.addr.slice(-4);
 r.style.display='block';
 r.innerHTML=`<b>${t.wFor}: ${t.wShort} ${esc(short)} · ${esc(wState.netName)} · ${esc(wState.projectName)}</b> <span style="color:var(--mut)">— ${done}/${total} ${t.xDone}</span>
 <div class="xprogress"><i style="width:${total?done/total*100:0}%"></i></div>
-<p class="status-sub">${t.wNote}</p>`+
+<p class="status-sub">${t.wNote}</p>`+verdictHtml('air',wState.verdict,'')+
 wState.tasks.map((task,i)=>`<div class="xtask"><input type="checkbox" data-i="${i}" ${wState.checked[i]?'checked':''}><div><b>${esc(task.title)}</b><span>${esc(task.detail)}</span><br><a href="${task.url}" target="_blank" rel="noopener">${t.xOpen}</a></div></div>`).join('');
+r.querySelectorAll('[data-verdict]').forEach(b=>b.onclick=()=>{wState.verdict=b.dataset.verdict.split(':')[1];saveW();drawWResult()});
 r.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{wState.checked[+c.dataset.i]=c.checked;saveW();drawWResult()})}
 function saveW(){try{localStorage.setItem('bountyRadarWallet',JSON.stringify({addr:wAddr.value,net:wNet.value,project:wProject.value,state:wState}))}catch(e){}}
 function runWCheck(){if(!currentUser){authBox.scrollIntoView({behavior:'smooth'});return}
@@ -487,8 +516,10 @@ const sel=GTYPES.find(g=>g.id===gState.type);
 r.style.display='block';
 r.innerHTML=`<b>${t.gFor}: ${sel?esc(lang==='vi'?sel.vi:sel.en):''} · ${esc(gState.id||gState.link)}</b> <span style="color:var(--mut)">— ${done}/${total} ${t.xDone}</span>
 <div class="xprogress"><i style="width:${total?done/total*100:0}%"></i></div>
-<p class="status-sub">${t.gNote}</p>`+
+<p class="status-sub">${t.gNote}</p>`+(gState.type==='waitlist'?verdictHtml('wait',gState.verdict,gState.position):'')+
 gState.tasks.map((task,i)=>`<div class="xtask"><input type="checkbox" data-i="${i}" ${gState.checked[i]?'checked':''}><div><b>${esc(task.title)}</b><span>${esc(task.detail)}</span><br><a href="${task.url}" target="_blank" rel="noopener noreferrer">${t.xOpen}</a></div></div>`).join('');
+r.querySelectorAll('[data-verdict]').forEach(b=>b.onclick=()=>{gState.verdict=b.dataset.verdict.split(':')[1];saveG();drawGResult()});
+const wp=r.querySelector('#waitPos');if(wp)wp.onchange=()=>{gState.position=wp.value.trim();saveG();drawGResult()};
 r.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{gState.checked[+c.dataset.i]=c.checked;saveG();drawGResult()})}
 function saveG(){try{localStorage.setItem('bountyRadarTasks',JSON.stringify({type:gType.value,id:gState&&gState.type==='waitlist'?'':gId.value,link:gLink.value,state:gState}))}catch(e){}}
 function runGCheck(){if(!currentUser){authBox.scrollIntoView({behavior:'smooth'});return}
@@ -560,7 +591,7 @@ const TICKER_MANUAL=[
 {vi:'VN-Index (demo 31/12)',en:'VN-Index (demo 31 Dec)',value:'1.579,95',change:0.35}];
 let tickerCrypto=[
 {sym:'BTC',value:'$49.158',change:1.63},{sym:'ETH',value:'$1.583',change:1.51},{sym:'BNB',value:'$460,6',change:1.16}];
-let tickerUpdated=null,tickerLive=false;
+let tickerUpdated=null,tickerLive=false,tickerBusy=false,tickerCgAt=0;
 function tickChange(c){if(c===null||c===undefined||isNaN(c))return'';const cls=c>0?'up':c<0?'down':'flat';const arrow=c>0?'▲':c<0?'▼':'■';return `<span class="${cls}">${arrow} ${c>0?'+':''}${Number(c).toFixed(2).replace('.',',')}%</span>`}
 function drawTicker(){const vi=lang==='vi';
 tickerLabel.textContent=vi?'📈 Giá':'📈 Prices';
@@ -569,26 +600,26 @@ const items=tickerCrypto.map(x=>`<span class="tick"><b>${x.sym}</b><span>${x.val
 .concat([`<span class="tick"><span>${vi?'⚠️ Chỉ tham khảo, không phải lời khuyên đầu tư':'⚠️ Reference only, not investment advice'}</span></span>`]);
 const one=items.join('<span style="opacity:.35">•</span>');
 tickerTrack.innerHTML=one+'<span style="opacity:.35">•</span>'+one;
-const when=tickerUpdated?tickerUpdated.toLocaleTimeString(vi?'vi-VN':'en-US',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit'}):'31/12';
-tickerNote.textContent=(tickerLive?(vi?'Crypto live ':'Live crypto '):(vi?'Crypto mẫu ':'Sample crypto '))+when+' VN · '+(vi?'còn lại demo':'rest demo')}
-async function refreshTicker(){try{
-const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols='+encodeURIComponent('["BTCUSDT","ETHUSDT","BNBUSDT"]'),{cache:'no-store'});
+const when=tickerUpdated?tickerUpdated.toLocaleTimeString(vi?'vi-VN':'en-US',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'31/12';
+tickerNote.textContent=(tickerLive?(vi?'Crypto live mỗi giây ':'Live crypto every second '):(vi?'Crypto mẫu ':'Sample crypto '))+when+' VN · '+(vi?'còn lại demo':'rest demo')}
+async function refreshTicker(){if(tickerBusy)return;tickerBusy=true;try{
+const r=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent('["BTCUSDT","ETHUSDT","BNBUSDT"]'),{cache:'no-store'});
 if(!r.ok)throw new Error(r.status);const rows=await r.json();
 const map={BTCUSDT:'BTC',ETHUSDT:'ETH',BNBUSDT:'BNB'};
 const fmt=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:Number(v)>=1000?0:1});
 tickerCrypto=rows.filter(x=>map[x.symbol]).map(x=>({sym:map[x.symbol],value:fmt(x.lastPrice),change:Number(x.priceChangePercent)}));
 if(tickerCrypto.length!==3)throw new Error('missing');
-tickerLive=true;tickerUpdated=new Date()}catch(e){try{
+tickerLive=true;tickerUpdated=new Date()}catch(e){if(Date.now()-tickerCgAt<30000){drawTicker();tickerBusy=false;return}tickerCgAt=Date.now();try{
 const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin&vs_currencies=usd&include_24hr_change=true',{cache:'no-store'});
 if(!r.ok)throw new Error(r.status);const d=await r.json();
 const fmt=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:Number(v)>=1000?0:1});
 tickerCrypto=[{sym:'BTC',value:fmt(d.bitcoin.usd),change:d.bitcoin.usd_24h_change},{sym:'ETH',value:fmt(d.ethereum.usd),change:d.ethereum.usd_24h_change},{sym:'BNB',value:fmt(d.binancecoin.usd),change:d.binancecoin.usd_24h_change}];
 tickerLive=true;tickerUpdated=new Date()}catch(e2){tickerLive=false}}
-drawTicker()}
+drawTicker();tickerBusy=false}
 const _renderTickerLang=render;
 render=function(){_renderTickerLang();drawTicker()};
 
-render();restoreAuth();restoreX();restoreW();restoreG();refreshTicker();setInterval(refreshTicker,60000);setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
+render();restoreAuth();restoreX();restoreW();restoreG();refreshTicker();setInterval(refreshTicker,1000);setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
 </script></body></html>"""
 
 class H(BaseHTTPRequestHandler):
