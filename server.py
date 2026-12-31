@@ -165,11 +165,23 @@ button,input{font:inherit}
 .blogcta a.main{background:linear-gradient(92deg,#38bdf8,#818cf8);color:#06121f}
 .blogcta a.ghost{border:1px solid var(--line);color:#dbeafe}
 @media(max-width:640px){.bloggrid{grid-template-columns:1fr}}
+.ticker{position:relative;display:flex;align-items:center;gap:10px;height:34px;margin:2px 0 6px;padding:0 12px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(255,255,255,.035);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;color:rgba(226,235,255,.82);font-size:12px;white-space:nowrap}
+.ticker-label{flex:none;font-weight:850;color:rgba(94,234,212,.9);letter-spacing:.02em}
+.ticker-viewport{position:relative;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker-track{display:inline-flex;align-items:center;gap:26px;padding-left:8px;will-change:transform;animation:tickerScroll 46s linear infinite}
+.ticker:hover .ticker-track,.ticker:active .ticker-track{animation-play-state:paused}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{display:inline-flex;gap:6px;align-items:baseline;font-variant-numeric:tabular-nums}
+.tick b{color:rgba(255,255,255,.92);font-weight:800}.tick .up{color:#4ade80;font-weight:800}.tick .down{color:#f87171;font-weight:800}.tick .flat{color:#fbbf24;font-weight:800}
+.ticker-note{flex:none;color:rgba(147,164,195,.9);font-size:11px}
+@media(max-width:640px){.ticker{height:32px;font-size:11.5px;padding:0 10px}.ticker-note{display:none}.ticker-track{animation-duration:38s}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 footer{color:#64748f;margin-top:38px;font-size:13px;line-height:1.7;text-align:center}
 footer a{color:#93c5fd;text-decoration:none}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
 <nav><div class="logo"><span class="dot">🎯</span>Bounty Radar</div><span class="pill">● <b>Live</b> · Fly.io Sprite</span></nav>
+<div class="ticker" id="ticker" aria-label="Bảng giá chạy chữ"><span class="ticker-label" id="tickerLabel">📈 Giá</span><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div><span class="ticker-note" id="tickerNote"></span></div>
 <header class="hero">
 <span class="kicker" id="kicker"></span>
 <h1 id="h1"></h1><p class="sub" id="sub"></p>
@@ -539,7 +551,44 @@ blogSub.textContent=vi?'Bài ngắn, dễ hiểu về săn airdrop an toàn, tr�
 blogDisc.textContent=vi?'⚠️ Nội dung blog chỉ là kiến thức chung để tham khảo, không phải lời khuyên đầu tư và không hứa hẹn lợi nhuận. Luôn kiểm chứng thông tin tiền bạc trên nguồn chính thức trước khi quyết định.':'⚠️ Blog content is general educational information only, not investment advice, and promises no returns. Always verify money-related information on official sources before deciding.';
 blogGrid.innerHTML=BLOGS.map(b=>{const c=b[lang];return `<details class="blogcard${b.featured?' featured':''}"${b.featured?' open':''}><summary><span class="blogtag ${b.cat}">${b.icon} ${c.tag}</span><h3>${c.title}</h3><p class="blogex">${c.ex}</p><div class="blogmeta"><span>⏱ ${b.min} ${vi?'phút đọc':'min read'}</span><span class="blogread">${vi?'Đọc bài ↓':'Read ↓'}</span></div></summary><div class="blogbody">${c.body}</div></details>`}).join('')}
 
-render();restoreAuth();restoreX();restoreW();restoreG();setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
+const TICKER_MANUAL=[
+{vi:'Vàng SJC (demo 31/12)',en:'SJC gold (demo 31 Dec)',value:'129,10–133,10 tr/lượng',change:0.45},
+{vi:'Vàng thế giới (demo 31/12)',en:'World gold (demo 31 Dec)',value:'$3.560/oz',change:0.4},
+{vi:'Xăng E10 RON 95-III (demo)',en:'E10 RON 95-III fuel (demo)',value:'18.630 đ/lít',change:0},
+{vi:'Dầu WTI (demo 31/12)',en:'WTI oil (demo 31 Dec)',value:'$80,74/thùng',change:5.74},
+{vi:'Dầu Brent (demo 31/12)',en:'Brent oil (demo 31 Dec)',value:'$89,05/thùng',change:5.61},
+{vi:'VN-Index (demo 31/12)',en:'VN-Index (demo 31 Dec)',value:'1.579,95',change:0.35}];
+let tickerCrypto=[
+{sym:'BTC',value:'$49.158',change:1.63},{sym:'ETH',value:'$1.583',change:1.51},{sym:'BNB',value:'$460,6',change:1.16}];
+let tickerUpdated=null,tickerLive=false;
+function tickChange(c){if(c===null||c===undefined||isNaN(c))return'';const cls=c>0?'up':c<0?'down':'flat';const arrow=c>0?'▲':c<0?'▼':'■';return `<span class="${cls}">${arrow} ${c>0?'+':''}${Number(c).toFixed(2).replace('.',',')}%</span>`}
+function drawTicker(){const vi=lang==='vi';
+tickerLabel.textContent=vi?'📈 Giá':'📈 Prices';
+const items=tickerCrypto.map(x=>`<span class="tick"><b>${x.sym}</b><span>${x.value}</span>${tickChange(x.change)}</span>`)
+.concat(TICKER_MANUAL.map(x=>`<span class="tick"><b>${vi?x.vi:x.en}</b><span>${x.value}</span>${tickChange(x.change)}</span>`))
+.concat([`<span class="tick"><span>${vi?'⚠️ Chỉ tham khảo, không phải lời khuyên đầu tư':'⚠️ Reference only, not investment advice'}</span></span>`]);
+const one=items.join('<span style="opacity:.35">•</span>');
+tickerTrack.innerHTML=one+'<span style="opacity:.35">•</span>'+one;
+const when=tickerUpdated?tickerUpdated.toLocaleTimeString(vi?'vi-VN':'en-US',{timeZone:'Asia/Saigon',hour:'2-digit',minute:'2-digit'}):'31/12';
+tickerNote.textContent=(tickerLive?(vi?'Crypto live ':'Live crypto '):(vi?'Crypto mẫu ':'Sample crypto '))+when+' VN · '+(vi?'còn lại demo':'rest demo')}
+async function refreshTicker(){try{
+const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols='+encodeURIComponent('["BTCUSDT","ETHUSDT","BNBUSDT"]'),{cache:'no-store'});
+if(!r.ok)throw new Error(r.status);const rows=await r.json();
+const map={BTCUSDT:'BTC',ETHUSDT:'ETH',BNBUSDT:'BNB'};
+const fmt=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:Number(v)>=1000?0:1});
+tickerCrypto=rows.filter(x=>map[x.symbol]).map(x=>({sym:map[x.symbol],value:fmt(x.lastPrice),change:Number(x.priceChangePercent)}));
+if(tickerCrypto.length!==3)throw new Error('missing');
+tickerLive=true;tickerUpdated=new Date()}catch(e){try{
+const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin&vs_currencies=usd&include_24hr_change=true',{cache:'no-store'});
+if(!r.ok)throw new Error(r.status);const d=await r.json();
+const fmt=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:Number(v)>=1000?0:1});
+tickerCrypto=[{sym:'BTC',value:fmt(d.bitcoin.usd),change:d.bitcoin.usd_24h_change},{sym:'ETH',value:fmt(d.ethereum.usd),change:d.ethereum.usd_24h_change},{sym:'BNB',value:fmt(d.binancecoin.usd),change:d.binancecoin.usd_24h_change}];
+tickerLive=true;tickerUpdated=new Date()}catch(e2){tickerLive=false}}
+drawTicker()}
+const _renderTickerLang=render;
+render=function(){_renderTickerLang();drawTicker()};
+
+render();restoreAuth();restoreX();restoreW();restoreG();refreshTicker();setInterval(refreshTicker,60000);setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
 </script></body></html>"""
 
 class H(BaseHTTPRequestHandler):

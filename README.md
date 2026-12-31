@@ -26,6 +26,10 @@ browser (localStorage), never sent to a server.
 ## What it does
 - Bilingual VI/EN dashboard: sample public contest cards, live countdowns
   (Asia/Saigon), search, source links.
+- Slim glass price ticker (pauses on hover/touch): BTC/ETH/BNB live from
+  Binance public API (CoinGecko fallback, no key, refreshes every 60s);
+  SJC/world gold, fuel, WTI/Brent oil and VN-Index shown as clearly
+  labelled demo/manual values. Reference only, not investment advice.
 - Airdrop/reward wallet checker: public address + network + sample project,
   explorer + official checker links, seed/private-key warning.
 - Featured intro blog post (what Bounty Radar does, safety rules, CTA) + notable blog (crypto / finance / AI): bilingual expandable cards, safety-first, no profit promises.
