@@ -24,8 +24,11 @@ browser (localStorage), never sent to a server.
   never inside the Sprite.
 
 ## What it does
-- Bilingual VI/EN dashboard: sample public contest cards, live countdowns
-  (Asia/Saigon), search, source links.
+- Bilingual VI/EN dashboard: sample public contest/airdrop cards (incl.
+  REAL New Year, Zealy Intraverse, SwapMas, StealthEX Zealy, ONRAKE,
+  Zerliq), live countdowns (Asia/Saigon), search, source links, and clear
+  reward labels with filters — 💰 cash/real prize, ⭐ points/no cash yet,
+  ⏳ waiting for snapshot. Always re-check the official source.
 - Slim glass price ticker (pauses on hover/touch): BTC/ETH/BNB live from
   Binance public API (one grouped request for all 3 symbols, CoinGecko
   fallback throttled to 30s, no key, refreshes every 1s with the update
