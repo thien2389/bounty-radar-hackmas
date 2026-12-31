@@ -48,6 +48,19 @@ browser (localStorage), never sent to a server.
   (demo classification; the official page is the final source).
 - Waitlist result classification: on the waitlist (with queue position),
   not on it, or waiting for confirmation.
+- Wallet approval revoke (🛡️): connect a browser wallet (`window.ethereum`
+  for EVM, Phantom/Solflare for Solana — never seed/private key), scan open
+  ERC-20 approvals via public RPC `Approval` logs + live `allowance()` checks
+  (Ethereum, Base, BNB Chain, Arbitrum, Optimism, Polygon, Avalanche, Linea,
+  zkSync Era, Scroll, Mantle, Fantom, Celo, Gnosis) or SPL Token/Token-2022
+  delegates on Solana, with manual token/spender (or token-account) entry for
+  old approvals and explorer approval-checker links. Scan + quote are free:
+  estimated revoke gas at the current network gas price plus an **exactly $1
+  service fee** shown before signing. Nothing moves until the user ticks the
+  quote confirmation and signs in their own wallet; the $1 fee is a separate
+  transaction, then each revoke (`approve(spender, 0)` / SPL Revoke) is signed
+  individually. Users who do not want the fee can revoke for free via the
+  explorer link (network gas only).
 - Security game “Never hand over the keys!”: 10 in-page scam scenarios
   (seed-phrase claim pages, fake admins, look-alike domains, cookie/API-key
   requests, unlimited approvals, paid faucets, key-stealing emails, spam
@@ -64,7 +77,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (20 tests): endpoints
+- `test_bounty_radar.py` — automated tests (21 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -85,7 +98,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 20 tests ... OK
+# Ran 21 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).

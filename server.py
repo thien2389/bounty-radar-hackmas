@@ -288,6 +288,23 @@ footer a{color:#93c5fd;text-decoration:none}
 .grank{font-size:clamp(30px,6vw,46px);font-weight:950;letter-spacing:-.03em;margin:6px 0}
 @media(max-width:640px){.game{padding:20px 16px}.gamehud{grid-template-columns:repeat(2,1fr)}.gchoices{grid-template-columns:1fr}.gchoice{min-height:0}.gamecard{padding:18px}}
 
+
+/* Wallet approval revoke */
+.revoke{background:linear-gradient(160deg,rgba(248,113,113,.12),rgba(129,140,248,.10) 55%,rgba(94,234,212,.07));border-color:rgba(248,113,113,.38)}
+.revokeform{grid-template-columns:1.4fr auto auto}
+.revstatus{color:#c3d0e8;line-height:1.65;font-size:14px;margin:14px 0 0;word-break:break-all}
+.revquote{margin-top:16px;background:rgba(5,7,13,.55);border:1px solid rgba(251,191,36,.4);border-radius:16px;padding:16px;line-height:1.75;font-size:14.5px}
+.revquote b{color:#fde68a}.revquote .total{font-size:18px;color:#fff}
+.revconfirm{display:flex;gap:10px;align-items:flex-start;margin:16px 0;line-height:1.6;font-size:14px;color:#dbe7ff}
+.revconfirm input{width:20px;height:20px;accent-color:#2dd4bf;flex:none;margin-top:2px}
+.revactions{display:flex;gap:10px;flex-wrap:wrap}
+.revbtn{background:#fff;color:#05070d;border:0;border-radius:12px;padding:13px 18px;font-weight:850;cursor:pointer;font:inherit}
+.revbtn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line)}
+.revbtn:disabled{opacity:.38;cursor:not-allowed}
+.revitem button{margin-top:8px}
+.revitem .addr{word-break:break-all}
+@media(max-width:760px){.revokeform{grid-template-columns:1fr}.revactions .revbtn{flex:1}}
+
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
 <nav><div class="logo"><span class="dot">🎯</span>Bounty Radar</div><span class="pill">● <b>Live</b> · Fly.io Sprite</span></nav>
@@ -363,6 +380,36 @@ footer a{color:#93c5fd;text-decoration:none}
 </div>
 </div>
 </section>
+
+<section class="xcheck revoke" id="revoke">
+<h2 id="revTitle"></h2>
+<p class="status-sub" id="revSub"></p>
+<div class="warnbox" id="revWarn"></div>
+<div class="wform revokeform">
+<label><span id="revNetLabel"></span><select id="revNet"></select></label>
+<button class="xgo" id="revConnect" type="button"></button>
+<button class="xgo" id="revScan" type="button"></button>
+</div>
+<p class="revstatus" id="revStatus"></p>
+<div class="airhead">
+<h3 id="revManualTitle"></h3>
+<p class="status-sub" id="revManualSub"></p>
+<div class="wform">
+<label><span id="revTokenLabel"></span><input id="revToken" autocomplete="off" spellcheck="false" placeholder="0x… / Solana token account"></label>
+<label><span id="revSpenderLabel"></span><input id="revSpender" autocomplete="off" spellcheck="false" placeholder="0x… / delegate"></label>
+<button class="xgo" id="revManualGo" type="button"></button>
+</div>
+</div>
+<p class="xerr" id="revErr"></p>
+<div class="revquote" id="revQuote" style="display:none"></div>
+<label class="revconfirm"><input type="checkbox" id="revConfirm"><span id="revConfirmText"></span></label>
+<div class="revactions">
+<button class="revbtn" id="revPay" type="button"></button>
+<button class="revbtn ghost" id="revAll" type="button"></button>
+</div>
+<div class="xresult" id="revResult"></div>
+<p class="revstatus"><a id="revExplorer" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:800"></a></p>
+</section>
 <div class="toolbar" id="list"><span id="filters"></span><input class="search" id="q" placeholder="Tìm contest / Search…"></div>
 <main class="grid" id="grid"></main>
 <section class="blog" id="blog">
@@ -406,6 +453,402 @@ const DATA=__DATA__;const SCORE=__SCORE__;let lang='vi',filter='active';
 const T={vi:{k:'✦ Agent săn thưởng · quét mỗi 10 phút',h:'Contest miễn phí.<br><span class="grad">Không sót hạn chót.</span>',sub:'Bounty Radar theo dõi contest & bounty $0 phí vào — không nạp tiền, không gas, không KYC — kiểm tra nhiệm vụ X bằng handle công khai và kiểm tra airdrop bằng địa chỉ ví công khai, và kiểm tra Discord/Telegram/quest/testnet/check-in/waitlist bằng handle/link công khai.',cta:'Xem danh sách ↓',all:'Tất cả',active:'● Còn hạn',expired:'✕ Hết hạn',submitted:'✓ Đã nộp',waiting:'◐ Chờ kết quả',open:'● Đang mở',blocked:'✕ Bị chặn',left:'⏳ Còn',closed:'Đã đóng',src:'Link nguồn ↗',total:'contest đang theo dõi',money:'chỉ thông tin công khai',fee:'phí vào mỗi contest',scan:'quét lại mỗi',free:'MIỄN PHÍ',kind_money:'💰 Có tiền / giải thật',kind_points:'⭐ Điểm / chưa có tiền',kind_snapshot:'⏳ Chờ snapshot',openLink:'Mở ↗',login:'Đăng nhập',register:'Tạo tài khoản',authUser:'Tên đăng nhập demo',authPass:'Mật khẩu demo',authNote:'⚠️ Đây là <b>đăng nhập demo</b>: tài khoản chỉ lưu trên trình duyệt của bạn (localStorage), mật khẩu được băm trước khi lưu. <b>Đừng dùng mật khẩu thật</b>, nhất là mật khẩu X. Trang không lấy credential X, API key hay cookie của bạn. Đăng nhập để kiểm tra X và các nhiệm vụ khác; riêng kiểm tra airdrop/ví công khai không cần đăng nhập.',authHello:'Xin chào',logout:'Đăng xuất',authErrEmpty:'Nhập tên đăng nhập và mật khẩu demo (tối thiểu 4 ký tự).',authErrExists:'Tên đăng nhập đã tồn tại trên trình duyệt này, hãy đăng nhập.',authErrWrong:'Sai tên đăng nhập hoặc mật khẩu demo.',authErrNoUser:'Chưa có tài khoản demo này, hãy tạo tài khoản trước.',xTitle:'Kiểm tra nhiệm vụ X bằng handle công khai',xSub:'Dự án yêu cầu đăng bài, follow hay repost trên X? Nhập handle công khai, Bounty Radar tạo checklist và link tìm kiếm X công khai để đối chiếu tình hình cho bạn.',xPrivacy:'🔒 <b>Chỉ dùng thông tin công khai.</b> Trang này <b>không bao giờ</b> xin mật khẩu, API key, cookie hay token của bạn. Handle chỉ lưu trên trình duyệt của bạn (localStorage), không gửi lên máy chủ.',xHandle:'Handle X công khai',xProject:'Dự án / cuộc thi',xReq:'Yêu cầu cần kiểm tra',xKeyword:'Tag / từ khóa (nếu có)',xGo:'Kiểm tra tình hình',xErr:'Handle chưa đúng: chỉ gồm chữ, số, dấu gạch dưới, tối đa 15 ký tự (vd @ten_cua_ban).',xCustom:'Dự án khác',reqPost:'Đăng bài có tag dự án',reqFollow:'Follow tài khoản dự án',reqRepost:'Repost bài dự án',reqQuote:'Quote bài dự án',reqReply:'Reply bài dự án',xFor:'Kết quả kiểm tra cho',xDone:'mục đã tick',xOpen:'Mở link kiểm tra ↗',xNote:'Tick khi bạn đã tự đối chiếu trên X. Link tìm kiếm chỉ mở trang công khai của X, không cần đăng nhập vào trang này.',tProfile:'Mở hồ sơ công khai',dProfile:'Kiểm tra đúng tài khoản và bài đăng mới nhất trên hồ sơ.',tSearch:'Tìm bài đăng khớp yêu cầu',dSearch:'Tìm kiếm công khai trên X theo handle + tag/từ khóa của dự án.',tFollowing:'Mở danh sách đang follow',dFollowing:'Đối chiếu tài khoản dự án có trong danh sách follow công khai không.',tReposts:'Xem bài đăng & repost trên hồ sơ',dReposts:'Repost/quote hiển thị trên hồ sơ công khai, đối chiếu bài của dự án.',tReplies:'Xem replies công khai',dReplies:'Mở tab replies để đối chiếu bình luận dưới bài dự án.',airTitle:'Kiểm tra airdrop & trả thưởng bằng ví công khai',airSub:'Không cần đăng nhập. Dán địa chỉ ví công khai, chọn mạng và dự án mẫu — Bounty Radar tạo checklist kèm link explorer công khai và trang checker/claim chính thức để bạn tự đối chiếu ví có đủ điều kiện nhận thưởng không.',airWarn:'🚫 <b>Tuyệt đối không nhập seed phrase / private key.</b> Chỉ dán <b>địa chỉ ví công khai</b> (0x… hoặc địa chỉ Solana). Không ký giao dịch lạ, không approve token trên trang lạ — trang chính thức không bao giờ xin seed/private key.',wAddr:'Địa chỉ ví công khai',wNet:'Mạng',wProject:'Dự án airdrop (mẫu)',wGo:'Kiểm tra ví',wErrEvm:'Địa chỉ EVM chưa đúng: phải bắt đầu 0x và đủ 42 ký tự hex.',wErrSol:'Địa chỉ Solana chưa đúng: 32–44 ký tự base58, không chứa 0 O I l.',wFor:'Kết quả kiểm tra ví',wShort:'Ví',wNote:'Tick khi bạn đã tự đối chiếu. Link explorer/checker chỉ mở trang công khai; nếu trang claim đòi seed/private key hoặc ký giao dịch lạ thì dừng ngay — đó là lừa đảo.',tExplorer:'Mở ví trên explorer công khai',dExplorer:'Xem số dư và lịch sử giao dịch công khai của ví trên mạng đã chọn.',tTokens:'Xem token ví đang giữ',dTokens:'Đối chiếu token thưởng đã về ví chưa (lọc token rác/airdrop giả mạo).',tOfficial:'Mở trang checker/claim chính thức (mẫu)',dOfficial:'Dán địa chỉ ví công khai vào trang chính thức của dự án để xem đủ điều kiện không; kiểm tra kỹ tên miền trước khi kết nối ví.',tDeadline:'Kiểm tra hạn claim & snapshot',dDeadline:'Đọc thông báo chính thức: thời điểm snapshot, hạn claim, mạng nhận thưởng và điều kiện (task/điểm/giữ token).',tSafety:'Rà an toàn trước khi claim',dSafety:'Chỉ claim trên tên miền chính thức, không ký approve/transfer lạ, không trả phí để nhận airdrop miễn phí.',airCustom:'Dự án khác / kiểm tra ví chung',taskTitle:'Kiểm tra các nhiệm vụ khác',taskSub:'Discord, Telegram, quest Galxe/Zealy/TaskOn, testnet/faucet, check-in hằng ngày và email waitlist — nhập handle/link công khai để tạo checklist đối chiếu.',taskWarn:'🚫 <b>Chỉ nhập handle/link công khai.</b> Tuyệt đối không nhập mật khẩu, API key, cookie, token, seed phrase hay private key. Trang không đăng nhập thay bạn và không gửi dữ liệu lên máy chủ.',gType:'Loại nhiệm vụ',gId:'Handle / tên / địa chỉ công khai',gLink:'Link dự án / quest (nếu có)',gGo:'Kiểm tra nhiệm vụ',gErr:'Nhập handle/tên công khai hoặc link https hợp lệ để kiểm tra.',gFor:'Kết quả kiểm tra',gNote:'Tick khi đã tự đối chiếu trên trang chính thức. Link chỉ mở trang công khai; nếu trang đòi mật khẩu/API/cookie/seed thì dừng ngay.',socialNote:'Đăng nhập bằng Google / X / Discord / Telegram: <b>bản demo</b> — chưa nối OAuth thật, bấm vào chỉ tạo phiên demo theo nhà cung cấp trên trình duyệt này. Trang <b>không lấy mật khẩu, API key hay cookie</b> của bạn.',orText:'hoặc tài khoản demo',viaProvider:'qua'},
 en:{k:'✦ Bounty agent · scans every 10 minutes',h:'Free contests.<br><span class="grad">Never miss a deadline.</span>',sub:'Bounty Radar tracks $0-entry contests & bounties — no deposits, gas or KYC — with a live countdown to every deadline.',cta:'View the list ↓',all:'All',active:'● Unexpired',expired:'✕ Expired',submitted:'✓ Submitted',waiting:'◐ Waiting',open:'● Open',blocked:'✕ Blocked',left:'⏳',closed:'Closed',src:'Source ↗',total:'contests tracked',money:'public info only',fee:'entry fee per contest',scan:'rescans every',free:'FREE',kind_money:'💰 Cash / real prize',kind_points:'⭐ Points / no cash yet',kind_snapshot:'⏳ Waiting for snapshot',openLink:'Open ↗',login:'Log in',register:'Create account',authUser:'Demo username',authPass:'Demo password',authNote:'⚠️ This is a <b>demo login</b>: the account is stored only in your browser (localStorage) and the password is hashed before storing. <b>Do not use a real password</b>, especially your X password. This page never takes your X credentials, API key or cookie. Log in for X and other task checks; the airdrop/public-wallet checker needs no login.',authHello:'Hello',logout:'Log out',authErrEmpty:'Enter a demo username and password (at least 4 characters).',authErrExists:'That username already exists in this browser; log in instead.',authErrWrong:'Wrong demo username or password.',authErrNoUser:'No such demo account yet; create one first.',xTitle:'Check X tasks with a public handle',xSub:'Does a project ask you to post, follow or repost on X? Enter a public handle and Bounty Radar builds a checklist with public X search links to verify the situation.',xPrivacy:'🔒 <b>Public information only.</b> This page <b>never</b> asks for your password, API key, cookie or token. Your handle is stored only in your browser (localStorage), never sent to a server.',xHandle:'Public X handle',xProject:'Project / contest',xReq:'Requirement to check',xKeyword:'Tag / keyword (optional)',xGo:'Check status',xErr:'Invalid handle: letters, numbers and underscores only, max 15 characters (e.g. @your_name).',xCustom:'Other project',reqPost:'Post tagging the project',reqFollow:'Follow the project account',reqRepost:'Repost the project post',reqQuote:'Quote the project post',reqReply:'Reply to the project post',xFor:'Check results for',xDone:'items ticked',xOpen:'Open verification link ↗',xNote:'Tick each item after verifying it yourself on X. Search links open public X pages only; no sign-in to this page is needed.',tProfile:'Open public profile',dProfile:'Confirm the account and its latest posts.',tSearch:'Find posts matching the requirement',dSearch:'Public X search by handle + project tag/keyword.',tFollowing:'Open following list',dFollowing:'Check whether the project account appears in the public following list.',tReposts:'View posts & reposts on profile',dReposts:'Reposts/quotes appear on the public profile; match the project post.',tReplies:'View public replies',dReplies:'Open the replies tab to match comments under the project post.',airTitle:'Check airdrops & rewards with a public wallet',airSub:'No login needed. Paste a public wallet address, pick a network and a sample project — Bounty Radar builds a checklist with public explorer links and the official checker/claim page so you can verify eligibility yourself.',airWarn:'🚫 <b>Never enter a seed phrase / private key.</b> Paste only a <b>public wallet address</b> (0x… or a Solana address). Never sign strange transactions or approve tokens on unknown sites — official pages never ask for a seed/private key.',wAddr:'Public wallet address',wNet:'Network',wProject:'Airdrop project (sample)',wGo:'Check wallet',wErrEvm:'Invalid EVM address: must start with 0x and be 42 hex characters.',wErrSol:'Invalid Solana address: 32–44 base58 characters, no 0 O I l.',wFor:'Wallet check results',wShort:'Wallet',wNote:'Tick each item after verifying it yourself. Explorer/checker links open public pages only; if a claim page asks for a seed/private key or a strange signature, stop — it is a scam.',tExplorer:'Open wallet on public explorer',dExplorer:'View public balance and transaction history on the selected network.',tTokens:'View tokens held by the wallet',dTokens:'Check whether reward tokens arrived (filter out spam/fake airdrop tokens).',tOfficial:'Open official checker/claim page (sample)',dOfficial:'Paste the public address on the project official page to check eligibility; verify the domain carefully before connecting a wallet.',tDeadline:'Check claim deadline & snapshot',dDeadline:'Read the official announcement: snapshot time, claim deadline, reward network and conditions.',tSafety:'Safety check before claiming',dSafety:'Claim only on the official domain, never sign strange approvals/transfers, never pay a fee for a free airdrop.',airCustom:'Other project / general wallet check',taskTitle:'Check other task types',taskSub:'Discord, Telegram, Galxe/Zealy/TaskOn quests, testnet/faucet, daily check-in and email waitlist — enter a public handle/link to build a verification checklist.',taskWarn:'🚫 <b>Public handle/link only.</b> Never enter a password, API key, cookie, token, seed phrase or private key. This page never signs in for you and sends nothing to a server.',gType:'Task type',gId:'Public handle / name / address',gLink:'Project / quest link (optional)',gGo:'Check task',gErr:'Enter a public handle/name or a valid https link to check.',gFor:'Check results',gNote:'Tick each item after verifying on the official page. Links open public pages only; if a page asks for a password/API/cookie/seed, stop immediately.',socialNote:'Sign in with Google / X / Discord / Telegram: <b>demo build</b> — real OAuth is not connected yet; clicking only creates a demo session for that provider in this browser. This page <b>never takes your password, API key or cookie</b>.',orText:'or demo account',viaProvider:'via'}};
 
+
+/* Wallet approval revoke: browser wallet only, never seed/private key.
+   Scan + quote are free. The $1 service fee is a separate transaction the
+   user explicitly confirms and signs; revokes are approve(spender,0) on EVM
+   or SPL Token Revoke on Solana, each signed by the user. */
+const REV_SERVICE_EVM='0xe1c36ef4f03333fb9aa01eebb7ec38a181d848b7';
+const REV_SERVICE_SOL='ALUfxGpME4vqzemdtM3BUQ68B4KfbSYLCv32oyvUt3fs';
+const REV_APPROVAL_TOPIC='0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925';
+const REV_NETWORKS={
+ethereum:{type:'evm',id:1,name:'Ethereum',native:'ETH',price:'ETHUSDT',rpc:['https://cloudflare-eth.com','https://eth.drpc.org'],explorer:'https://etherscan.io',scan:700000},
+base:{type:'evm',id:8453,name:'Base',native:'ETH',price:'ETHUSDT',rpc:['https://mainnet.base.org'],explorer:'https://basescan.org',scan:2000000},
+bsc:{type:'evm',id:56,name:'BNB Chain',native:'BNB',price:'BNBUSDT',rpc:['https://bsc-dataseed.binance.org'],explorer:'https://bscscan.com',scan:1000000},
+arbitrum:{type:'evm',id:42161,name:'Arbitrum One',native:'ETH',price:'ETHUSDT',rpc:['https://arb1.arbitrum.io/rpc'],explorer:'https://arbiscan.io',scan:5000000},
+optimism:{type:'evm',id:10,name:'Optimism',native:'ETH',price:'ETHUSDT',rpc:['https://mainnet.optimism.io'],explorer:'https://optimistic.etherscan.io',scan:2000000},
+polygon:{type:'evm',id:137,name:'Polygon',native:'POL',price:'POLUSDT',rpc:['https://polygon.drpc.org'],explorer:'https://polygonscan.com',scan:1000000},
+avalanche:{type:'evm',id:43114,name:'Avalanche C-Chain',native:'AVAX',price:'AVAXUSDT',rpc:['https://api.avax.network/ext/bc/C/rpc'],explorer:'https://snowtrace.io',scan:1000000},
+linea:{type:'evm',id:59144,name:'Linea',native:'ETH',price:'ETHUSDT',rpc:['https://linea.drpc.org'],explorer:'https://lineascan.build',scan:1000000},
+zksync:{type:'evm',id:324,name:'zkSync Era',native:'ETH',price:'ETHUSDT',rpc:['https://mainnet.era.zksync.io'],explorer:'https://explorer.zksync.io',scan:2000000},
+scroll:{type:'evm',id:534352,name:'Scroll',native:'ETH',price:'ETHUSDT',rpc:['https://rpc.scroll.io'],explorer:'https://scrollscan.com',scan:1000000},
+mantle:{type:'evm',id:5000,name:'Mantle',native:'MNT',price:'MNTUSDT',rpc:['https://rpc.mantle.xyz'],explorer:'https://mantlescan.xyz',scan:2000000},
+fantom:{type:'evm',id:250,name:'Fantom',native:'FTM',price:'FTMUSDT',rpc:['https://fantom.drpc.org','https://rpcapi.fantom.network'],explorer:'https://ftmscan.com',scan:1000000},
+celo:{type:'evm',id:42220,name:'Celo',native:'CELO',price:'CELOUSDT',rpc:['https://forno.celo.org'],explorer:'https://celoscan.io',scan:1000000},
+gnosis:{type:'evm',id:100,name:'Gnosis',native:'xDAI',price:null,fixedUsd:1,rpc:['https://rpc.gnosischain.com'],explorer:'https://gnosisscan.io',scan:1000000},
+solana:{type:'sol',name:'Solana',native:'SOL',price:'SOLUSDT',rpc:['https://api.mainnet-beta.solana.com'],explorer:'https://solscan.io',scan:0}
+};
+let revState={net:'base',account:'',items:[],scanned:false,feePaid:false,feeTx:'',gasPrice:null,nativeUsd:null,busy:false,msg:null,scanNote:''};
+function revNet(){return REV_NETWORKS[revState.net]}
+function revShort(a){return a?a.slice(0,6)+'…'+a.slice(-4):''}
+function revSetMsg(vi,en){revState.msg={vi,en};drawRevoke()}
+function revErrText(e){return (e&&e.message)?e.message:String(e||'error')}
+async function revRpc(method,params){
+  let last=null;
+  for(const url of revNet().rpc){
+    try{
+      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+      if(!r.ok)throw new Error('RPC HTTP '+r.status);
+      const j=await r.json();
+      if(j.error)throw new Error(j.error.message||JSON.stringify(j.error));
+      return j.result;
+    }catch(e){last=e}
+  }
+  throw last||new Error('RPC unavailable');
+}
+async function revRpcBatch(calls){
+  // calls: [{method,params}] -> results array (null on per-call error)
+  const url=revNet().rpc[0];
+  try{
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(calls.map((c,i)=>({jsonrpc:'2.0',id:i,method:c.method,params:c.params})))});
+    if(!r.ok)throw new Error('RPC HTTP '+r.status);
+    const j=await r.json();
+    if(!Array.isArray(j))throw new Error('batch unsupported');
+    const out=new Array(calls.length).fill(null);
+    j.forEach(x=>{if(x&&typeof x.id==='number'&&!x.error)out[x.id]=x.result});
+    return out;
+  }catch(e){
+    const out=[];
+    for(const c of calls){try{out.push(await revRpc(c.method,c.params))}catch(_){out.push(null)}}
+    return out;
+  }
+}
+function revPadAddr(a){return a.toLowerCase().replace(/^0x/,'').padStart(64,'0')}
+function revBig(hex){try{return BigInt(hex||'0x0')}catch(e){return 0n}}
+function revFmtUnits(raw,dec){
+  const neg=raw<0n;let v=(neg?-raw:raw).toString().padStart(dec+1,'0');
+  const whole=v.slice(0,v.length-dec)||'0';let frac=dec?v.slice(v.length-dec).replace(/0+$/,''):'';
+  return (neg?'-':'')+whole+(frac?'.'+frac.slice(0,8):'');
+}
+function revNativeFmt(raw){return revFmtUnits(raw,revNet().type==='sol'?9:18)}
+async function revFetchPrice(){
+  const n=revNet();
+  if(n.fixedUsd){revState.nativeUsd=n.fixedUsd;return n.fixedUsd}
+  try{
+    const r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol='+n.price);
+    const j=await r.json();const v=parseFloat(j.price);
+    if(v>0){revState.nativeUsd=v;return v}
+  }catch(e){}
+  return revState.nativeUsd;
+}
+async function revRefreshGas(){
+  if(revNet().type==='sol'){revState.gasPrice=5000n;return}
+  try{revState.gasPrice=revBig(await revRpc('eth_gasPrice',[]))}catch(e){revState.gasPrice=null}
+}
+function revQuote(){
+  const n=revNet(),sel=revState.items.filter(x=>x.selected&&!x.revoked);
+  let gasUnits=0n;sel.forEach(x=>{gasUnits+=x.gas||60000n});
+  const gasRaw=revState.gasPrice?gasUnits*revState.gasPrice:null;
+  const usd=revState.nativeUsd;
+  const gasUsd=(gasRaw!==null&&usd)?Number(gasRaw)/10**(n.type==='sol'?9:18)*usd:null;
+  const feeNative=usd?1/usd:null;
+  return {count:sel.length,gasUnits,gasRaw,gasUsd,feeNative,feeUsd:1,totalUsd:gasUsd===null?null:gasUsd+1};
+}
+function revSolProvider(){return (window.phantom&&window.phantom.solana)||window.solana||null}
+async function revConnect(){
+  const vi=lang==='vi',n=revNet();
+  try{
+    revState.busy=true;drawRevoke();
+    if(n.type==='sol'){
+      const p=revSolProvider();
+      if(!p)throw new Error(vi?'Chưa thấy ví Solana (Phantom/Solflare) trong trình duyệt. Cài ví rồi tải lại trang.':'No Solana wallet (Phantom/Solflare) found in this browser. Install one and reload.');
+      const res=await p.connect();
+      revState.account=(res&&res.publicKey?res.publicKey:p.publicKey).toString();
+    }else{
+      if(!window.ethereum)throw new Error(vi?'Chưa thấy ví EVM (MetaMask/OKX/Rabby…) trong trình duyệt. Cài ví rồi tải lại trang.':'No EVM wallet (MetaMask/OKX/Rabby…) found in this browser. Install one and reload.');
+      const acc=await window.ethereum.request({method:'eth_requestAccounts'});
+      revState.account=acc[0];
+      await revEnsureChain();
+    }
+    revSetMsg('✅ Đã kết nối ví '+revShort(revState.account)+' trên '+n.name+'. Bấm “Quét approve” để kiểm tra miễn phí.','✅ Connected wallet '+revShort(revState.account)+' on '+n.name+'. Press “Scan approvals” for the free check.');
+  }catch(e){revSetMsg('⚠️ '+revErrText(e),'⚠️ '+revErrText(e))}
+  revState.busy=false;drawRevoke();
+}
+async function revEnsureChain(){
+  const n=revNet(),hex='0x'+n.id.toString(16);
+  try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:hex}]})}
+  catch(e){
+    if(e&&e.code===4902){
+      await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:hex,chainName:n.name,nativeCurrency:{name:n.native,symbol:n.native,decimals:18},rpcUrls:[n.rpc[0]],blockExplorerUrls:[n.explorer]}]});
+    }else throw e;
+  }
+}
+function revDecodeSymbol(hex){
+  if(!hex||hex==='0x')return '';
+  try{
+    const h=hex.slice(2);
+    if(h.length>=128){
+      const len=parseInt(h.slice(64,128),16);
+      const bytes=h.slice(128,128+len*2);
+      let out='';for(let i=0;i<bytes.length;i+=2)out+=String.fromCharCode(parseInt(bytes.slice(i,i+2),16));
+      return out.replace(/[^\x20-\x7e]/g,'').trim();
+    }
+    let out='';for(let i=0;i<h.length;i+=2){const c=parseInt(h.slice(i,i+2),16);if(c)out+=String.fromCharCode(c)}
+    return out.replace(/[^\x20-\x7e]/g,'').trim();
+  }catch(e){return ''}
+}
+async function revEvmItem(token,spender){
+  const owner=revState.account;
+  const allowData='0xdd62ed3e'+revPadAddr(owner)+revPadAddr(spender);
+  const approveData='0x095ea7b3'+revPadAddr(spender)+'0'.repeat(64);
+  const res=await revRpcBatch([
+    {method:'eth_call',params:[{to:token,data:allowData},'latest']},
+    {method:'eth_call',params:[{to:token,data:'0x95d89b41'},'latest']},
+    {method:'eth_call',params:[{to:token,data:'0x313ce567'},'latest']},
+    {method:'eth_estimateGas',params:[{from:owner,to:token,data:approveData}]}
+  ]);
+  const allowance=revBig(res[0]);
+  if(allowance===0n)return null;
+  return {type:'evm',token,spender,symbol:revDecodeSymbol(res[1])||revShort(token),
+    decimals:res[2]?Number(revBig(res[2])):18,allowance,gas:res[3]?revBig(res[3]):60000n,
+    selected:true,revoked:false};
+}
+async function revScanEvm(){
+  const n=revNet(),owner=revState.account;
+  const latest=Number(revBig(await revRpc('eth_blockNumber',[])));
+  const from=Math.max(0,latest-n.scan);
+  const pairs=new Map();let chunk=100000,start=from,done=0;
+  while(start<=latest){
+    const end=Math.min(latest,start+chunk-1);
+    try{
+      const logs=await revRpc('eth_getLogs',[{fromBlock:'0x'+start.toString(16),toBlock:'0x'+end.toString(16),topics:[REV_APPROVAL_TOPIC,'0x'+revPadAddr(owner)]}]);
+      (logs||[]).forEach(l=>{
+        if(l.topics&&l.topics.length>=3){
+          const spender='0x'+l.topics[2].slice(26);
+          pairs.set((l.address+'|'+spender).toLowerCase(),{token:l.address,spender});
+        }
+      });
+      done=end-from+1;start=end+1;
+      revState.msg={vi:'🔎 Đang quét lịch sử approve công khai… '+Math.min(100,Math.round(done/(latest-from+1)*100))+'% ('+pairs.size+' cặp token/spender)',en:'🔎 Scanning public approval history… '+Math.min(100,Math.round(done/(latest-from+1)*100))+'% ('+pairs.size+' token/spender pairs)'};
+      drawRevoke();
+      if(pairs.size>=300)break;
+    }catch(e){
+      if(chunk>2000){chunk=Math.max(2000,Math.floor(chunk/2));continue}
+      throw e;
+    }
+  }
+  revState.scanNote='RPC logs: block '+from.toLocaleString()+' → '+latest.toLocaleString()+' ('+n.name+')';
+  const items=[];
+  const list=[...pairs.values()].slice(0,200);
+  for(let i=0;i<list.length;i+=20){
+    const batch=await Promise.all(list.slice(i,i+20).map(x=>revEvmItem(x.token,x.spender).catch(()=>null)));
+    batch.forEach(x=>{if(x)items.push(x)});
+  }
+  return items;
+}
+async function revScanSol(){
+  const owner=revState.account,items=[];
+  const programs=['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA','TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'];
+  for(const prog of programs){
+    let res=null;
+    try{res=await revRpc('getTokenAccountsByOwner',[owner,{programId:prog},{encoding:'jsonParsed'}])}catch(e){continue}
+    ((res&&res.value)||[]).forEach(a=>{
+      try{
+        const info=a.account.data.parsed.info;
+        if(info.delegate&&info.delegatedAmount&&BigInt(info.delegatedAmount.amount)>0n){
+          items.push({type:'sol',tokenAccount:a.pubkey,mint:info.mint,delegate:info.delegate,
+            symbol:revShort(info.mint),decimals:info.delegatedAmount.decimals,
+            allowance:BigInt(info.delegatedAmount.amount),gas:1n,selected:true,revoked:false});
+        }
+      }catch(e){}
+    });
+  }
+  revState.scanNote='Solana RPC: SPL Token + Token-2022 delegate scan';
+  return items;
+}
+async function revScan(){
+  const vi=lang==='vi';
+  if(!revState.account){revSetMsg('⚠️ Kết nối ví trước đã anh/chị.','⚠️ Connect your wallet first.');return}
+  try{
+    revState.busy=true;revState.items=[];revState.scanned=false;revState.feePaid=false;revState.feeTx='';
+    document.getElementById('revConfirm').checked=false;drawRevoke();
+    if(revNet().type==='evm')await revEnsureChain();
+    await Promise.all([revFetchPrice(),revRefreshGas()]);
+    revState.items=revNet().type==='sol'?await revScanSol():await revScanEvm();
+    revState.scanned=true;
+    if(revState.items.length)revSetMsg('✅ Quét xong: '+revState.items.length+' quyền đang mở. Xem báo giá bên dưới trước khi ký bất cứ thứ gì.','✅ Scan done: '+revState.items.length+' open approvals. Review the quote below before signing anything.');
+    else revSetMsg('✅ Quét xong: không thấy approve/delegate nào đang mở trong phạm vi quét. Không cần trả phí. Approve rất cũ có thể nằm ngoài phạm vi — kiểm tra thêm bằng link explorer hoặc nhập thủ công.','✅ Scan done: no open approvals found in scan range. No fee needed. Very old approvals may sit outside the range — double-check via the explorer link or manual entry.');
+  }catch(e){revSetMsg('⚠️ Quét lỗi: '+revErrText(e)+' — thử lại, đổi mạng, hoặc nhập token/spender thủ công bên dưới.','⚠️ Scan failed: '+revErrText(e)+' — retry, switch network, or enter token/spender manually below.')}
+  revState.busy=false;drawRevoke();
+}
+async function revManual(){
+  const vi=lang==='vi',token=document.getElementById('revToken').value.trim(),spender=document.getElementById('revSpender').value.trim();
+  if(!revState.account){revSetMsg('⚠️ Kết nối ví trước đã anh/chị.','⚠️ Connect your wallet first.');return}
+  try{
+    revState.busy=true;drawRevoke();
+    await Promise.all([revFetchPrice(),revRefreshGas()]);
+    let item=null;
+    if(revNet().type==='sol'){
+      if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(token))throw new Error(vi?'Địa chỉ token account Solana không hợp lệ.':'Invalid Solana token account address.');
+      const res=await revRpc('getAccountInfo',[token,{encoding:'jsonParsed'}]);
+      const info=res&&res.value&&res.value.data&&res.value.data.parsed&&res.value.data.parsed.info;
+      if(!info||!info.delegate||BigInt(info.delegatedAmount.amount)===0n)throw new Error(vi?'Token account này không có delegate đang mở.':'This token account has no open delegate.');
+      if(spender&&spender!==info.delegate)throw new Error(vi?'Delegate thực tế là '+info.delegate+', không khớp địa chỉ đã nhập.':'Actual delegate is '+info.delegate+', which does not match the entered address.');
+      item={type:'sol',tokenAccount:token,mint:info.mint,delegate:info.delegate,symbol:revShort(info.mint),decimals:info.delegatedAmount.decimals,allowance:BigInt(info.delegatedAmount.amount),gas:1n,selected:true,revoked:false};
+    }else{
+      if(!/^0x[0-9a-fA-F]{40}$/.test(token)||!/^0x[0-9a-fA-F]{40}$/.test(spender))throw new Error(vi?'Token contract và spender phải là địa chỉ 0x… 42 ký tự.':'Token contract and spender must be 0x… 42-character addresses.');
+      item=await revEvmItem(token,spender);
+      if(!item)throw new Error(vi?'Cặp token/spender này allowance đang = 0, không cần thu hồi.':'This token/spender pair already has allowance 0; nothing to revoke.');
+    }
+    const key=x=>x.type==='sol'?x.tokenAccount:(x.token+'|'+x.spender).toLowerCase();
+    if(!revState.items.some(x=>key(x)===key(item)))revState.items.push(item);
+    revState.scanned=true;
+    revSetMsg('✅ Đã thêm quyền kiểm tra thủ công. Xem báo giá trước khi ký.','✅ Manual approval added. Review the quote before signing.');
+  }catch(e){revSetMsg('⚠️ '+revErrText(e),'⚠️ '+revErrText(e))}
+  revState.busy=false;drawRevoke();
+}
+async function revWaitEvm(tx){
+  for(let i=0;i<60;i++){
+    const r=await window.ethereum.request({method:'eth_getTransactionReceipt',params:[tx]});
+    if(r)return r;
+    await new Promise(res=>setTimeout(res,2000));
+  }
+  return null;
+}
+async function revSolWeb3(){
+  return await import('https://esm.sh/@solana/web3.js@1.98.0');
+}
+async function revPayFee(){
+  const vi=lang==='vi',n=revNet(),q=revQuote();
+  if(!revState.scanned||!q.count){revSetMsg('⚠️ Quét và chọn ít nhất 1 quyền trước.','⚠️ Scan and select at least one approval first.');return}
+  if(!document.getElementById('revConfirm').checked){revSetMsg('⚠️ Tick ô xác nhận báo giá trước khi trả phí.','⚠️ Tick the quote confirmation box before paying.');return}
+  try{
+    revState.busy=true;drawRevoke();
+    await revFetchPrice();
+    if(!revState.nativeUsd)throw new Error(vi?'Chưa lấy được giá '+n.native+' để tính đúng $1. Thử lại sau ít giây.':'Could not fetch '+n.native+' price to compute exactly $1. Retry in a few seconds.');
+    const feeNative=1/revState.nativeUsd;
+    let tx='';
+    if(n.type==='sol'){
+      const web3=await revSolWeb3(),p=revSolProvider();
+      const conn=new web3.Connection(n.rpc[0],'confirmed');
+      const from=new web3.PublicKey(revState.account),to=new web3.PublicKey(REV_SERVICE_SOL);
+      const lamports=Math.ceil(feeNative*1e9);
+      const txn=new web3.Transaction().add(web3.SystemProgram.transfer({fromPubkey:from,toPubkey:to,lamports}));
+      txn.feePayer=from;txn.recentBlockhash=(await conn.getLatestBlockhash()).blockhash;
+      const sent=await p.signAndSendTransaction(txn);
+      tx=sent.signature||sent;
+      await conn.confirmTransaction(tx,'confirmed').catch(()=>null);
+    }else{
+      await revEnsureChain();
+      const wei=BigInt(Math.ceil(feeNative*1e18));
+      tx=await window.ethereum.request({method:'eth_sendTransaction',params:[{from:revState.account,to:REV_SERVICE_EVM,value:'0x'+wei.toString(16)}]});
+      const receipt=await revWaitEvm(tx);
+      if(receipt&&receipt.status==='0x0')throw new Error(vi?'Giao dịch phí bị revert trên mạng.':'Fee transaction reverted on-chain.');
+    }
+    revState.feePaid=true;revState.feeTx=tx;
+    revSetMsg('✅ Đã trả phí dịch vụ $1. Tx: '+tx+' — giờ bấm thu hồi từng quyền hoặc thu hồi tất cả, ví sẽ xin ký từng giao dịch.','✅ $1 service fee paid. Tx: '+tx+' — now revoke each approval or all; your wallet will ask you to sign each transaction.');
+  }catch(e){revSetMsg('⚠️ Chưa trả được phí: '+revErrText(e),'⚠️ Fee not paid: '+revErrText(e))}
+  revState.busy=false;drawRevoke();
+}
+async function revRevokeOne(i){
+  const vi=lang==='vi',n=revNet(),x=revState.items[i];
+  if(!x||x.revoked)return false;
+  if(!revState.feePaid){revSetMsg('⚠️ Trả phí dịch vụ $1 (sau khi xác nhận báo giá) để mở nút thu hồi tại trang này. Muốn miễn phí thì dùng link explorer bên dưới tự thu hồi.','⚠️ Pay the $1 service fee (after confirming the quote) to unlock revoke here. For free, use the explorer link below and revoke yourself.');return false}
+  try{
+    revState.busy=true;drawRevoke();
+    let tx='';
+    if(n.type==='sol'){
+      const web3=await revSolWeb3(),p=revSolProvider();
+      const conn=new web3.Connection(n.rpc[0],'confirmed');
+      const owner=new web3.PublicKey(revState.account);
+      const ix=new web3.TransactionInstruction({programId:new web3.PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'),
+        keys:[{pubkey:new web3.PublicKey(x.tokenAccount),isSigner:false,isWritable:true},{pubkey:owner,isSigner:true,isWritable:false}],
+        data:new Uint8Array([5])});
+      const txn=new web3.Transaction().add(ix);
+      txn.feePayer=owner;txn.recentBlockhash=(await conn.getLatestBlockhash()).blockhash;
+      const sent=await p.signAndSendTransaction(txn);
+      tx=sent.signature||sent;
+      await conn.confirmTransaction(tx,'confirmed').catch(()=>null);
+    }else{
+      await revEnsureChain();
+      const data='0x095ea7b3'+revPadAddr(x.spender)+'0'.repeat(64);
+      tx=await window.ethereum.request({method:'eth_sendTransaction',params:[{from:revState.account,to:x.token,data}]});
+      const receipt=await revWaitEvm(tx);
+      if(receipt&&receipt.status==='0x0')throw new Error(vi?'Giao dịch thu hồi bị revert.':'Revoke transaction reverted.');
+    }
+    x.revoked=true;x.tx=tx;
+    revSetMsg('✅ Đã thu hồi quyền '+(x.symbol||'')+'. Tx: '+tx,'✅ Revoked '+(x.symbol||'')+' approval. Tx: '+tx);
+    revState.busy=false;drawRevoke();return true;
+  }catch(e){
+    revSetMsg('⚠️ Chưa thu hồi được: '+revErrText(e),'⚠️ Revoke failed: '+revErrText(e));
+    revState.busy=false;drawRevoke();return false;
+  }
+}
+async function revRevokeAll(){
+  const idx=revState.items.map((x,i)=>x.selected&&!x.revoked?i:-1).filter(i=>i>=0);
+  for(const i of idx){
+    const ok=await revRevokeOne(i);
+    if(!ok)break;
+  }
+}
+function drawRevoke(){
+  const vi=lang==='vi',n=revNet(),q=revQuote();
+  const sel=document.getElementById('revNet');
+  if(sel.options.length!==Object.keys(REV_NETWORKS).length){
+    sel.innerHTML=Object.entries(REV_NETWORKS).map(([k,v])=>'<option value="'+k+'">'+v.name+' ('+v.native+')</option>').join('');
+  }
+  sel.value=revState.net;
+  revTitle.textContent=vi?'🛡️ Thu hồi quyền ví (approve / delegate)':'🛡️ Revoke wallet approvals (approve / delegate)';
+  revSub.textContent=vi?'Kết nối ví trình duyệt, quét approve EVM hoặc delegate Solana đang mở, xem báo giá gas + phí dịch vụ $1, rồi tự ký thu hồi từng quyền. Quét và báo giá miễn phí; chỉ trả phí khi anh/chị xác nhận.':'Connect a browser wallet, scan open EVM approvals or Solana delegates, review the gas quote + $1 service fee, then sign each revoke yourself. Scan and quote are free; you pay only after confirming.';
+  revWarn.innerHTML=vi?'🚫 <b>Không bao giờ nhập seed phrase / private key.</b> Trang chỉ xin kết nối ví và ký giao dịch thu hồi/phí mà anh/chị bấm xác nhận. Kiểm tra kỹ token, spender/delegate và số tiền trong popup ví trước khi ký. Thu hồi có thể làm một số vị thế DeFi/quest ngừng hoạt động.':'🚫 <b>Never enter a seed phrase / private key.</b> This page only asks to connect a wallet and sign revoke/fee transactions you confirm. Check token, spender/delegate and amounts in the wallet popup before signing. Revoking may stop some DeFi/quest positions from working.';
+  revNetLabel.textContent=vi?'Mạng':'Network';
+  revConnect.textContent=revState.account?(vi?'Ví: ':'Wallet: ')+revShort(revState.account):(vi?'Kết nối ví':'Connect wallet');
+  revScan.textContent=vi?'🔎 Quét approve (miễn phí)':'🔎 Scan approvals (free)';
+  revManualTitle.textContent=vi?'Kiểm tra thủ công (approve cũ / quét chưa thấy)':'Manual check (old approvals / not found by scan)';
+  revManualSub.textContent=n.type==='sol'?(vi?'Dán địa chỉ token account Solana; delegate để trống hoặc dán để đối chiếu.':'Paste a Solana token account address; leave delegate empty or paste it to verify.'):(vi?'Dán token contract + spender (địa chỉ được cấp quyền) lấy từ explorer/lịch sử giao dịch.':'Paste the token contract + spender (the address granted permission) from an explorer/transaction history.');
+  revTokenLabel.textContent=n.type==='sol'?'Token account':'Token contract';
+  revSpenderLabel.textContent=n.type==='sol'?'Delegate (tuỳ chọn)':'Spender';
+  revManualGo.textContent=vi?'Kiểm tra cặp này':'Check this pair';
+  revConfirmText.innerHTML=vi?'Tôi đã xem báo giá: <b>gas trả cho mạng</b> (ước tính, có thể đổi) + <b>phí dịch vụ đúng $1</b> trả riêng cho Bounty Radar khi tôi bấm trả phí. Trang không tự chuyển tiền khi tôi chưa xác nhận và ký trong ví.':'I reviewed the quote: <b>gas paid to the network</b> (estimate, may change) + <b>exactly $1 service fee</b> paid separately to Bounty Radar when I press pay. Nothing moves until I confirm and sign in my wallet.';
+  revPay.textContent=revState.feePaid?(vi?'✅ Đã trả phí $1':'✅ $1 fee paid'):(vi?'Trả phí dịch vụ $1':'Pay $1 service fee');
+  revAll.textContent=vi?'Thu hồi tất cả đã chọn':'Revoke all selected';
+  const busy=revState.busy;
+  revConnect.disabled=busy;revScan.disabled=busy||!revState.account;revManualGo.disabled=busy||!revState.account;
+  revPay.disabled=busy||revState.feePaid||!revState.scanned||!q.count;
+  revAll.disabled=busy||!revState.feePaid||!q.count;
+  revStatus.textContent=revState.msg?(vi?revState.msg.vi:revState.msg.en):(vi?'Chưa kết nối ví. Chọn mạng rồi bấm kết nối — không xin seed/private key.':'Wallet not connected. Pick a network and connect — no seed/private key is ever requested.');
+  const service=n.type==='sol'?REV_SERVICE_SOL:REV_SERVICE_EVM;
+  if(revState.scanned){
+    document.getElementById('revQuote').style.display='block';
+    const gasTxt=q.gasRaw!==null?revNativeFmt(q.gasRaw)+' '+n.native+(q.gasUsd!==null?' ≈ $'+q.gasUsd.toFixed(4):''):(vi?'chưa ước tính được (RPC gas lỗi)':'unavailable (gas RPC error)');
+    const feeTxt=q.feeNative!==null?q.feeNative.toFixed(8)+' '+n.native+' = $1.00':(vi?'chưa lấy được giá '+n.native:'price unavailable');
+    document.getElementById('revQuote').innerHTML='<b>'+(vi?'Báo giá lượt này':'Quote for this scan')+'</b> · '+n.name+'<br>'+
+      (vi?'Quyền đã chọn: ':'Selected approvals: ')+'<b>'+q.count+'</b>'+(revState.scanNote?' · '+esc(revState.scanNote):'')+'<br>'+
+      (vi?'Gas thu hồi ước tính (trả cho mạng, giá gas thấp hiện tại): ':'Estimated revoke gas (paid to the network, current low gas price): ')+gasTxt+'<br>'+
+      (vi?'Phí dịch vụ Bounty Radar: ':'Bounty Radar service fee: ')+'<b>'+feeTxt+'</b> → <span class="addr">'+service+'</span><br>'+
+      '<span class="total">'+(vi?'Tổng ước tính: ':'Estimated total: ')+(q.totalUsd!==null?'$'+q.totalUsd.toFixed(4):'$1 + gas')+'</span><br>'+
+      (vi?'Quét/báo giá miễn phí. Không muốn trả $1 thì bấm link explorer bên dưới tự thu hồi miễn phí (chỉ tốn gas mạng). Phí $1 trả 1 lần cho lượt quét này để mở nút thu hồi tại trang; mỗi quyền vẫn cần anh/chị ký riêng trong ví.':'Scan/quote are free. To avoid the $1 fee, use the explorer link below and revoke yourself for free (network gas only). The $1 fee is paid once for this scan to unlock revoke here; each approval still needs your own wallet signature.');
+  }else document.getElementById('revQuote').style.display='none';
+  const box=document.getElementById('revResult');
+  if(revState.items.length){
+    box.style.display='block';
+    box.innerHTML=revState.items.map((x,i)=>{
+      const unlimited=x.allowance>(2n**200n);
+      const amount=unlimited?(vi?'KHÔNG GIỚI HẠN ⚠️':'UNLIMITED ⚠️'):revFmtUnits(x.allowance,x.decimals);
+      const gasOne=revState.gasPrice?revNativeFmt((x.gas||60000n)*revState.gasPrice)+' '+n.native:'';
+      if(x.type==='sol'){
+        return '<div class="xtask revitem"><input type="checkbox" data-rev="'+i+'" '+(x.selected?'checked':'')+' '+(x.revoked?'disabled':'')+'><div><b>'+esc(x.symbol)+' · delegate '+amount+'</b><span class="addr">Mint: '+x.mint+'<br>Token account: '+x.tokenAccount+'<br>Delegate: '+x.delegate+(gasOne?'<br>Gas ≈ '+gasOne:'')+'</span><br><a href="'+n.explorer+'/account/'+x.tokenAccount+'" target="_blank" rel="noopener noreferrer">'+(vi?'Xem trên explorer ↗':'View on explorer ↗')+'</a>'+(x.revoked?'<br><b>✅ '+(vi?'Đã thu hồi':'Revoked')+'</b>':'<br><button class="revbtn ghost" data-revoke="'+i+'" '+(revState.feePaid&&!busy?'':'disabled')+'>'+(vi?'Thu hồi quyền này':'Revoke this')+'</button>')+'</div></div>';
+      }
+      return '<div class="xtask revitem"><input type="checkbox" data-rev="'+i+'" '+(x.selected?'checked':'')+' '+(x.revoked?'disabled':'')+'><div><b>'+esc(x.symbol)+' · approve '+amount+'</b><span class="addr">Token: '+x.token+'<br>Spender: '+x.spender+(gasOne?'<br>Gas ≈ '+gasOne:'')+'</span><br><a href="'+n.explorer+'/token/'+x.token+'?a='+revState.account+'" target="_blank" rel="noopener noreferrer">'+(vi?'Xem token trên explorer ↗':'View token on explorer ↗')+'</a>'+(x.revoked?'<br><b>✅ '+(vi?'Đã thu hồi':'Revoked')+'</b>':'<br><button class="revbtn ghost" data-revoke="'+i+'" '+(revState.feePaid&&!busy?'':'disabled')+'>'+(vi?'Thu hồi quyền này':'Revoke this')+'</button>')+'</div></div>';
+    }).join('');
+    box.querySelectorAll('input[data-rev]').forEach(c=>c.onchange=()=>{revState.items[+c.dataset.rev].selected=c.checked;drawRevoke()});
+    box.querySelectorAll('button[data-revoke]').forEach(b=>b.onclick=()=>revRevokeOne(+b.dataset.revoke));
+  }else box.style.display='none';
+  const ex=document.getElementById('revExplorer');
+  ex.href=n.type==='sol'?n.explorer+(revState.account?'/account/'+revState.account:''):n.explorer+'/tokenapprovalchecker'+(revState.account?'?search='+revState.account:'');
+  ex.textContent=vi?'Mở trang kiểm tra approve trên explorer (tự thu hồi miễn phí) ↗':'Open explorer approval checker (revoke yourself for free) ↗';
+}
+function renderRevoke(){drawRevoke()}
+document.getElementById('revNet').onchange=e=>{
+  revState={net:e.target.value,account:'',items:[],scanned:false,feePaid:false,feeTx:'',gasPrice:null,nativeUsd:null,busy:false,msg:null,scanNote:''};
+  document.getElementById('revConfirm').checked=false;drawRevoke();
+};
+document.getElementById('revConnect').onclick=revConnect;
+document.getElementById('revScan').onclick=revScan;
+document.getElementById('revManualGo').onclick=revManual;
+document.getElementById('revPay').onclick=revPayFee;
+document.getElementById('revAll').onclick=revRevokeAll;
+
 function renderEvidence(){const vi=lang==='vi';
 evTitle.textContent=vi?'🧪 Bằng chứng & scoreboard an toàn':'🧪 Evidence & safety scoreboard';
 evSub.textContent=vi?'Số liệu dưới đây do code tự chạy kiểm tra mẫu thật (endpoint /scoreboard), không phải số bịa: chỉ handle công khai và địa chỉ ví công khai, không bao giờ xin seed/API key/cookie.':'These numbers are computed by real sample checks in code (see /scoreboard), not made up: public handles and public wallet addresses only, never seed/API key/cookie.';
@@ -425,8 +868,8 @@ function cd(d){let s=Math.floor((new Date(d)-Date.now())/1000);if(s<0)return T[l
 function pct(d){let total=30*864e5,left=new Date(d)-Date.now();return Math.max(3,Math.min(100,100-left/total*100))}
 
 function renderLab(){const vi=lang==='vi';
-const nav=vi?[['Tổng quan','#overview'],['Phòng điều khiển','#xcheck'],['Năng lực','#scenarios'],['Kiến thức','#blog'],['🎮 Game bảo mật','#game'],['Bằng chứng & connector','#evidence']]
-:[['Overview','#overview'],['Control room','#xcheck'],['Competency','#scenarios'],['Knowledge','#blog'],['🎮 Security game','#game'],['Evidence & connectors','#evidence']];
+const nav=vi?[['Tổng quan','#overview'],['Phòng điều khiển','#xcheck'],['🛡️ Thu hồi quyền ví','#revoke'],['Năng lực','#scenarios'],['Kiến thức','#blog'],['🎮 Game bảo mật','#game'],['Bằng chứng & connector','#evidence']]
+:[['Overview','#overview'],['Control room','#xcheck'],['🛡️ Revoke approvals','#revoke'],['Competency','#scenarios'],['Knowledge','#blog'],['🎮 Security game','#game'],['Evidence & connectors','#evidence']];
 sectionNav.innerHTML=nav.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('');
 const chips=vi?[['Connector','Fly.io Machines đã gắn'],['API','/api · /scoreboard sẵn sàng'],['Dữ liệu','chỉ thông tin công khai'],['An toàn','0 seed/API/cookie']]
 :[['Connector','Fly.io Machines attached'],['API','/api · /scoreboard ready'],['Data','public information only'],['Safety','0 seed/API/cookie']];
@@ -441,7 +884,7 @@ const scenes=vi?[
 ['🪙','Airdrop: is there money yet?','Do not connect a wallet to strange pages. Paste a public address to inspect explorers and official claim pages.',['Paste a public wallet address','Pick network + project','Record: claimable / waiting / ineligible'],'Check public wallet →'],
 ['✉️','Waitlist: are you in the queue?','Confirmation email may sit in Spam; record the queue position before it gets lost.',['Enter project name/waitlist link','Find the confirmation email','Record queue position'],'Check waitlist →']];
 sceneGrid.innerHTML=scenes.map(x=>`<article class="scene"><div class="sicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><ol>${x[3].map(y=>`<li>${y}</li>`).join('')}</ol><a href="#xcheck">${x[4]}</a></article>`).join('');
-const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['20/20',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
+const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['21/21',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
 metrics.innerHTML=mets.map(x=>`<div class="metric"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 welcomeKicker.textContent=vi?'CHÀO MỪNG ĐẾN BOUNTY RADAR':'WELCOME TO BOUNTY RADAR';
 welcomeTitle.textContent=vi?'Gặp radar săn thưởng không ngủ quên hạn chót.':'Meet the reward radar that never sleeps on a deadline.';
@@ -459,7 +902,7 @@ welcomeStart.onclick=()=>closeWelcome('#xcheck');
 welcome.addEventListener('click',e=>{if(e.target===welcome)closeWelcome()});
 try{welcomeName.value=localStorage.getItem('bountyRadarDisplayName')||'';if(!sessionStorage.getItem('bountyRadarWelcomeSeen'))welcome.classList.add('open')}catch(e){welcome.classList.add('open')}
 
-function render(){const t=T[lang];renderLab();document.documentElement.lang=lang;renderX();renderBlog();renderGame();renderEvidence();
+function render(){const t=T[lang];renderLab();document.documentElement.lang=lang;renderX();renderRevoke();renderBlog();renderGame();renderEvidence();
 kicker.textContent=t.k;h1.innerHTML=t.h;sub.textContent=t.sub;cta1.textContent=t.cta;document.getElementById('lang').textContent=lang==='vi'?'EN':'VI';
 stats.innerHTML=`<div class="stat"><b>${DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length}</b><span>${t.total}</span></div><div class="stat"><b>100%</b><span>${t.money}</span></div><div class="stat"><b>$0</b><span>${t.fee}</span></div><div class="stat"><b>10′</b><span>${t.scan}</span></div>`;
 filters.innerHTML=['active','all','expired','money','points','snapshot'].map(f=>`<button class="chip ${filter===f?'on':''}" data-f="${f}">${t[f]||t['kind_'+f]||f}</button>`).join('');

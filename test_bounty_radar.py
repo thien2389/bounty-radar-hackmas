@@ -169,6 +169,24 @@ class EndpointTests(unittest.TestCase):
         self.assertNotIn("https://", game_js)
         self.assertEqual(game_js.count("icon:'"), 10)
 
+
+    def test_wallet_revoke_section(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn('id="revoke"', body)
+        self.assertIn("window.ethereum", body)
+        self.assertIn("eth_requestAccounts", body)
+        self.assertIn("0x095ea7b3", body)  # approve(spender, 0)
+        self.assertIn("REV_SERVICE_EVM", body)
+        self.assertIn("REV_SERVICE_SOL", body)
+        self.assertIn("solana", body)
+        for net in ["ethereum", "base", "bsc", "arbitrum", "optimism",
+                    "polygon", "avalanche", "linea", "zksync", "scroll",
+                    "mantle", "fantom", "celo", "gnosis"]:
+            self.assertIn(net + ":{type:'evm'", body)
+        self.assertIn("$1", body)
+        self.assertIn("revConfirm", body)
+
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.get("/nope")
