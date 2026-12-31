@@ -11,7 +11,7 @@ X search links. With or without login they can paste a **public wallet address**
 (EVM/Solana), pick a network (Ethereum/Base/BSC/Arbitrum/Polygon/Solana)
 and a sample airdrop project to get a reward-check checklist with public
 explorer links (Etherscan/BaseScan/BscScan/Arbiscan/Polygonscan/Solscan)
-and official checker/claim pages. It also checks other task types after login — **Discord** (join server/role), **Telegram** (join group/channel), **Galxe/Zealy/TaskOn quests**, **testnet/faucet**, **daily check-in** and **email waitlist** — from a public handle/link with tickable checklists and public verification links. A **featured blog post** introduces Bounty Radar itself — every checker, demo sign-in (Google/X/Discord/Telegram) and the never-ask-for-keys safety rule, with try-it-now calls to action. A **notable blog** section also covers crypto, personal finance and AI: safe airdrop hunting, seed/API-key/cookie scams, quest checking, deadlines/snapshots, emergency funds and verifying AI output — general education only, no investment advice, no promised returns. **Never enter a seed phrase or private
+and official checker/claim pages. It also checks other task types after login — **Discord** (join server/role), **Telegram** (join group/channel), **Galxe/Zealy/TaskOn quests**, **testnet/faucet**, **daily check-in** and **email waitlist** — from a public handle/link with tickable checklists and public verification links. A **blog post** introduces Bounty Radar itself — every checker, demo sign-in (Google/X/Discord/Telegram) and the never-ask-for-keys safety rule, with try-it-now calls to action. A **notable blog** section also covers crypto, personal finance and AI: creating a MetaMask wallet safely, safe airdrop hunting, seed/API-key/cookie scams, quest checking, deadlines/snapshots, emergency funds and verifying AI output — general education only, no investment advice, no promised returns. **Never enter a seed phrase or private
 key** — public address only, never sign strange transactions.
 
 **Privacy:** public information only. The app never asks for a password,
@@ -75,7 +75,7 @@ browser (localStorage), never sent to a server.
   tokens, login QR codes, safe airdrop checking) with score, streak,
   explanations and a local leaderboard. Fully in-page, no external links,
   no login needed.
-- Featured intro blog post (what Bounty Radar does, safety rules, CTA) + notable blog (crypto / finance / AI): bilingual expandable cards, safety-first, no profit promises.
+- Intro blog post (what Bounty Radar does, safety rules, CTA) + notable blog (crypto / finance / AI): bilingual expandable cards, safety-first, no profit promises.
 - Other task checkers: Discord, Telegram, Galxe/Zealy/TaskOn quest, testnet/faucet, daily check-in, email waitlist — public handle/link in, checklist + public links out.
 - Pro layer (Linear/Vercel/Raycast style): **Cmd+K / Ctrl+K command
   palette** (also `/` or the ⌕ header button) searching projects, sections
