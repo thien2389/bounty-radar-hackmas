@@ -189,6 +189,14 @@ button,input{font:inherit}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 footer{color:#64748f;margin-top:38px;font-size:13px;line-height:1.7;text-align:center}
 footer a{color:#93c5fd;text-decoration:none}
+.socials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.socials a,.socials button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(147,197,253,.28);background:rgba(147,197,253,.08);color:#e8eefc;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;transition:.15s}
+.socials a:hover,.socials button:hover{background:rgba(147,197,253,.18);transform:translateY(-1px)}
+.socials .sic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;font-size:12px;font-weight:900;color:#fff}
+.socials .sx{background:#000;border:1px solid rgba(255,255,255,.35)}
+.socials .sd{background:#5865f2}
+.socials .sg{background:#24292f}
+.socials .copyhint{color:#93c5fd;font-size:11.5px;font-weight:600}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
 <nav><div class="logo"><span class="dot">🎯</span>Bounty Radar</div><span class="pill">● <b>Live</b> · Fly.io Sprite</span></nav>
@@ -270,7 +278,12 @@ footer a{color:#93c5fd;text-decoration:none}
 <p class="blogdisc" id="blogDisc"></p>
 </section>
 <footer>Chạy trên Fly.io Sprite + connector Fly.io Machines — khóa nằm ở gateway, không nằm trong Sprite · Không xin mật khẩu/API key/cookie<br>
-<a href="https://github.com/thien2389/bounty-radar-hackmas">Code GitHub</a> · <a href="/api">API JSON</a> · <a href="/brief">Brief text</a></footer>
+<a href="https://github.com/thien2389/bounty-radar-hackmas">Code GitHub</a> · <a href="/api">API JSON</a> · <a href="/brief">Brief text</a>
+<div class="socials">
+<a href="https://x.com/thiennguyen3312" target="_blank" rel="noopener" title="X @thiennguyen3312"><span class="sic sx">𝕏</span>@thiennguyen3312 ↗</a>
+<button type="button" id="discordCopy" title="Discord thienbay23 — bấm để copy"><span class="sic sd">D</span>thienbay23 <span class="copyhint" id="discordHint">⧉</span></button>
+<a href="https://github.com/thien2389" target="_blank" rel="noopener" title="GitHub thien2389"><span class="sic sg">⌥</span>thien2389 ↗</a>
+</div></footer>
 </div>
 <script>
 const DATA=__DATA__;let lang='vi',filter='all';
@@ -620,6 +633,7 @@ const _renderTickerLang=render;
 render=function(){_renderTickerLang();drawTicker()};
 
 render();restoreAuth();restoreX();restoreW();restoreG();refreshTicker();setInterval(refreshTicker,1000);setInterval(()=>document.querySelectorAll('.count').forEach(e=>e.textContent=cd(e.dataset.d)),1000);
+document.getElementById('discordCopy').onclick=async()=>{const h=document.getElementById('discordHint');try{await navigator.clipboard.writeText('thienbay23');h.textContent='✓ đã copy'}catch(e){const ta=document.createElement('textarea');ta.value='thienbay23';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');h.textContent='✓ đã copy'}catch(_){h.textContent='thienbay23'}ta.remove()}setTimeout(()=>h.textContent='⧉',2000)};
 </script></body></html>"""
 
 class H(BaseHTTPRequestHandler):

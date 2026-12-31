@@ -53,3 +53,5 @@ browser (localStorage), never sent to a server.
 python3 agent.py        # print brief
 python3 server.py       # dashboard on http://localhost:8080
 ```
+
+Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).
