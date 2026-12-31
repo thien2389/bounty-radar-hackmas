@@ -24,11 +24,13 @@ browser (localStorage), never sent to a server.
   never inside the Sprite.
 
 ## What it does
-- Guided presentation layer: compact sticky header with **Sign in / Đăng ký**
-  (demo auth opens as a modal; logged-in name + logout stay in the header),
-  a **topic table of contents** — one clickable card per topic (unexpired
-  projects, airdrop checker, X checker, other tasks, blog, wallet-approval
-  revoke, evidence, security game) that scrolls straight to that section.
+- Guided presentation layer: compact sticky header with a **☰ hamburger
+  menu** at the top gathering every topic (unexpired projects, airdrop
+  checker, X checker, other tasks, blog, wallet-approval revoke, evidence,
+  security game) — tap ☰ to open the topic list, tap a topic to jump
+  straight there and the menu closes itself (Esc / tap outside also closes).
+  **Sign in / Đăng ký** stay compact in the same header (demo auth opens as
+  a modal; logged-in name + logout stay in the header).
   The main page highlights only **projects → checkers → blog**; stats/demo
   scenarios, revoke and evidence follow as secondary sections, and the
   **security game sits at the very end**. Welcome dialog (optional display

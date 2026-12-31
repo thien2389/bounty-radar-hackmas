@@ -223,6 +223,24 @@ footer a{color:#93c5fd;text-decoration:none}
 .socials .sg{background:#24292f}
 .socials .copyhint{color:#93c5fd;font-size:11.5px;font-weight:600}
 
+/* Hamburger menu: all topics gathered into the ☰ button at the top */
+.head-left{display:flex;align-items:center;gap:10px;min-width:0}
+.burger{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.burger:hover,.burger[aria-expanded="true"]{border-color:var(--acc);background:rgba(94,234,212,.12)}
+nav.topbar{flex-wrap:wrap}
+.menu-panel{display:none;flex-basis:100%;margin-top:10px;border:1px solid rgba(94,234,212,.35);border-radius:18px;background:linear-gradient(180deg,rgba(13,20,36,.97),rgba(7,11,20,.97));padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:78vh;overflow:auto}
+.menu-panel.open{display:block}
+.menu-panel h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.menu-panel h2 .grad{background:linear-gradient(92deg,var(--acc),#38bdf8,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px;margin-top:13px}
+.menu-item{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--txt);text-decoration:none;transition:border-color .15s,background .15s}
+.menu-item:hover{border-color:rgba(94,234,212,.55);background:rgba(94,234,212,.09)}
+.menu-item .mi{font-size:22px;line-height:1.15;flex:none}
+.menu-item b{display:block;font-size:15px;letter-spacing:-.01em}
+.menu-item span{color:var(--mut);font-size:12.5px;line-height:1.5}
+.menu-item .tocbadge{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(94,234,212,.13);color:var(--acc);font-size:10.5px;font-weight:900;letter-spacing:.04em}
+.menu-item.secondary .tocbadge{background:rgba(129,140,248,.16);color:#a5b4fc}
+@media(max-width:640px){.menu-list{grid-template-columns:1fr}.logo{font-size:15px}}
 /* Topic table of contents: one card per topic, click to jump */
 .toc{margin:30px 0 8px}
 .toc-head{text-align:center;max-width:760px;margin:0 auto}
@@ -333,17 +351,13 @@ footer a{color:#93c5fd;text-decoration:none}
 
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
-<nav class="topbar"><div class="logo"><span class="dot">🎯</span>Bounty Radar</div><div class="head-actions"><span class="pill">● <b>Live</b> · Fly.io Sprite</span><span class="head-user" id="userHello"></span><button class="authbtn" id="lang" type="button">EN</button><button class="authbtn" id="signInBtn" type="button">Sign in</button><button class="authbtn primary" id="registerBtn" type="button">Đăng ký</button><button class="authbtn" id="logoutBtn" type="button" style="display:none"></button></div></nav>
+<nav class="topbar"><div class="head-left"><button class="burger" id="menuBtn" type="button" aria-label="Mở mục lục" aria-expanded="false" aria-controls="menuPanel">☰</button><div class="logo"><span class="dot">🎯</span>Bounty Radar</div></div><div class="head-actions"><span class="pill">● <b>Live</b> · Fly.io Sprite</span><span class="head-user" id="userHello"></span><button class="authbtn" id="lang" type="button">EN</button><button class="authbtn" id="signInBtn" type="button">Sign in</button><button class="authbtn primary" id="registerBtn" type="button">Đăng ký</button><button class="authbtn" id="logoutBtn" type="button" style="display:none"></button></div><div class="menu-panel" id="menuPanel" role="menu" aria-labelledby="tocTitle"><h2 id="tocTitle"></h2><p class="status-sub" id="tocSub"></p><div class="menu-list" id="tocGrid"></div></div></nav>
 <div class="ticker" id="ticker" aria-label="Bảng giá chạy chữ"><span class="ticker-label" id="tickerLabel">📈 Giá</span><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div><span class="ticker-note" id="tickerNote"></span></div>
 <header class="hero" id="overview">
 <span class="kicker" id="kicker"></span>
 <h1 id="h1"></h1><p class="sub" id="sub"></p>
 <div class="cta"><a class="btn main" href="#list" id="cta1"></a><a class="btn" href="#airdrop" id="cta2"></a><a class="btn" href="https://github.com/thien2389/bounty-radar-hackmas" target="_blank" rel="noopener">GitHub ↗</a></div>
 </header>
-<section class="toc" id="toc" aria-labelledby="tocTitle">
-<div class="toc-head"><h2 id="tocTitle"></h2><p class="status-sub" id="tocSub"></p></div>
-<div class="tocgrid" id="tocGrid"></div>
-</section>
 <section class="projects" id="list"><h2 id="projectsTitle"></h2><p class="status-sub" id="projectsSub"></p>
 <div class="toolbar"><span id="filters"></span><input class="search" id="q" placeholder="Tìm contest / Search…"></div>
 <main class="grid" id="grid"></main></section>
@@ -905,7 +919,7 @@ function pct(d){let total=30*864e5,left=new Date(d)-Date.now();return Math.max(3
 
 function renderLab(){const vi=lang==='vi';
 tocTitle.innerHTML=vi?'📚 Mục lục <span class="grad">từng chủ đề</span>':'📚 Contents <span class="grad">by topic</span>';
-tocSub.textContent=vi?'Trang chính chỉ nổi bật dự án, kiểm tra và blog. Bấm một ô để nhảy thẳng tới chủ đề đó; phần phụ nằm phía sau, game ở cuối trang.':'The main page highlights projects, checkers and the blog. Tap a card to jump straight to that topic; secondary sections follow, with the game at the end.';
+tocSub.textContent=vi?'Bấm một chủ đề để nhảy thẳng tới đó, menu tự đóng. Trang chính nổi bật dự án, kiểm tra và blog; game ở cuối trang.':'Tap a topic to jump straight there; the menu closes itself. The main page highlights projects, checkers and the blog; the game is at the end.';menuBtn.setAttribute('aria-label',vi?'Mở mục lục chủ đề':'Open topic menu');
 const topics=vi?[
 ['🎯','Dự án còn hạn','Contest & airdrop miễn phí chưa hết hạn, đếm ngược từng giây.','#list',1],
 ['🪙','Kiểm tra airdrop','Dán ví công khai, không cần đăng nhập, xem có tiền/claim được chưa.','#airdrop',1],
@@ -923,7 +937,8 @@ const topics=vi?[
 ['🛡️','Revoke approvals','Scan approvals/delegates, quote gas + $1 before you sign.','#revoke',0],
 ['🧪','Evidence','Safety scoreboard, connector, API and automated tests.','#evidence',0],
 ['🎮','Security game','10 scam scenarios, played in-page at the end.','#game',0]];
-tocGrid.innerHTML=topics.map(x=>`<a class="toccard ${x[4]?'main':'secondary'}" href="${x[3]}"><span class="tocbadge">${x[4]?(vi?'TRANG CHÍNH':'MAIN'):(vi?'PHẦN PHỤ':'MORE')}</span><span class="tocicon">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><span class="tocgo">${vi?'Đi tới chủ đề ↓':'Go to topic ↓'}</span></a>`).join('');
+tocGrid.innerHTML=topics.map(x=>`<a class="menu-item ${x[4]?'main':'secondary'}" role="menuitem" href="${x[3]}"><span class="mi">${x[0]}</span><span><b>${x[1]}</b><span>${x[2]}</span><br><span class="tocbadge">${x[4]?(vi?'TRANG CHÍNH':'MAIN'):(vi?'PHẦN PHỤ':'MORE')}</span></span></a>`).join('');
+document.querySelectorAll('.menu-item').forEach(a=>a.onclick=()=>closeMenu());
 const chips=vi?[['Connector','Fly.io Machines đã gắn'],['API','/api · /scoreboard sẵn sàng'],['Dữ liệu','chỉ thông tin công khai'],['An toàn','0 seed/API/cookie']]
 :[['Connector','Fly.io Machines attached'],['API','/api · /scoreboard ready'],['Data','public information only'],['Safety','0 seed/API/cookie']];
 statusBar.innerHTML=chips.map(x=>`<span class="statuschip"><i></i><b>${x[0]}</b> ${x[1]}</span>`).join('');
@@ -937,7 +952,7 @@ const scenes=vi?[
 ['🪙','Airdrop: is there money yet?','Do not connect a wallet to strange pages. Paste a public address to inspect explorers and official claim pages.',['Paste a public wallet address','Pick network + project','Record: claimable / waiting / ineligible'],'Check public wallet →'],
 ['✉️','Waitlist: are you in the queue?','Confirmation email may sit in Spam; record the queue position before it gets lost.',['Enter project name/waitlist link','Find the confirmation email','Record queue position'],'Check waitlist →']];
 sceneGrid.innerHTML=scenes.map(x=>`<article class="scene"><div class="sicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><ol>${x[3].map(y=>`<li>${y}</li>`).join('')}</ol><a href="#xcheck">${x[4]}</a></article>`).join('');
-const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['22/22',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
+const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['23/23',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
 metrics.innerHTML=mets.map(x=>`<div class="metric"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 welcomeKicker.textContent=vi?'CHÀO MỪNG ĐẾN BOUNTY RADAR':'WELCOME TO BOUNTY RADAR';
 welcomeTitle.textContent=vi?'Gặp radar săn thưởng không ngủ quên hạn chót.':'Meet the reward radar that never sleeps on a deadline.';
@@ -949,8 +964,13 @@ welcomeStart.textContent=vi?'Bắt đầu kiểm tra quest X':'Start the X quest
 welcomeExplore.textContent=vi?'Tự khám phá':'Explore on my own'}
 function closeWelcome(target){try{sessionStorage.setItem('bountyRadarWelcomeSeen','1');if(welcomeName.value.trim())localStorage.setItem('bountyRadarDisplayName',welcomeName.value.trim())}catch(e){}
 welcome.classList.remove('open');if(target)document.querySelector(target).scrollIntoView({behavior:'smooth'})}
+function closeMenu(){menuPanel.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}
+function toggleMenu(){const open=menuPanel.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open?'true':'false');menuBtn.textContent=open?'✕':'☰'}
+menuBtn.onclick=e=>{e.stopPropagation();toggleMenu()};
+document.addEventListener('click',e=>{if(menuPanel.classList.contains('open')&&!menuPanel.contains(e.target)&&e.target!==menuBtn)closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 welcomeClose.onclick=()=>closeWelcome();
-welcomeExplore.onclick=()=>closeWelcome('#toc');
+welcomeExplore.onclick=()=>closeWelcome('#list');
 welcomeStart.onclick=()=>closeWelcome('#xchecker');
 welcome.addEventListener('click',e=>{if(e.target===welcome)closeWelcome()});
 try{welcomeName.value=localStorage.getItem('bountyRadarDisplayName')||'';if(!sessionStorage.getItem('bountyRadarWelcomeSeen'))welcome.classList.add('open')}catch(e){welcome.classList.add('open')}

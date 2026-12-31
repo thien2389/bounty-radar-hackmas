@@ -190,21 +190,44 @@ class EndpointTests(unittest.TestCase):
     def test_toc_header_auth_main_order_game_last(self):
         status, _, body = self.get("/")
         self.assertEqual(status, 200)
-        for marker in ['id="toc"', 'id="tocGrid"', 'id="signInBtn"',
-                       'id="registerBtn"', 'id="authModal"', "Sign in", "Đăng ký"]:
+        for marker in ['id="menuBtn"', 'id="menuPanel"', 'id="tocGrid"',
+                       'id="signInBtn"', 'id="registerBtn"', 'id="authModal"',
+                       "Sign in", "Đăng ký"]:
             self.assertIn(marker, body)
         for href in ["#list", "#airdrop", "#xchecker", "#tasks",
                      "#blog", "#revoke", "#evidence", "#game"]:
             self.assertIn("'" + href + "'", body)
-        order = ['id="toc"', 'id="list"', 'id="airdrop"', 'id="xchecker"',
+        order = ['id="list"', 'id="airdrop"', 'id="xchecker"',
                  'id="tasks"', 'id="blog"', 'id="revoke"',
                  'id="evidence"', 'id="game"', "<footer>"]
         positions = [body.index(x) for x in order]
         self.assertEqual(positions, sorted(positions))
         # Header auth is compact at the top; the form itself is a modal,
         # not a big block inside the checker section.
-        self.assertLess(body.index('id="signInBtn"'), body.index('id="toc"'))
+        self.assertLess(body.index('id="signInBtn"'), body.index('id="list"'))
         self.assertGreater(body.index('id="authModal"'), body.index('id="game"'))
+
+
+    def test_hamburger_menu_gathers_topics_at_top(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        # ☰ button in the sticky header, before Sign in and the hero
+        self.assertIn("☰", body)
+        self.assertIn('aria-controls="menuPanel"', body)
+        self.assertIn('aria-expanded="false"', body)
+        self.assertLess(body.index('id="menuBtn"'), body.index('id="signInBtn"'))
+        self.assertLess(body.index('id="menuPanel"'), body.index('id="overview"'))
+        # Topics live in the menu; choosing one closes it; Esc/outside too
+        self.assertIn("menu-item", body)
+        self.assertIn("closeMenu", body)
+        self.assertIn("toggleMenu", body)
+        self.assertIn("Escape", body)
+        for href in ["#list", "#airdrop", "#xchecker", "#tasks",
+                     "#blog", "#revoke", "#evidence", "#game"]:
+            self.assertIn("'" + href + "'", body)
+        # No big standalone TOC card section left in the page body
+        self.assertNotIn('class="toc"', body)
+        self.assertNotIn('id="toc"', body)
 
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
