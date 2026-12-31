@@ -248,6 +248,46 @@ footer a{color:#93c5fd;text-decoration:none}
 .welcomeclose{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:18px}
 @media(max-width:640px){.sectionnav{border-radius:20px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.sectionnav a{white-space:nowrap}.welcomecard{padding:24px}}
 
+
+/* Security game (in-page, no external links) */
+.game{margin:42px 0 6px;background:linear-gradient(160deg,rgba(248,113,113,.13),rgba(129,140,248,.10) 55%,rgba(94,234,212,.08));border:1px solid rgba(248,113,113,.38);border-radius:26px;padding:26px;overflow:hidden;position:relative}
+.game h2{margin:0;font-size:clamp(26px,4.5vw,38px);letter-spacing:-.03em}
+.game h2 .grad{background:linear-gradient(92deg,#fca5a5,#fbbf24,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gamehud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 14px}
+.hud{background:rgba(5,7,13,.5);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.hud b{display:block;font-size:clamp(20px,4vw,30px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hud span{color:var(--mut);font-size:12px;font-weight:750}
+.gamebar{height:10px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.gamebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f87171,#fbbf24,var(--acc));border-radius:99px;transition:width .35s}
+.gamecard{margin-top:16px;background:rgba(5,7,13,.55);border:1px solid var(--line);border-radius:22px;padding:22px}
+.gamecard .gicon{font-size:38px;line-height:1}
+.gamecard h3{margin:12px 0 8px;font-size:clamp(20px,3.6vw,27px);letter-spacing:-.02em;line-height:1.3}
+.gamecard .gscene{color:#c3d0e8;line-height:1.7;font-size:15.5px;margin:0}
+.gchoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.gchoice{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;border-radius:18px;padding:17px;font:inherit;font-weight:800;line-height:1.5;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;min-height:76px}
+.gchoice:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc)}
+.gchoice:disabled{cursor:default;opacity:.92}
+.gchoice.correct{border-color:#34d399;background:rgba(52,211,153,.16);box-shadow:0 0 0 1px #34d399 inset}
+.gchoice.wrong{border-color:#f87171;background:rgba(248,113,113,.16);box-shadow:0 0 0 1px #f87171 inset}
+.gchoice.dim{opacity:.45}
+.gfeedback{display:none;margin-top:16px;padding:16px;border-radius:18px;line-height:1.65;font-size:14.5px}
+.gfeedback.show{display:block}
+.gfeedback.good{border:1px solid rgba(52,211,153,.55);background:rgba(52,211,153,.10)}
+.gfeedback.bad{border:1px solid rgba(248,113,113,.55);background:rgba(248,113,113,.10)}
+.gfeedback b{font-size:16px}
+.gnext{margin-top:14px;background:#fff;color:#05070d;border:0;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer;font:inherit}
+.gstart{margin-top:4px;background:linear-gradient(92deg,#f87171,#fbbf24);color:#1a0b02;border:0;border-radius:14px;padding:15px 24px;font-weight:950;cursor:pointer;font:inherit;font-size:16px;box-shadow:0 14px 36px rgba(248,113,113,.28)}
+.gboard{margin-top:18px;background:rgba(5,7,13,.5);border:1px solid var(--line);border-radius:20px;padding:20px}
+.gboard h3{margin:0 0 12px;font-size:19px}
+.gboard ol{margin:0;padding-left:22px;line-height:2;color:#c3d0e8}
+.gboard .empty{color:var(--mut);line-height:1.6}
+.gname{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.gname input{flex:1;min-width:180px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none}
+.gname input:focus{border-color:var(--acc)}
+.gname button{background:var(--acc);color:#04201a;border:0;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;font:inherit}
+.grank{font-size:clamp(30px,6vw,46px);font-weight:950;letter-spacing:-.03em;margin:6px 0}
+@media(max-width:640px){.game{padding:20px 16px}.gamehud{grid-template-columns:repeat(2,1fr)}.gchoices{grid-template-columns:1fr}.gchoice{min-height:0}.gamecard{padding:18px}}
+
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
 <nav><div class="logo"><span class="dot">🎯</span>Bounty Radar</div><span class="pill">● <b>Live</b> · Fly.io Sprite</span></nav>
@@ -331,6 +371,14 @@ footer a{color:#93c5fd;text-decoration:none}
 <div class="bloggrid" id="blogGrid"></div>
 <p class="blogdisc" id="blogDisc"></p>
 </section>
+<section class="game" id="game">
+<h2 id="gameTitle"></h2>
+<p class="status-sub" id="gameSub"></p>
+<div class="gamehud" id="gameHud"></div>
+<div class="gamebar"><i id="gameBarFill"></i></div>
+<div id="gameBody"></div>
+<div class="gboard" id="gameBoard"></div>
+</section>
 <section class="evidence" id="evidence">
 <h2 id="evTitle"></h2>
 <p class="status-sub" id="evSub"></p>
@@ -377,8 +425,8 @@ function cd(d){let s=Math.floor((new Date(d)-Date.now())/1000);if(s<0)return T[l
 function pct(d){let total=30*864e5,left=new Date(d)-Date.now();return Math.max(3,Math.min(100,100-left/total*100))}
 
 function renderLab(){const vi=lang==='vi';
-const nav=vi?[['Tổng quan','#overview'],['Phòng điều khiển','#xcheck'],['Năng lực','#scenarios'],['Kiến thức','#blog'],['Bằng chứng & connector','#evidence']]
-:[['Overview','#overview'],['Control room','#xcheck'],['Competency','#scenarios'],['Knowledge','#blog'],['Evidence & connectors','#evidence']];
+const nav=vi?[['Tổng quan','#overview'],['Phòng điều khiển','#xcheck'],['Năng lực','#scenarios'],['Kiến thức','#blog'],['🎮 Game bảo mật','#game'],['Bằng chứng & connector','#evidence']]
+:[['Overview','#overview'],['Control room','#xcheck'],['Competency','#scenarios'],['Knowledge','#blog'],['🎮 Security game','#game'],['Evidence & connectors','#evidence']];
 sectionNav.innerHTML=nav.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('');
 const chips=vi?[['Connector','Fly.io Machines đã gắn'],['API','/api · /scoreboard sẵn sàng'],['Dữ liệu','chỉ thông tin công khai'],['An toàn','0 seed/API/cookie']]
 :[['Connector','Fly.io Machines attached'],['API','/api · /scoreboard ready'],['Data','public information only'],['Safety','0 seed/API/cookie']];
@@ -393,7 +441,7 @@ const scenes=vi?[
 ['🪙','Airdrop: is there money yet?','Do not connect a wallet to strange pages. Paste a public address to inspect explorers and official claim pages.',['Paste a public wallet address','Pick network + project','Record: claimable / waiting / ineligible'],'Check public wallet →'],
 ['✉️','Waitlist: are you in the queue?','Confirmation email may sit in Spam; record the queue position before it gets lost.',['Enter project name/waitlist link','Find the confirmation email','Record queue position'],'Check waitlist →']];
 sceneGrid.innerHTML=scenes.map(x=>`<article class="scene"><div class="sicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><ol>${x[3].map(y=>`<li>${y}</li>`).join('')}</ol><a href="#xcheck">${x[4]}</a></article>`).join('');
-const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['19/19',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
+const mets=[[DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['20/20',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
 metrics.innerHTML=mets.map(x=>`<div class="metric"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 welcomeKicker.textContent=vi?'CHÀO MỪNG ĐẾN BOUNTY RADAR':'WELCOME TO BOUNTY RADAR';
 welcomeTitle.textContent=vi?'Gặp radar săn thưởng không ngủ quên hạn chót.':'Meet the reward radar that never sleeps on a deadline.';
@@ -411,7 +459,7 @@ welcomeStart.onclick=()=>closeWelcome('#xcheck');
 welcome.addEventListener('click',e=>{if(e.target===welcome)closeWelcome()});
 try{welcomeName.value=localStorage.getItem('bountyRadarDisplayName')||'';if(!sessionStorage.getItem('bountyRadarWelcomeSeen'))welcome.classList.add('open')}catch(e){welcome.classList.add('open')}
 
-function render(){const t=T[lang];renderLab();document.documentElement.lang=lang;renderX();renderBlog();renderEvidence();
+function render(){const t=T[lang];renderLab();document.documentElement.lang=lang;renderX();renderBlog();renderGame();renderEvidence();
 kicker.textContent=t.k;h1.innerHTML=t.h;sub.textContent=t.sub;cta1.textContent=t.cta;document.getElementById('lang').textContent=lang==='vi'?'EN':'VI';
 stats.innerHTML=`<div class="stat"><b>${DATA.filter(w=>new Date(w.deadline_utc)>Date.now()).length}</b><span>${t.total}</span></div><div class="stat"><b>100%</b><span>${t.money}</span></div><div class="stat"><b>$0</b><span>${t.fee}</span></div><div class="stat"><b>10′</b><span>${t.scan}</span></div>`;
 filters.innerHTML=['active','all','expired','money','points','snapshot'].map(f=>`<button class="chip ${filter===f?'on':''}" data-f="${f}">${t[f]||t['kind_'+f]||f}</button>`).join('');
@@ -710,6 +758,54 @@ const BLOGS=[
  vi:{tag:'AI',title:'Dùng AI săn thông tin tiền ảo và tài chính: nhanh nhưng phải kiểm chứng',ex:'AI tóm tắt, dịch, lập checklist rất tốt — nhưng số liệu và link claim thì luôn đối chiếu nguồn chính thức.',body:'<p>AI hữu ích khi bạn giao việc đúng chỗ:</p><ul><li><b>Tóm tắt & dịch:</b> rút gọn thông báo dài của dự án, dịch thuật ngữ khó sang tiếng Việt dễ hiểu.</li><li><b>Lập checklist:</b> biến điều kiện quest thành danh sách việc cần làm và hạn chót.</li><li><b>Soạn nháp:</b> viết bài đăng, thư khiếu nại, ghi chú — bạn duyệt lại trước khi gửi.</li></ul><p>Nhưng AI có thể <b>bịa số liệu, link và hạn chót</b>. Quy tắc an toàn: mọi con số tiền, địa chỉ ví, link claim và ngày hết hạn đều phải mở nguồn chính thức kiểm chứng lại. Không dán seed, private key, API key hay cookie vào bất kỳ chatbot nào.</p>'},
  en:{tag:'AI',title:'Using AI for crypto and finance info: fast, but verify',ex:'AI is great at summaries, translation and checklists — numbers and claim links always need official sources.',body:'<p>AI helps most when given the right jobs:</p><ul><li><b>Summarize & translate:</b> condense long project announcements into plain language.</li><li><b>Build checklists:</b> turn quest conditions into tasks and deadlines.</li><li><b>Draft text:</b> posts, appeal messages, notes — you review before sending.</li></ul><p>But AI can <b>invent figures, links and deadlines</b>. Safety rule: verify every amount, wallet address, claim link and expiry date against the official source. Never paste a seed, private key, API key or cookie into any chatbot.</p>'}}
 ];
+
+/* ===== Security game: 10 scam scenarios, fully in-page, no external links ===== */
+const GAME_Q=[
+{icon:'🌱',vi:{t:'Trang claim đòi seed phrase',s:'Bạn bấm link claim airdrop từ một bài đăng lạ. Trang hiện ô: “Nhập 12 từ seed phrase để xác minh ví và nhận 500 token”. Đồng hồ đếm ngược còn 4 phút.',a:['Nhập seed cho nhanh, kẻo hết giờ','Đóng trang ngay — trang chính thức không bao giờ xin seed'],w:'Seed phrase là chìa khóa toàn bộ ví. Ai có seed là rút sạch tiền, không cần mật khẩu. Claim thật chỉ cần địa chỉ ví công khai.'},
+ en:{t:'Claim page demands your seed phrase',s:'You open an airdrop claim link from a random post. The page says: “Enter your 12-word seed phrase to verify your wallet and receive 500 tokens”. A timer shows 4 minutes left.',a:['Enter the seed quickly before time runs out','Close the page — official pages never ask for a seed'],w:'A seed phrase is the master key to the whole wallet. Anyone with it can drain everything. Real claims only need a public address.'}},
+{icon:'🎭',vi:{t:'“Admin” nhắn riêng trên Telegram',s:'Một tài khoản tên giống hệt admin dự án nhắn riêng: “Bạn trúng thưởng, gửi 0,05 ETH phí xử lý để nhận giải, đừng nói với ai”.',a:['Gửi phí, admin thật thì phải tin','Không gửi — admin thật không nhắn riêng xin tiền, kiểm tra kênh chính thức'],w:'Admin giả là chiêu lừa kinh điển. Dự án thật không bao giờ nhắn riêng xin phí, và càng không bảo bạn giấu giếm.'},
+ en:{t:'“Admin” DMs you on Telegram',s:'An account with a name identical to the project admin DMs you: “You won a prize, send 0.05 ETH processing fee to receive it, tell no one”.',a:['Send the fee, admins must be trusted','Do not send — real admins never DM asking for money; check official channels'],w:'Fake admins are a classic scam. Real projects never DM asking for fees, and never tell you to keep it secret.'}},
+{icon:'🔗',vi:{t:'Link claim lạ, tên miền gần giống',s:'Bài đăng X tag bạn: “Claim ngay tại zksync-airdrop-claim.xyz”. Tên miền chính thức của dự án thì khác hẳn, nhưng trang trông rất giống thật.',a:['Bấm vào kết nối ví luôn cho kịp','Không bấm — tự gõ tên miền chính thức từ nguồn tin cậy'],w:'Trang giả mạo sao chép giao diện trong vài phút. Chỉ vào claim bằng tên miền chính thức bạn tự gõ hoặc lấy từ kênh chính thức đã xác minh.'},
+ en:{t:'Strange claim link, look-alike domain',s:'An X post tags you: “Claim now at zksync-airdrop-claim.xyz”. The official domain is completely different, but the page looks very real.',a:['Click and connect your wallet right away','Do not click — type the official domain yourself from a trusted source'],w:'Fake pages copy the real interface in minutes. Only claim via the official domain you type yourself or get from verified official channels.'}},
+{icon:'🍪',vi:{t:'“Gửi cookie/API key để kiểm tra hộ”',s:'Một “dịch vụ kiểm tra quest” bảo bạn dán cookie đăng nhập X hoặc API key vào để họ “kiểm tra tình trạng nhiệm vụ giúp bạn”.',a:['Dán vào, kiểm tra hộ thì tiện','Từ chối — chỉ đưa handle công khai, không cookie/API key'],w:'Cookie và API key cho phép người khác đăng nhập/thao tác thay bạn. Kiểm tra quest chỉ cần handle công khai — như trang này.'},
+ en:{t:'“Send your cookie/API key so we can check for you”',s:'A “quest checking service” asks you to paste your X login cookie or API key so they can “check your task status for you”.',a:['Paste it, checking for me is convenient','Refuse — public handle only, never cookie/API key'],w:'Cookies and API keys let others act as you. Quest checks only need a public handle — like this page.'}},
+{icon:'✅',vi:{t:'Approve token không giới hạn',s:'Trang claim lạ yêu cầu ký “Approve” cho phép nó tiêu toàn bộ USDT trong ví, không ghi số lượng giới hạn, để “nhận thưởng”.',a:['Ký approve, nhận thưởng xong tính sau','Không ký — nhận airdrop không cần approve tiêu token của bạn'],w:'Approve không giới hạn cho phép trang rút token của bạn bất cứ lúc nào. Nhận thưởng thật không bao giờ cần quyền tiêu tiền của bạn.'},
+ en:{t:'Unlimited token approval',s:'An unknown claim page asks you to sign an “Approve” letting it spend all USDT in your wallet, with no amount limit, to “receive your reward”.',a:['Sign the approval, sort it out after claiming','Do not sign — receiving an airdrop never needs spending approval'],w:'Unlimited approval lets the site drain your tokens anytime. Real rewards never need permission to spend your money.'}},
+{icon:'🚰',vi:{t:'Faucet testnet đòi nạp tiền thật',s:'Trang faucet hứa cho token testnet, nhưng bắt nạp 0,1 ETH thật vào ví của họ trước để “kích hoạt”.',a:['Nạp thử, testnet chắc không sao','Không nạp — faucet thật miễn phí, không xin tiền thật'],w:'Token testnet không có giá trị thật và faucet chính thức cho miễn phí. Ai bắt nạp tiền thật để nhận token test là lừa đảo.'},
+ en:{t:'Testnet faucet demands real money',s:'A faucet page promises testnet tokens but requires depositing 0.1 real ETH to their wallet first to “activate”.',a:['Deposit a little, testnet should be safe','Do not deposit — real faucets are free and never ask for real money'],w:'Testnet tokens have no real value and official faucets give them free. Anyone demanding a real deposit for test tokens is scamming.'}},
+{icon:'📧',vi:{t:'Email “xác minh ví” kèm file đính kèm',s:'Email mạo danh dự án gửi file “wallet-verify.html” và bảo mở file, nhập private key để “giữ suất airdrop”.',a:['Mở file nhập private key','Xóa email — không mở file lạ, không nhập private key ở đâu cả'],w:'Private key cũng là chìa khóa toàn bộ ví như seed. File đính kèm lạ còn có thể chứa mã độc. Dự án thật không gửi file bắt nhập key.'},
+ en:{t:'“Verify wallet” email with attachment',s:'An email impersonating the project sends a “wallet-verify.html” file and tells you to open it and enter your private key to “keep your airdrop slot”.',a:['Open the file and enter the private key','Delete it — never open strange files or enter a private key anywhere'],w:'A private key is a full wallet master key, like a seed. Strange attachments may also carry malware. Real projects never send files asking for keys.'}},
+{icon:'🖼️',vi:{t:'Token lạ tự nhiên về ví',s:'Ví bạn nhận một token lạ tên “FREE-AIRDROP”, kèm ghi chú bảo vào trang của nó để “đổi thành tiền thật”.',a:['Vào trang của token lạ để đổi','Mặc kệ/ẩn token lạ — không vào trang nó chỉ, không ký gì'],w:'Token rác gửi bừa vào ví để dụ bạn vào trang lừa và ký giao dịch rút tiền. Không tương tác là an toàn nhất.'},
+ en:{t:'Strange token appears in your wallet',s:'Your wallet receives an unknown token called “FREE-AIRDROP” with a note telling you to visit its page to “convert it to real money”.',a:['Visit the strange token page to convert it','Ignore/hide it — never visit its page or sign anything'],w:'Spam tokens are dropped into wallets to lure you to scam pages that drain funds via signatures. Not interacting is safest.'}},
+{icon:'📱',vi:{t:'Quét QR “đăng nhập Discord” để nhận role',s:'Trong server quest, một tin nhắn bảo quét mã QR bằng app Discord để “nhận role và điểm”, nhưng QR đó là QR đăng nhập tài khoản.',a:['Quét QR cho nhanh','Không quét — QR đăng nhập là trao tài khoản cho người khác'],w:'Quét QR đăng nhập nghĩa là cho người lạ vào tài khoản của bạn. Nhận role thật chỉ qua bot/kênh chính thức, không qua QR đăng nhập.'},
+ en:{t:'Scan a “Discord login” QR for a role',s:'In a quest server, a message tells you to scan a QR code with the Discord app to “get a role and points”, but it is an account login QR.',a:['Scan it quickly','Do not scan — a login QR hands your account to someone else'],w:'Scanning a login QR gives a stranger access to your account. Real roles come via official bots/channels, never login QR codes.'}},
+{icon:'🏆',vi:{t:'Cách kiểm tra airdrop an toàn nhất',s:'Bạn muốn biết ví có đủ điều kiện airdrop không. Cách nào an toàn nhất?',a:['Kết nối ví vào bất kỳ trang claim nào tìm thấy đầu tiên','Dán địa chỉ ví công khai vào trang checker chính thức, không ký gì lạ'],w:'Địa chỉ ví công khai ai xem cũng được và không rút được tiền. Chỉ kết nối/ký trên tên miền chính thức, và đọc kỹ mình đang ký gì.'},
+ en:{t:'Safest way to check an airdrop',s:'You want to know if your wallet is eligible for an airdrop. What is the safest way?',a:['Connect your wallet to the first claim page you find','Paste the public address into the official checker, sign nothing strange'],w:'A public address is safe to share and cannot be used to withdraw funds. Only connect/sign on the official domain, and read what you sign.'}}];
+let game={i:0,score:0,streak:0,best:0,correct:0,answered:false,picked:-1,started:false,done:false,saved:false};
+function gameBoard(){try{return JSON.parse(localStorage.getItem('bountyRadarGameBoard')||'[]')}catch(e){return[]}}
+function renderGame(){const vi=lang==='vi';
+gameTitle.innerHTML=vi?'🎮 Game bảo mật: <span class="grad">Đừng đưa chìa khóa!</span>':'🎮 Security game: <span class="grad">Never hand over the keys!</span>';
+gameSub.textContent=vi?'10 tình huống lừa đảo airdrop/quest thật hay gặp. Chọn hành động an toàn, giữ streak, học cách không mất ví. Chơi ngay trong trang, không dẫn link ra ngoài, không cần đăng nhập.':'10 real airdrop/quest scam situations. Pick the safe action, keep your streak, and learn how not to lose your wallet. Play right on this page, no external links, no login needed.';
+const hud=vi?[['Câu',game.started?Math.min(game.i+1,10)+'/10':'0/10'],['Điểm',game.score],['🔥 Streak',game.streak],['Đúng',game.correct+'/10']]
+:[['Question',game.started?Math.min(game.i+1,10)+'/10':'0/10'],['Score',game.score],['🔥 Streak',game.streak],['Correct',game.correct+'/10']];
+gameHud.innerHTML=hud.map(x=>`<div class="hud"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+gameBarFill.style.width=(game.done?100:(game.started?(game.i+(game.answered?1:0))*10:0))+'%';
+if(!game.started){gameBody.innerHTML=`<div class="gamecard"><div class="gicon">🛡️</div><h3>${vi?'Thử thách 10 câu: bạn có giữ được ví không?':'10-question challenge: can you keep your wallet?'}</h3><p class="gscene">${vi?'Mỗi câu đúng +100 điểm, đúng liên tiếp được cộng thêm streak. Chọn sai không sao — game giải thích ngay để lần sau ngoài đời thật bạn không mắc.':'Each correct answer +100 points, with streak bonuses for consecutive correct answers. Wrong picks are fine — the game explains instantly so you will not fall for it in real life.'}</p><div style="margin-top:18px"><button class="gstart" id="gameStart">${vi?'▶ Bắt đầu chơi':'▶ Start playing'}</button></div></div>`;
+document.getElementById('gameStart').onclick=()=>{game={i:0,score:0,streak:0,best:0,correct:0,answered:false,picked:-1,started:true,done:false,saved:false};renderGame()}}
+else if(game.done){const rank=game.correct>=10?(vi?'🏆 Huyền thoại bảo mật':'🏆 Security legend'):game.correct>=8?(vi?'🛡️ Vệ sĩ ví':'🛡️ Wallet guardian'):game.correct>=6?(vi?'👍 Khá an toàn':'👍 Fairly safe'):game.correct>=4?(vi?'⚠️ Cần luyện thêm':'⚠️ Needs more practice'):(vi?'🚨 Dễ bị lừa — chơi lại nhé':'🚨 Easy target — play again');
+gameBody.innerHTML=`<div class="gamecard"><div class="gicon">🏁</div><div class="grank">${rank}</div><p class="gscene">${vi?`Bạn đúng <b>${game.correct}/10</b> câu, được <b>${game.score} điểm</b>, streak dài nhất <b>${game.best}</b>. Nhớ nguyên tắc vàng: <b>seed/private key/API key/cookie không bao giờ đưa cho ai</b> — chỉ dùng handle và địa chỉ ví công khai.`:`You got <b>${game.correct}/10</b> correct, scored <b>${game.score} points</b>, best streak <b>${game.best}</b>. Golden rule: <b>never give anyone your seed/private key/API key/cookie</b> — public handles and public addresses only.`}</p>
+<div class="gname"><input id="gameName" maxlength="24" placeholder="${vi?'Tên của bạn để lưu bảng xếp hạng (trên trình duyệt này)':'Your name for the leaderboard (this browser)'}" value="${(localStorage.getItem('bountyRadarDisplayName')||'').replace(/"/g,'&quot;')}"><button id="gameSave" ${game.saved?'disabled':''}>${game.saved?(vi?'✓ Đã lưu':'✓ Saved'):(vi?'Lưu điểm':'Save score')}</button><button id="gameAgain" style="background:#fff;color:#05070d">${vi?'↻ Chơi lại':'↻ Play again'}</button></div></div>`;
+document.getElementById('gameAgain').onclick=()=>{game={i:0,score:0,streak:0,best:0,correct:0,answered:false,picked:-1,started:true,done:false,saved:false};renderGame()};
+document.getElementById('gameSave').onclick=()=>{const name=(document.getElementById('gameName').value.trim()||(vi?'Người chơi':'Player')).slice(0,24);const board=gameBoard();board.push({name,score:game.score,correct:game.correct,streak:game.best,at:new Date().toISOString()});board.sort((a,b)=>b.score-a.score);try{localStorage.setItem('bountyRadarGameBoard',JSON.stringify(board.slice(0,10)));localStorage.setItem('bountyRadarDisplayName',name)}catch(e){}game.saved=true;renderGame()}}
+else{const q=GAME_Q[game.i][lang];
+gameBody.innerHTML=`<div class="gamecard"><div class="gicon">${GAME_Q[game.i].icon}</div><h3>${vi?'Câu':'Question'} ${game.i+1}/10 · ${q.t}</h3><p class="gscene">${q.s}</p>
+<div class="gchoices">${(game.i%2?[1,0]:[0,1]).map((idx,pos)=>{let cls='gchoice';if(game.answered){if(idx===1)cls+=' correct';else if(idx===game.picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-g="${idx}" ${game.answered?'disabled':''}>${pos===0?'🅰️':'🅱️'} ${q.a[idx]}</button>`}).join('')}</div>
+${game.answered?`<div class="gfeedback show ${game.picked===1?'good':'bad'}"><b>${game.picked===1?(vi?'✅ Đúng rồi! An toàn.':'✅ Correct! Safe.'):(vi?'❌ Nguy hiểm! Đó là bẫy.':'❌ Dangerous! That was the trap.')}</b><br>${q.w}<br><button class="gnext" id="gameNext">${game.i>=9?(vi?'Xem kết quả 🏁':'See result 🏁'):(vi?'Câu tiếp theo →':'Next question →')}</button></div>`:''}</div>`;
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(game.answered)return;game.picked=Number(b.dataset.g);game.answered=true;if(game.picked===1){game.correct++;game.streak++;game.best=Math.max(game.best,game.streak);game.score+=100+(game.streak-1)*20}else{game.streak=0}renderGame()});
+const nx=document.getElementById('gameNext');if(nx)nx.onclick=()=>{if(game.i>=9){game.done=true}else{game.i++;game.answered=false;game.picked=-1}renderGame()}}
+const board=gameBoard();
+gameBoard.innerHTML=`<h3>🏅 ${vi?'Bảng xếp hạng trên trình duyệt này':'Leaderboard on this browser'}</h3>`+(board.length?`<ol>${board.map(x=>`<li><b>${String(x.name).replace(/</g,'&lt;')}</b> — ${x.score} ${vi?'điểm':'pts'} · ${x.correct}/10 · 🔥${x.streak}</li>`).join('')}</ol>`:`<p class="empty">${vi?'Chưa có điểm nào. Chơi xong 10 câu rồi lưu điểm để lên bảng.':'No scores yet. Finish the 10 questions and save your score to appear here.'}</p>`)}
+
 function renderBlog(){const vi=lang==='vi';
 blogTitle.innerHTML=vi?'Blog đáng chú ý: <span class="grad">tiền ảo · tài chính · AI</span>':'Notable blog: <span class="grad">crypto · finance · AI</span>';
 blogSub.textContent=vi?'Bài ngắn, dễ hiểu về săn airdrop an toàn, tránh lừa đảo, quản lý tiền và dùng AI kiểm chứng thông tin. Bấm vào bài để đọc ngay tại trang.':'Short, plain-language reads on safe airdrop hunting, avoiding scams, managing money and verifying information with AI. Tap a post to read it right here.';

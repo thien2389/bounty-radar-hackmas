@@ -157,6 +157,18 @@ class EndpointTests(unittest.TestCase):
         self.assertIn("filter='active'", body)
         self.assertIn("Còn hạn", body)
 
+    def test_security_game_in_page_no_external_links(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn('id="game"', body)
+        self.assertIn("GAME_Q", body)
+        self.assertIn("renderGame", body)
+        self.assertIn("bountyRadarGameBoard", body)
+        game_js = body[body.index("GAME_Q"):body.index("function renderBlog")]
+        self.assertNotIn("http://", game_js)
+        self.assertNotIn("https://", game_js)
+        self.assertEqual(game_js.count("icon:'"), 10)
+
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.get("/nope")

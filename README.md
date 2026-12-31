@@ -48,6 +48,12 @@ browser (localStorage), never sent to a server.
   (demo classification; the official page is the final source).
 - Waitlist result classification: on the waitlist (with queue position),
   not on it, or waiting for confirmation.
+- Security game “Never hand over the keys!”: 10 in-page scam scenarios
+  (seed-phrase claim pages, fake admins, look-alike domains, cookie/API-key
+  requests, unlimited approvals, paid faucets, key-stealing emails, spam
+  tokens, login QR codes, safe airdrop checking) with score, streak,
+  explanations and a local leaderboard. Fully in-page, no external links,
+  no login needed.
 - Featured intro blog post (what Bounty Radar does, safety rules, CTA) + notable blog (crypto / finance / AI): bilingual expandable cards, safety-first, no profit promises.
 - Other task checkers: Discord, Telegram, Galxe/Zealy/TaskOn quest, testnet/faucet, daily check-in, email waitlist — public handle/link in, checklist + public links out.
 - X task checker: public handle + project + requirement + optional tag,
@@ -58,7 +64,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (18 tests): endpoints
+- `test_bounty_radar.py` — automated tests (20 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -79,7 +85,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 18 tests ... OK
+# Ran 20 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).
