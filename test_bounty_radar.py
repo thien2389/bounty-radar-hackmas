@@ -241,6 +241,25 @@ class EndpointTests(unittest.TestCase):
         self.assertNotIn('class="toc"', body)
         self.assertNotIn('id="toc"', body)
 
+    def test_pro_layer_cmdk_favorites_share_alert_theme(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        # Cmd+K command palette + header buttons
+        for marker in ['id="palette"', 'id="paletteInput"', 'id="paletteBtn"',
+                       'id="themeBtn"', 'id="deadlineAlert"', 'id="toast"',
+                       "openPalette", "drawPalette", "palData",
+                       "metaKey", "ctrlKey", "ArrowDown", "ArrowUp"]:
+            self.assertIn(marker, body)
+        self.assertLess(body.index('id="paletteBtn"'), body.index('id="signInBtn"'))
+        # Favorites (localStorage) + share link + deadline alert + theme
+        for marker in ["bountyRadarFavs", "toggleFav", "shareProject",
+                       "navigator.share", "deadline-alert", "renderPro",
+                       "bountyRadarTheme", 'data-theme="light"',
+                       "applyTheme", "jumpToProject", "filter==='fav'"]:
+            self.assertIn(marker, body)
+        self.assertIn("★ Yêu thích", body)
+        self.assertIn("24/24", body)
+
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.get("/nope")

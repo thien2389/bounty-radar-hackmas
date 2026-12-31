@@ -77,6 +77,14 @@ browser (localStorage), never sent to a server.
   no login needed.
 - Featured intro blog post (what Bounty Radar does, safety rules, CTA) + notable blog (crypto / finance / AI): bilingual expandable cards, safety-first, no profit promises.
 - Other task checkers: Discord, Telegram, Galxe/Zealy/TaskOn quest, testnet/faucet, daily check-in, email waitlist — public handle/link in, checklist + public links out.
+- Pro layer (Linear/Vercel/Raycast style): **Cmd+K / Ctrl+K command
+  palette** (also `/` or the ⌕ header button) searching projects, sections
+  and quick actions with ↑↓/↵/Esc; **★ favorites** on every project card
+  (localStorage, ★ Yêu thích filter); **⤴ share** per project (Web Share
+  API or copy a `#p-…` deep link that scrolls to and flashes the card);
+  **⏰ deadline alert** banner for projects expiring within 48 hours
+  (dismissible per session); **☀️/🌙 light–dark theme** toggle remembered
+  in localStorage. All bilingual VI/EN, mobile-friendly.
 - X task checker: public handle + project + requirement + optional tag,
   generating a tickable checklist with public `x.com/search` verification
   links and progress bar.
@@ -85,7 +93,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (23 tests): endpoints
+- `test_bounty_radar.py` — automated tests (24 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -106,7 +114,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 23 tests ... OK
+# Ran 24 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).
