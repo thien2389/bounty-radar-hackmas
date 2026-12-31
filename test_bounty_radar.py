@@ -187,6 +187,25 @@ class EndpointTests(unittest.TestCase):
         self.assertIn("$1", body)
         self.assertIn("revConfirm", body)
 
+    def test_toc_header_auth_main_order_game_last(self):
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        for marker in ['id="toc"', 'id="tocGrid"', 'id="signInBtn"',
+                       'id="registerBtn"', 'id="authModal"', "Sign in", "Đăng ký"]:
+            self.assertIn(marker, body)
+        for href in ["#list", "#airdrop", "#xchecker", "#tasks",
+                     "#blog", "#revoke", "#evidence", "#game"]:
+            self.assertIn("'" + href + "'", body)
+        order = ['id="toc"', 'id="list"', 'id="airdrop"', 'id="xchecker"',
+                 'id="tasks"', 'id="blog"', 'id="revoke"',
+                 'id="evidence"', 'id="game"', "<footer>"]
+        positions = [body.index(x) for x in order]
+        self.assertEqual(positions, sorted(positions))
+        # Header auth is compact at the top; the form itself is a modal,
+        # not a big block inside the checker section.
+        self.assertLess(body.index('id="signInBtn"'), body.index('id="toc"'))
+        self.assertGreater(body.index('id="authModal"'), body.index('id="game"'))
+
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.get("/nope")

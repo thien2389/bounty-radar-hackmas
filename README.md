@@ -24,12 +24,16 @@ browser (localStorage), never sent to a server.
   never inside the Sprite.
 
 ## What it does
-- Guided presentation layer: welcome dialog (optional display name stored
-  only in the browser), sticky section navigation (Overview / Control room /
-  Competency / Knowledge / Evidence & connectors), live status chips for the
-  Fly.io Machines connector, API and public-data-only rule, and three sample
-  demo scenarios (X quest points missing, airdrop claim check, waitlist
-  queue check) with metrics for contests, blog posts, sample checks and tests.
+- Guided presentation layer: compact sticky header with **Sign in / Đăng ký**
+  (demo auth opens as a modal; logged-in name + logout stay in the header),
+  a **topic table of contents** — one clickable card per topic (unexpired
+  projects, airdrop checker, X checker, other tasks, blog, wallet-approval
+  revoke, evidence, security game) that scrolls straight to that section.
+  The main page highlights only **projects → checkers → blog**; stats/demo
+  scenarios, revoke and evidence follow as secondary sections, and the
+  **security game sits at the very end**. Welcome dialog (optional display
+  name stored only in the browser) and live status chips for the Fly.io
+  Machines connector, API and public-data-only rule are kept.
 - Bilingual VI/EN dashboard: sample public contest/airdrop cards — old or new, featured only while unexpired; expired items are labelled and hidden from the default view (incl.
   REAL New Year, Zealy Intraverse, SwapMas, StealthEX Zealy, ONRAKE,
   Zerliq), live countdowns (Asia/Saigon), search, source links, and clear
@@ -77,7 +81,7 @@ browser (localStorage), never sent to a server.
   checklist builders and the safety scoreboard computation.
 - `server.py` — zero-dependency HTTP dashboard on port 8080
   (`/`, `/api`, `/brief`, `/scoreboard`).
-- `test_bounty_radar.py` — automated tests (21 tests): endpoints
+- `test_bounty_radar.py` — automated tests (22 tests): endpoints
   (`/`, `/api`, `/brief`, `/scoreboard`, 404), X-handle and EVM/Solana
   wallet validation, secret guard, and X/wallet checklist generation.
 
@@ -98,7 +102,7 @@ python3 server.py       # dashboard on http://localhost:8080
 ## Run tests
 ```bash
 python3 -m unittest -v test_bounty_radar.py
-# Ran 21 tests ... OK
+# Ran 22 tests ... OK
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).
