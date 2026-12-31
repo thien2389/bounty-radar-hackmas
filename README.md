@@ -11,7 +11,7 @@ X search links. After login they can also paste a **public wallet address**
 (EVM/Solana), pick a network (Ethereum/Base/BSC/Arbitrum/Polygon/Solana)
 and a sample airdrop project to get a reward-check checklist with public
 explorer links (Etherscan/BaseScan/BscScan/Arbiscan/Polygonscan/Solscan)
-and official checker/claim pages. **Never enter a seed phrase or private
+and official checker/claim pages. It also checks other task types after login — **Discord** (join server/role), **Telegram** (join group/channel), **Galxe/Zealy/TaskOn quests**, **testnet/faucet**, **daily check-in** and **email waitlist** — from a public handle/link with tickable checklists and public verification links. **Never enter a seed phrase or private
 key** — public address only, never sign strange transactions.
 
 **Privacy:** public information only. The app never asks for a password,
@@ -28,6 +28,7 @@ browser (localStorage), never sent to a server.
   (Asia/Saigon), search, source links.
 - Airdrop/reward wallet checker: public address + network + sample project,
   explorer + official checker links, seed/private-key warning.
+- Other task checkers: Discord, Telegram, Galxe/Zealy/TaskOn quest, testnet/faucet, daily check-in, email waitlist — public handle/link in, checklist + public links out.
 - X task checker: public handle + project + requirement + optional tag,
   generating a tickable checklist with public `x.com/search` verification
   links and progress bar.

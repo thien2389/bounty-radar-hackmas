@@ -4,7 +4,7 @@
 Anyone can enter a public X handle and a project to get a verification
 checklist built from public X search links, or paste a public wallet
 address (EVM/Solana) to check airdrop/reward eligibility via public
-explorers and official checker pages. The app never asks for a password,
+explorers and official checker pages. Logged-in visitors can also check other task types — Discord (join server/role), Telegram (join group/channel), Galxe/Zealy/TaskOn quests, testnet/faucet, daily check-in and email waitlist — with a public handle/link and public verification links. The app never asks for a password,
 API key, cookie, token, seed phrase or private key, and stores nothing
 server-side.
 Sample contests below are public listings shown as examples.
@@ -30,7 +30,7 @@ def hours_left(deadline_utc, now):
 def brief(now=None):
     now = now or datetime.now(timezone.utc)
     lines = [f"Bounty Radar brief — {now:%Y-%m-%d %H:%M} UTC",
-             "Sample public contests, free entry only. Check any public X handle or public wallet address on the dashboard — no password/API key/cookie/seed/private key needed."]
+             "Sample public contests, free entry only. Check any public X handle, public wallet address, or Discord/Telegram/quest/testnet/check-in/waitlist task on the dashboard — no password/API key/cookie/seed/private key needed."]
     for w in sorted(WATCHLIST, key=lambda x: x["deadline_utc"]):
         h = hours_left(w["deadline_utc"], now)
         status = f"{h:.1f}h left" if h >= 0 else "CLOSED"
