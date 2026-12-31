@@ -130,6 +130,16 @@ def safety_scoreboard():
         "rule": "Public handles and public wallet addresses only; never seed/API key/cookie/password.",
     }
 
+def is_expired(item, now=None):
+    """True once the deadline has passed; old or new listings are fine while unexpired."""
+    now = now or datetime.now(timezone.utc)
+    return hours_left(item["deadline_utc"], now) < 0
+
+def active_watchlist(now=None):
+    """Only unexpired listings, soonest deadline first."""
+    now = now or datetime.now(timezone.utc)
+    return sorted((w for w in WATCHLIST if not is_expired(w, now)), key=lambda x: x["deadline_utc"])
+
 def hours_left(deadline_utc, now):
     dt = datetime.strptime(deadline_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     return (dt - now).total_seconds() / 3600
@@ -138,7 +148,7 @@ def brief(now=None):
     now = now or datetime.now(timezone.utc)
     lines = [f"Bounty Radar brief — {now:%Y-%m-%d %H:%M} UTC",
              "Sample public contests, free entry only. Check any public X handle, public wallet address, or Discord/Telegram/quest/testnet/check-in/waitlist task on the dashboard — no password/API key/cookie/seed/private key needed."]
-    for w in sorted(WATCHLIST, key=lambda x: x["deadline_utc"]):
+    for w in sorted(WATCHLIST, key=lambda x: (is_expired(x, now), x["deadline_utc"])):
         h = hours_left(w["deadline_utc"], now)
         status = f"{h:.1f}h left" if h >= 0 else "CLOSED"
         lines.append(f"- {w['name']}: {w['prize']} | {status} | {w['cost']}")

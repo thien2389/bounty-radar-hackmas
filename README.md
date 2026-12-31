@@ -30,7 +30,7 @@ browser (localStorage), never sent to a server.
   Fly.io Machines connector, API and public-data-only rule, and three sample
   demo scenarios (X quest points missing, airdrop claim check, waitlist
   queue check) with metrics for contests, blog posts, sample checks and tests.
-- Bilingual VI/EN dashboard: sample public contest/airdrop cards (incl.
+- Bilingual VI/EN dashboard: sample public contest/airdrop cards — old or new, featured only while unexpired; expired items are labelled and hidden from the default view (incl.
   REAL New Year, Zealy Intraverse, SwapMas, StealthEX Zealy, ONRAKE,
   Zerliq), live countdowns (Asia/Saigon), search, source links, and clear
   reward labels with filters — 💰 cash/real prize, ⭐ points/no cash yet,

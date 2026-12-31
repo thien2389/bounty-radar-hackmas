@@ -7,8 +7,12 @@ import urllib.error
 import urllib.request
 from http.server import HTTPServer
 
+from datetime import datetime, timezone
+
 from agent import (
     WATCHLIST,
+    active_watchlist,
+    is_expired,
     brief,
     build_wallet_checklist,
     build_x_checklist,
@@ -142,6 +146,16 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(ctype, "text/plain")
         self.assertIn("Bounty Radar brief", body)
+
+    def test_only_unexpired_featured(self):
+        now = datetime(2027, 1, 1, 2, 43, tzinfo=timezone.utc)
+        active = active_watchlist(now)
+        self.assertTrue(active)
+        self.assertTrue(all(not is_expired(w, now) for w in active))
+        self.assertTrue(is_expired({"deadline_utc": "2026-12-31T00:00:00Z"}, now))
+        status, _, body = self.get("/")
+        self.assertIn("filter='active'", body)
+        self.assertIn("Còn hạn", body)
 
     def test_unknown_path_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
