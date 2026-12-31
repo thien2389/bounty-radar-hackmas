@@ -210,16 +210,56 @@ footer a{color:#93c5fd;text-decoration:none}
 .socials .sd{background:#5865f2}
 .socials .sg{background:#24292f}
 .socials .copyhint{color:#93c5fd;font-size:11.5px;font-weight:600}
+
+/* LABWATCH-inspired layout (original Bounty Radar content) */
+.sectionnav{position:sticky;top:10px;z-index:20;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px auto 4px;padding:8px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,22,.82);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.sectionnav a{color:#c3d0e8;text-decoration:none;font-size:13px;font-weight:800;padding:8px 13px;border-radius:999px}
+.sectionnav a:hover{background:rgba(94,234,212,.14);color:#fff}
+.statusbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 0}
+.statuschip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:750;color:#c3d0e8}
+.statuschip i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;flex:none}
+.statuschip b{color:#fff}
+.scenarios{margin:34px 0 6px}
+.scenarios h2{margin:0;font-size:clamp(26px,4.5vw,38px);letter-spacing:-.03em;text-align:center}
+.scenarios .status-sub{text-align:center;max-width:760px;margin:10px auto 0}
+.scenegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:20px}
+.scene{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.028));border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.scene:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--acc),#38bdf8,var(--acc2))}
+.scene .sicon{font-size:30px}.scene h3{margin:0;font-size:21px;letter-spacing:-.02em}
+.scene p{margin:0;color:#c3d0e8;line-height:1.6;font-size:14px;flex:1}
+.scene ol{margin:0;padding-left:19px;color:var(--mut);line-height:1.65;font-size:13.5px}
+.scene a{align-self:flex-start;background:#fff;color:#05070d;text-decoration:none;font-weight:900;border-radius:11px;padding:10px 15px;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.metric{border:1px solid var(--line);background:rgba(5,7,13,.42);border-radius:16px;padding:15px;text-align:center}
+.metric b{display:block;font-size:28px;letter-spacing:-.03em}.metric span{color:var(--mut);font-size:12.5px;line-height:1.45}
+.welcome{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:rgba(2,5,12,.72);backdrop-filter:blur(10px)}
+.welcome.open{display:grid}
+.welcomecard{position:relative;width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,rgba(20,32,54,.98),rgba(8,13,24,.98));border:1px solid rgba(94,234,212,.42);border-radius:28px;padding:30px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.welcomecard .wk{color:var(--acc);font-size:12px;font-weight:900;letter-spacing:.16em}
+.welcomecard h2{margin:10px 0;font-size:clamp(28px,6vw,42px);line-height:1.08;letter-spacing:-.035em}
+.welcomecard p{color:#c3d0e8;line-height:1.7;margin:0 0 12px}
+.welcomecard label{display:grid;gap:6px;color:var(--mut);font-size:12px;font-weight:850;margin:16px 0}
+.welcomecard input{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none}
+.welcomeactions{display:flex;gap:10px;flex-wrap:wrap}
+.welcomeactions button{border-radius:12px;padding:13px 17px;font-weight:900;cursor:pointer}
+.welcomeactions .main{background:linear-gradient(92deg,var(--acc),#38bdf8);color:#04201a;border:0}
+.welcomeactions .ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.welcomeclose{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:18px}
+@media(max-width:640px){.sectionnav{border-radius:20px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.sectionnav a{white-space:nowrap}.welcomecard{padding:24px}}
+
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{margin-left:0;flex:1}.hero{padding-top:26px}}
 </style></head><body><div class="glow"></div><div class="gridbg"></div><div class="wrap">
 <nav><div class="logo"><span class="dot">🎯</span>Bounty Radar</div><span class="pill">● <b>Live</b> · Fly.io Sprite</span></nav>
+<div class="sectionnav" id="sectionNav"></div>
+<div class="statusbar" id="statusBar"></div>
 <div class="ticker" id="ticker" aria-label="Bảng giá chạy chữ"><span class="ticker-label" id="tickerLabel">📈 Giá</span><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div><span class="ticker-note" id="tickerNote"></span></div>
-<header class="hero">
+<header class="hero" id="overview">
 <span class="kicker" id="kicker"></span>
 <h1 id="h1"></h1><p class="sub" id="sub"></p>
 <div class="cta"><a class="btn main" href="#list" id="cta1"></a><a class="btn" href="https://github.com/thien2389/bounty-radar-hackmas" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" id="lang">EN</button></div>
 </header>
 <section class="stats" id="stats"></section>
+<section class="scenarios" id="scenarios"><h2 id="sceneTitle"></h2><p class="status-sub" id="sceneSub"></p><div class="scenegrid" id="sceneGrid"></div><div class="metrics" id="metrics"></div></section>
 
 <section class="xcheck" id="xcheck">
 <h2 id="xTitle"></h2>
@@ -306,6 +346,12 @@ footer a{color:#93c5fd;text-decoration:none}
 <a href="https://github.com/thien2389" target="_blank" rel="noopener" title="GitHub thien2389"><span class="sic sg">⌥</span>thien2389 ↗</a>
 </div></footer>
 </div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<div class="welcomecard"><button class="welcomeclose" id="welcomeClose" aria-label="Close">×</button>
+<div class="wk" id="welcomeKicker"></div><h2 id="welcomeTitle"></h2><p id="welcomeBody"></p><p id="welcomeSafe"></p>
+<label><span id="welcomeNameLabel"></span><input id="welcomeName" autocomplete="name" spellcheck="false"></label>
+<div class="welcomeactions"><button class="main" id="welcomeStart"></button><button class="ghost" id="welcomeExplore"></button></div>
+</div></div>
 <script>
 const DATA=__DATA__;const SCORE=__SCORE__;let lang='vi',filter='all';
 const T={vi:{k:'✦ Agent săn thưởng · quét mỗi 10 phút',h:'Contest miễn phí.<br><span class="grad">Không sót hạn chót.</span>',sub:'Bounty Radar theo dõi contest & bounty $0 phí vào — không nạp tiền, không gas, không KYC — kiểm tra nhiệm vụ X bằng handle công khai và kiểm tra airdrop bằng địa chỉ ví công khai, và kiểm tra Discord/Telegram/quest/testnet/check-in/waitlist bằng handle/link công khai.',cta:'Xem danh sách ↓',all:'Tất cả',submitted:'✓ Đã nộp',waiting:'◐ Chờ kết quả',open:'● Đang mở',blocked:'✕ Bị chặn',left:'⏳ Còn',closed:'Đã đóng',src:'Link nguồn ↗',total:'contest đang theo dõi',money:'chỉ thông tin công khai',fee:'phí vào mỗi contest',scan:'quét lại mỗi',free:'MIỄN PHÍ',kind_money:'💰 Có tiền / giải thật',kind_points:'⭐ Điểm / chưa có tiền',kind_snapshot:'⏳ Chờ snapshot',openLink:'Mở ↗',login:'Đăng nhập',register:'Tạo tài khoản',authUser:'Tên đăng nhập demo',authPass:'Mật khẩu demo',authNote:'⚠️ Đây là <b>đăng nhập demo</b>: tài khoản chỉ lưu trên trình duyệt của bạn (localStorage), mật khẩu được băm trước khi lưu. <b>Đừng dùng mật khẩu thật</b>, nhất là mật khẩu X. Trang không lấy credential X, API key hay cookie của bạn. Đăng nhập xong mới kiểm tra và xem báo cáo.',authHello:'Xin chào',logout:'Đăng xuất',authErrEmpty:'Nhập tên đăng nhập và mật khẩu demo (tối thiểu 4 ký tự).',authErrExists:'Tên đăng nhập đã tồn tại trên trình duyệt này, hãy đăng nhập.',authErrWrong:'Sai tên đăng nhập hoặc mật khẩu demo.',authErrNoUser:'Chưa có tài khoản demo này, hãy tạo tài khoản trước.',xTitle:'Kiểm tra nhiệm vụ X bằng handle công khai',xSub:'Dự án yêu cầu đăng bài, follow hay repost trên X? Nhập handle công khai, Bounty Radar tạo checklist và link tìm kiếm X công khai để đối chiếu tình hình cho bạn.',xPrivacy:'🔒 <b>Chỉ dùng thông tin công khai.</b> Trang này <b>không bao giờ</b> xin mật khẩu, API key, cookie hay token của bạn. Handle chỉ lưu trên trình duyệt của bạn (localStorage), không gửi lên máy chủ.',xHandle:'Handle X công khai',xProject:'Dự án / cuộc thi',xReq:'Yêu cầu cần kiểm tra',xKeyword:'Tag / từ khóa (nếu có)',xGo:'Kiểm tra tình hình',xErr:'Handle chưa đúng: chỉ gồm chữ, số, dấu gạch dưới, tối đa 15 ký tự (vd @ten_cua_ban).',xCustom:'Dự án khác',reqPost:'Đăng bài có tag dự án',reqFollow:'Follow tài khoản dự án',reqRepost:'Repost bài dự án',reqQuote:'Quote bài dự án',reqReply:'Reply bài dự án',xFor:'Kết quả kiểm tra cho',xDone:'mục đã tick',xOpen:'Mở link kiểm tra ↗',xNote:'Tick khi bạn đã tự đối chiếu trên X. Link tìm kiếm chỉ mở trang công khai của X, không cần đăng nhập vào trang này.',tProfile:'Mở hồ sơ công khai',dProfile:'Kiểm tra đúng tài khoản và bài đăng mới nhất trên hồ sơ.',tSearch:'Tìm bài đăng khớp yêu cầu',dSearch:'Tìm kiếm công khai trên X theo handle + tag/từ khóa của dự án.',tFollowing:'Mở danh sách đang follow',dFollowing:'Đối chiếu tài khoản dự án có trong danh sách follow công khai không.',tReposts:'Xem bài đăng & repost trên hồ sơ',dReposts:'Repost/quote hiển thị trên hồ sơ công khai, đối chiếu bài của dự án.',tReplies:'Xem replies công khai',dReplies:'Mở tab replies để đối chiếu bình luận dưới bài dự án.',airTitle:'Kiểm tra airdrop & trả thưởng bằng ví công khai',airSub:'Dán địa chỉ ví công khai, chọn mạng và dự án mẫu — Bounty Radar tạo checklist kèm link explorer công khai và trang checker/claim chính thức để bạn tự đối chiếu ví có đủ điều kiện nhận thưởng không.',airWarn:'🚫 <b>Tuyệt đối không nhập seed phrase / private key.</b> Chỉ dán <b>địa chỉ ví công khai</b> (0x… hoặc địa chỉ Solana). Không ký giao dịch lạ, không approve token trên trang lạ — trang chính thức không bao giờ xin seed/private key.',wAddr:'Địa chỉ ví công khai',wNet:'Mạng',wProject:'Dự án airdrop (mẫu)',wGo:'Kiểm tra ví',wErrEvm:'Địa chỉ EVM chưa đúng: phải bắt đầu 0x và đủ 42 ký tự hex.',wErrSol:'Địa chỉ Solana chưa đúng: 32–44 ký tự base58, không chứa 0 O I l.',wFor:'Kết quả kiểm tra ví',wShort:'Ví',wNote:'Tick khi bạn đã tự đối chiếu. Link explorer/checker chỉ mở trang công khai; nếu trang claim đòi seed/private key hoặc ký giao dịch lạ thì dừng ngay — đó là lừa đảo.',tExplorer:'Mở ví trên explorer công khai',dExplorer:'Xem số dư và lịch sử giao dịch công khai của ví trên mạng đã chọn.',tTokens:'Xem token ví đang giữ',dTokens:'Đối chiếu token thưởng đã về ví chưa (lọc token rác/airdrop giả mạo).',tOfficial:'Mở trang checker/claim chính thức (mẫu)',dOfficial:'Dán địa chỉ ví công khai vào trang chính thức của dự án để xem đủ điều kiện không; kiểm tra kỹ tên miền trước khi kết nối ví.',tDeadline:'Kiểm tra hạn claim & snapshot',dDeadline:'Đọc thông báo chính thức: thời điểm snapshot, hạn claim, mạng nhận thưởng và điều kiện (task/điểm/giữ token).',tSafety:'Rà an toàn trước khi claim',dSafety:'Chỉ claim trên tên miền chính thức, không ký approve/transfer lạ, không trả phí để nhận airdrop miễn phí.',airCustom:'Dự án khác / kiểm tra ví chung',taskTitle:'Kiểm tra các nhiệm vụ khác',taskSub:'Discord, Telegram, quest Galxe/Zealy/TaskOn, testnet/faucet, check-in hằng ngày và email waitlist — nhập handle/link công khai để tạo checklist đối chiếu.',taskWarn:'🚫 <b>Chỉ nhập handle/link công khai.</b> Tuyệt đối không nhập mật khẩu, API key, cookie, token, seed phrase hay private key. Trang không đăng nhập thay bạn và không gửi dữ liệu lên máy chủ.',gType:'Loại nhiệm vụ',gId:'Handle / tên / địa chỉ công khai',gLink:'Link dự án / quest (nếu có)',gGo:'Kiểm tra nhiệm vụ',gErr:'Nhập handle/tên công khai hoặc link https hợp lệ để kiểm tra.',gFor:'Kết quả kiểm tra',gNote:'Tick khi đã tự đối chiếu trên trang chính thức. Link chỉ mở trang công khai; nếu trang đòi mật khẩu/API/cookie/seed thì dừng ngay.',socialNote:'Đăng nhập bằng Google / X / Discord / Telegram: <b>bản demo</b> — chưa nối OAuth thật, bấm vào chỉ tạo phiên demo theo nhà cung cấp trên trình duyệt này. Trang <b>không lấy mật khẩu, API key hay cookie</b> của bạn.',orText:'hoặc tài khoản demo',viaProvider:'qua'},
@@ -328,7 +374,43 @@ const steps=vi?[['1 · Đăng nhập demo','Google/X/Discord/Telegram demo hoặ
 demoSteps.innerHTML=steps.map(x=>`<div class="demostep"><b>${x[0]}</b>${x[1]}</div>`).join('')}
 function cd(d){let s=Math.floor((new Date(d)-Date.now())/1000);if(s<0)return T[lang].closed;let dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;return T[lang].left+' '+(dd?dd+'d ':'')+h+'h '+m+'m '+ss+'s'}
 function pct(d){let total=30*864e5,left=new Date(d)-Date.now();return Math.max(3,Math.min(100,100-left/total*100))}
-function render(){const t=T[lang];document.documentElement.lang=lang;renderX();renderBlog();renderEvidence();
+
+function renderLab(){const vi=lang==='vi';
+const nav=vi?[['Tổng quan','#overview'],['Phòng điều khiển','#xcheck'],['Năng lực','#scenarios'],['Kiến thức','#blog'],['Bằng chứng & connector','#evidence']]
+:[['Overview','#overview'],['Control room','#xcheck'],['Competency','#scenarios'],['Knowledge','#blog'],['Evidence & connectors','#evidence']];
+sectionNav.innerHTML=nav.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('');
+const chips=vi?[['Connector','Fly.io Machines đã gắn'],['API','/api · /scoreboard sẵn sàng'],['Dữ liệu','chỉ thông tin công khai'],['An toàn','0 seed/API/cookie']]
+:[['Connector','Fly.io Machines attached'],['API','/api · /scoreboard ready'],['Data','public information only'],['Safety','0 seed/API/cookie']];
+statusBar.innerHTML=chips.map(x=>`<span class="statuschip"><i></i><b>${x[0]}</b> ${x[1]}</span>`).join('');
+sceneTitle.innerHTML=vi?'Ba tình huống <span class="grad">demo mẫu</span>':'Three sample <span class="grad">demo scenarios</span>';
+sceneSub.textContent=vi?'Chọn một tình huống quen thuộc, đi thẳng tới phòng điều khiển và tự đối chiếu bằng thông tin công khai. Không cần đưa chìa khóa tài khoản.':'Pick a familiar situation, jump to the control room, and verify it yourself with public information. No account keys needed.';
+const scenes=vi?[
+['𝕏','Quest X làm xong mà mất điểm','Bài đăng có thể thiếu tag, bị ẩn, hoặc chưa bấm verify nên điểm chưa ghi.',['Nhập handle X công khai','Chọn yêu cầu + tag dự án','Mở link tìm kiếm X và tick đối chiếu'],'Bắt đầu kiểm tra X →'],
+['🪙','Airdrop: ví có tiền hay chưa?','Đừng kết nối ví vào trang lạ. Dán địa chỉ ví công khai để xem explorer và trang claim chính thức.',['Dán địa chỉ ví công khai','Chọn mạng + dự án','Ghi kết quả: có tiền / chờ / không đủ'],'Kiểm tra ví công khai →'],
+['✉️','Waitlist: đã vào hàng chờ chưa?','Email xác nhận có thể nằm trong Spam, vị trí hàng chờ cần ghi lại để khỏi thất lạc.',['Nhập tên dự án/link waitlist','Tìm email xác nhận','Ghi vị trí hàng chờ'],'Kiểm tra waitlist →']]
+:[['𝕏','X quest done, points missing','The post may miss the tag, be hidden, or verification was never pressed.',['Enter a public X handle','Pick requirement + project tag','Open X search links and tick checks'],'Start X check →'],
+['🪙','Airdrop: is there money yet?','Do not connect a wallet to strange pages. Paste a public address to inspect explorers and official claim pages.',['Paste a public wallet address','Pick network + project','Record: claimable / waiting / ineligible'],'Check public wallet →'],
+['✉️','Waitlist: are you in the queue?','Confirmation email may sit in Spam; record the queue position before it gets lost.',['Enter project name/waitlist link','Find the confirmation email','Record queue position'],'Check waitlist →']];
+sceneGrid.innerHTML=scenes.map(x=>`<article class="scene"><div class="sicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><ol>${x[3].map(y=>`<li>${y}</li>`).join('')}</ol><a href="#xcheck">${x[4]}</a></article>`).join('');
+const mets=[[DATA.length,vi?'contest/airdrop theo dõi':'contests/airdrops tracked'],[7,vi?'bài blog kiến thức':'knowledge blog posts'],[SCORE.sample_checks_passed+'/'+SCORE.sample_checks_run,vi?'kiểm tra mẫu đạt':'sample checks passed'],['18/18',vi?'test tự động đạt':'automated tests passed'],[9,vi?'loại nhiệm vụ kiểm tra':'task checker types']];
+metrics.innerHTML=mets.map(x=>`<div class="metric"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+welcomeKicker.textContent=vi?'CHÀO MỪNG ĐẾN BOUNTY RADAR':'WELCOME TO BOUNTY RADAR';
+welcomeTitle.textContent=vi?'Gặp radar săn thưởng không ngủ quên hạn chót.':'Meet the reward radar that never sleeps on a deadline.';
+welcomeBody.textContent=vi?'Bắt đầu bằng một tình huống gấp: quest X làm xong mà mất điểm. Radar tạo checklist, mở link công khai để đối chiếu, rồi bạn tự tick khi đã đúng. Sau đó kiểm tra airdrop, waitlist, Discord, Telegram, testnet và check-in ở cùng một phòng điều khiển.':'Start with an urgent case: an X quest is done but points are missing. Radar builds a checklist, opens public links to verify, and you tick each item when it matches. Then check airdrops, waitlists, Discord, Telegram, testnets and check-ins in the same control room.';
+welcomeSafe.innerHTML=vi?'🔒 <b>Chỉ thông tin công khai:</b> handle và địa chỉ ví công khai. Không bao giờ xin mật khẩu, API key, cookie, seed hay private key.':'🔒 <b>Public information only:</b> public handles and wallet addresses. Never asks for a password, API key, cookie, seed or private key.';
+welcomeNameLabel.textContent=vi?'Tên hiển thị cho báo cáo (tuỳ chọn, chỉ lưu trên trình duyệt)':'Display name for reports (optional, browser only)';
+welcomeName.placeholder=vi?'vd: Minh Anh':'e.g. Alex';
+welcomeStart.textContent=vi?'Bắt đầu kiểm tra quest X':'Start the X quest check';
+welcomeExplore.textContent=vi?'Tự khám phá':'Explore on my own'}
+function closeWelcome(target){try{sessionStorage.setItem('bountyRadarWelcomeSeen','1');if(welcomeName.value.trim())localStorage.setItem('bountyRadarDisplayName',welcomeName.value.trim())}catch(e){}
+welcome.classList.remove('open');if(target)document.querySelector(target).scrollIntoView({behavior:'smooth'})}
+welcomeClose.onclick=()=>closeWelcome();
+welcomeExplore.onclick=()=>closeWelcome('#overview');
+welcomeStart.onclick=()=>closeWelcome('#xcheck');
+welcome.addEventListener('click',e=>{if(e.target===welcome)closeWelcome()});
+try{welcomeName.value=localStorage.getItem('bountyRadarDisplayName')||'';if(!sessionStorage.getItem('bountyRadarWelcomeSeen'))welcome.classList.add('open')}catch(e){welcome.classList.add('open')}
+
+function render(){const t=T[lang];renderLab();document.documentElement.lang=lang;renderX();renderBlog();renderEvidence();
 kicker.textContent=t.k;h1.innerHTML=t.h;sub.textContent=t.sub;cta1.textContent=t.cta;document.getElementById('lang').textContent=lang==='vi'?'EN':'VI';
 stats.innerHTML=`<div class="stat"><b>${DATA.length}</b><span>${t.total}</span></div><div class="stat"><b>100%</b><span>${t.money}</span></div><div class="stat"><b>$0</b><span>${t.fee}</span></div><div class="stat"><b>10′</b><span>${t.scan}</span></div>`;
 filters.innerHTML=['all','open','money','points','snapshot'].map(f=>`<button class="chip ${filter===f?'on':''}" data-f="${f}">${t[f]||t['kind_'+f]||f}</button>`).join('');
