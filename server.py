@@ -228,19 +228,24 @@ footer a{color:#93c5fd;text-decoration:none}
 .burger{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .burger:hover,.burger[aria-expanded="true"]{border-color:var(--acc);background:rgba(94,234,212,.12)}
 nav.topbar{flex-wrap:wrap}
-.menu-panel{display:none;flex-basis:100%;margin-top:10px;border:1px solid rgba(94,234,212,.35);border-radius:18px;background:linear-gradient(180deg,rgba(13,20,36,.97),rgba(7,11,20,.97));padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:78vh;overflow:auto}
+.menu-panel{display:none;flex-basis:min(460px,100%);margin-top:8px;border:1px solid rgba(94,234,212,.35);border-radius:12px;background:linear-gradient(180deg,rgba(13,20,36,.97),rgba(7,11,20,.97));padding:8px 10px;box-shadow:0 18px 44px rgba(0,0,0,.5);max-height:78vh;overflow:auto}
 .menu-panel.open{display:block}
-.menu-panel h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.menu-panel h2{margin:0;font-size:14px;letter-spacing:-.01em}
 .menu-panel h2 .grad{background:linear-gradient(92deg,var(--acc),#38bdf8,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.menu-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px;margin-top:13px}
-.menu-item{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--txt);text-decoration:none;transition:border-color .15s,background .15s}
-.menu-item:hover{border-color:rgba(94,234,212,.55);background:rgba(94,234,212,.09)}
-.menu-item .mi{font-size:22px;line-height:1.15;flex:none}
-.menu-item b{display:block;font-size:15px;letter-spacing:-.01em}
-.menu-item span{color:var(--mut);font-size:12.5px;line-height:1.5}
-.menu-item .tocbadge{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(94,234,212,.13);color:var(--acc);font-size:10.5px;font-weight:900;letter-spacing:.04em}
+.menu-panel .status-sub{margin:2px 0 4px;font-size:11px;line-height:1.35}
+.menu-list{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.menu-item{display:flex;gap:8px;align-items:center;padding:6px 7px;border-bottom:1px solid rgba(148,163,184,.14);border-radius:7px;color:var(--txt);text-decoration:none;transition:background .15s}
+.menu-item:last-child{border-bottom:0}
+.menu-item:hover{background:rgba(94,234,212,.09)}
+.menu-item .mi{font-size:15px;line-height:1;flex:none;width:19px;text-align:center}
+.menu-item>span:last-child{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.menu-item b{flex:none;font-size:13px;letter-spacing:-.01em;white-space:nowrap}
+.menu-item span{color:var(--mut);font-size:11px;line-height:1.3}
+.menu-item>span:last-child>span:not(.tocbadge){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-item br{display:none}
+.menu-item .tocbadge{display:inline-block;flex:none;margin-left:auto;padding:1px 6px;border-radius:999px;background:rgba(94,234,212,.13);color:var(--acc);font-size:9px;font-weight:900;letter-spacing:.03em}
 .menu-item.secondary .tocbadge{background:rgba(129,140,248,.16);color:#a5b4fc}
-@media(max-width:640px){.menu-list{grid-template-columns:1fr}.logo{font-size:15px}}
+@media(max-width:640px){.menu-panel{flex-basis:100%}.menu-item{padding:6px 5px}.menu-item>span:last-child>span:not(.tocbadge){display:none}.logo{font-size:15px}}
 /* Topic table of contents: one card per topic, click to jump */
 .toc{margin:30px 0 8px}
 .toc-head{text-align:center;max-width:760px;margin:0 auto}

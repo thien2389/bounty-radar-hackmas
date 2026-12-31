@@ -225,6 +225,10 @@ class EndpointTests(unittest.TestCase):
         for href in ["#list", "#airdrop", "#xchecker", "#tasks",
                      "#blog", "#revoke", "#evidence", "#game"]:
             self.assertIn("'" + href + "'", body)
+        # Compact one-topic-per-row menu: small text, little padding
+        self.assertIn(".menu-list{display:flex;flex-direction:column;gap:0", body)
+        self.assertIn(".menu-item{display:flex;gap:8px;align-items:center;padding:6px 7px", body)
+        self.assertIn(".menu-item b{flex:none;font-size:13px", body)
         # No big standalone TOC card section left in the page body
         self.assertNotIn('class="toc"', body)
         self.assertNotIn('id="toc"', body)
