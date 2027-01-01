@@ -126,3 +126,16 @@ python3 -m unittest -v test_bounty_radar.py
 ```
 
 Footer contact chips (compact, no long URLs shown): X [@thiennguyen3312](https://x.com/thiennguyen3312) and Discord `thienbay23` (click to copy), GitHub [thien2389](https://github.com/thien2389).
+
+## Live update - detector-fixed build
+
+> **Ban live da sua giao dien, detector 0 loi.** The deployed Sprite build has the fixed UI and the detector now reports **0 errors**.
+>
+> **Live demo:** https://bounty-radar-cavsr.sprites.app
+>
+> The live demo above is the reference build for the detector fix and UI update.
+
+
+
+
+
